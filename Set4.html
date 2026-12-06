@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studycare - Economics XII Model Paper 4 (Forensic)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: { fontFamily: { sans: ['Poppins','sans-serif'] }, colors: { primary:'#0ea5e9', primaryDark:'#0284c7', correct:'#10b981', wrong:'#ef4444', unattempted:'#94a3b8' } } } }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { background: radial-gradient(circle at 15% 20%, rgba(14,165,233,.15), transparent 40%), radial-gradient(circle at 85% 10%, rgba(56,189,248,.15), transparent 40%), linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%); min-height:100vh; }
+  .glass { background: rgba(255,255,255,.85); backdrop-filter: blur(12px); border:1px solid rgba(255,255,255,.8); }
+  .option-radio { display:none; }
+  .option-radio:checked + .option-label { background:#e0f2fe; border-color:#0ea5e9; font-weight:600; transform:scale(.99); }
+  .option-radio:checked + .option-label .letter-box { background:#0ea5e9; color:#fff; border-color:#0ea5e9; }
+  @keyframes popIn { 0%{opacity:0;transform:scale(.95)} 100%{opacity:1;transform:scale(1)} }
+  .hl { background:#fef08a; color:#854d0e; padding:1px 4px; border-radius:4px; font-weight:600; }
+  .hl-correct { background:#d1fae5; color:#065f46; padding:1px 4px; border-radius:4px; font-weight:600; }
+  .hl-wrong { background:#fee2e2; color:#991b1b; padding:1px 4px; border-radius:4px; font-weight:600; }
+  .fingerprint-hash { font-family:monospace; font-size:10px; background:#e2e8f0; padding:2px 4px; border-radius:4px; word-break:break-all; }
+  .option-correct { background-color:#d1fae5 !important; border-color:#10b981 !important; }
+  .option-wrong { background-color:#fee2e2 !important; border-color:#ef4444 !important; }
+  .option-correct .letter-box { background:#10b981 !important; color:#fff !important; border-color:#10b981 !important; }
+  .option-wrong .letter-box { background:#ef4444 !important; color:#fff !important; border-color:#ef4444 !important; }
+  #desc-ans-container svg{max-width:100%;height:auto;display:block;margin:8px auto;color:#1e3a8a}
+  #desc-ans-container table{border-collapse:collapse;margin:6px 0;font-size:13px}
+  #desc-ans-container td,#desc-ans-container th{border:1px solid #bae6fd;padding:4px 7px}
+  #desc-ans-container th{background:#e0f2fe}
+</style>
+</head>
+<body class="text-gray-800 pb-20 font-sans antialiased">
+
+<div class="text-center pt-6 pb-2 relative">
+  <h1 id="main-title" class="text-3xl md:text-4xl font-bold text-primary cursor-pointer inline-block select-none drop-shadow-md">Studycare</h1>
+  <p class="text-lg font-semibold text-gray-700">Economics : XII Model Paper 4 </p>
+</div>
+
+<div class="glass max-w-3xl mx-auto my-4 p-6 rounded-2xl shadow-xl" id="start-screen">
+  <div class="bg-blue-50 p-4 rounded-xl mb-6 border border-blue-200">
+    <h4 class="text-blue-700 font-bold mb-2">📝 Instructions for Candidates:</h4>
+    <ul class="list-disc ml-5 text-sm space-y-1 text-gray-700">
+      <li>Total Objective Questions: 100 (Answer any 50) | <b>Time:50m</b></li>
+      <li>Section-B: Short Answer Questions (Q1–30, 2 marks each)</li>
+      <li>No negative marking for wrong answers.</li>
+    </ul>
+  </div>
+  <input type="text" id="username" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none mb-6 transition-all text-lg" placeholder="Enter Your Name">
+  <div class="text-center">
+    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-all active:scale-95 text-lg" onclick="startQuiz()">Start Test</button>
+  </div>
+</div>
+
+<div id="quiz-screen" class="hidden">
+  <div class="sticky top-0 z-40 bg-primary text-white p-3 md:px-6 shadow-md flex justify-between items-center rounded-b-2xl">
+    <h3 class="text-sm md:text-lg font-semibold">Economics M-4 <span id="progress" class="text-xs opacity-80 font-normal"></span></h3>
+    <div class="bg-white text-wrong font-bold text-lg px-4 py-1 rounded-lg shadow-inner" id="timer-display">195:00</div>
+  </div>
+  <div class="max-w-4xl mx-auto mt-4 px-2 flex gap-2 overflow-x-auto pb-2">
+    <button onclick="switchTab('obj')" id="tab-obj" class="tab-btn bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold shadow">Section-A (Objective)</button>
+    <button onclick="switchTab('desc')" id="tab-desc" class="tab-btn bg-gray-200 text-gray-800 px-4 py-2 rounded-lg text-sm font-bold shadow">Section-B (Short Answer)</button>
+  </div>
+  <div class="max-w-4xl mx-auto px-2 md:px-4 mt-2" id="all-questions-container"></div>
+  <div id="subjective-container" class="hidden max-w-4xl mx-auto px-2 md:px-4 mt-2">
+    <div id="desc-ans-container" class="space-y-4"></div>
+  </div>
+
+  <div class="text-center mt-8 mb-4">
+    <button id="submit-btn" class="bg-primary hover:bg-primaryDark text-white font-bold py-4 px-12 rounded-2xl shadow-xl transition-all active:scale-95 text-lg" onclick="promptSubmit()">Submit Test</button>
+  </div>
+
+  <div id="inline-score-display" class="hidden max-w-4xl mx-auto px-2 md:px-4 mb-8">
+    <div class="bg-white rounded-2xl shadow-xl border-2 border-primary/30 p-5 text-center animate-[popIn_.3s_ease-out]">
+      <h3 class="text-lg font-bold text-gray-800 mb-2">📊 Your Result</h3>
+      <div class="flex justify-center flex-wrap gap-6 items-center">
+        <div><div class="text-4xl font-black text-primary" id="inline-score">0</div><div class="text-xs text-gray-500 font-semibold">Score / 100</div></div>
+        <div class="w-px h-12 bg-gray-300 hidden md:block"></div>
+        <div><div class="text-4xl font-black text-green-600" id="inline-percentage">0%</div><div class="text-xs text-gray-500 font-semibold">Percentage</div></div>
+      </div>
+      <div class="flex justify-center flex-wrap gap-4 mt-4 font-bold text-sm">
+        <span class="text-correct bg-green-50 px-3 py-1 rounded-md" id="inline-correct">✅ 0</span>
+        <span class="text-wrong bg-red-50 px-3 py-1 rounded-md" id="inline-wrong">❌ 0</span>
+        <span class="text-unattempted bg-gray-100 px-3 py-1 rounded-md" id="inline-left">⚪ 0</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="glass hidden max-w-7xl mx-auto my-6 p-4 md:p-6 rounded-2xl shadow-xl overflow-hidden" id="admin-screen">
+  <h2 class="text-2xl font-bold text-center text-wrong mb-4">🔒 Admin Panel (Forensic Mode)</h2>
+  <div class="text-center mb-4 flex flex-wrap justify-center gap-2">
+    <input type="text" id="admin-search" onkeyup="filterAdminData()" placeholder="Search by Name, IP, Device..." class="px-3 py-2 border rounded-lg outline-none text-sm w-64">
+    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="loadAdminData()">Refresh</button>
+    <button class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="exportToCSV()">Export CSV</button>
+    <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="location.reload()">Exit</button>
+  </div>
+  <div class="overflow-x-auto rounded-xl shadow-inner bg-white">
+    <table class="w-full text-sm text-left whitespace-nowrap">
+      <thead class="bg-primary text-white"><tr>
+        <th class="p-3">Date & Time</th><th class="p-3">Event</th><th class="p-3">Name</th><th class="p-3">Score</th>
+        <th class="p-3">Right</th><th class="p-3">Wrong</th><th class="p-3">Clicks</th><th class="p-3">Tab Switches</th><th class="p-3">Device Model</th>
+      </tr></thead>
+      <tbody id="admin-table-body" class="divide-y divide-gray-200"></tbody>
+    </table>
+  </div>
+</div>
+
+<div id="userModal" class="hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex justify-center items-center p-4">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-5xl max-h-[95vh] flex flex-col overflow-hidden animate-[popIn_.2s_ease-out]">
+    <div class="flex justify-between items-center p-4 border-b bg-gray-50">
+      <h2 id="modal-title" class="text-xl font-bold text-primary truncate">User Forensics</h2>
+      <button onclick="closeModal()" class="text-gray-500 hover:text-red-500 text-3xl leading-none">&times;</button>
+    </div>
+    <div id="modal-body" class="p-4 md:p-6 overflow-y-auto space-y-6 text-sm md:text-base"></div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref, push, get, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyARE0CwN3iqfgFfmTrSv-tZ0EDiXiIeaIM",
+  authDomain: "studycare-physics.firebaseapp.com",
+  databaseURL: "https://studycare-physics-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "studycare-physics",
+  storageBucket: "studycare-physics.firebasestorage.app",
+  messagingSenderId: "72712119080",
+  appId: "1:72712119080:web:4476868e6eb2b4ad28661d"
+};
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+window.firebaseDB = database; window.firebaseRef = ref; window.firebasePush = push; window.firebaseRunTransaction = runTransaction; window.firebaseGet = get;
+
+const TG_BOT_TOKEN = 'YOUR_BOT_TOKEN_HERE';
+const TG_CHAT_ID = 'YOUR_CHAT_ID_HERE';
+async function sendTelegramNotification(message) {
+  if (TG_BOT_TOKEN === 'YOUR_BOT_TOKEN_HERE' || TG_CHAT_ID === 'YOUR_CHAT_ID_HERE') return;
+  try { await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({chat_id:TG_CHAT_ID,text:message,parse_mode:'HTML'}) }); } catch(e){}
+}
+
+const LETTERS = ['A','B','C','D'];
+
+// ================== ECONOMICS MODEL PAPER 4 — 100 MCQs ==================
+const D=`Who was the father of Economics?|J.B. Say|Malthus|Adam Smith|Joan Robinson|C
+How many types of elasticity of demand are there?|Three|Five|Six|Seven|B
+Which of the following is a source of production?|Land|Labour|Capital|All of these|D
+According to whom, Economics is a science of human welfare?|Marshall|Samuelson|J.S. Mill|Adam Smith|A
+Market price is found in—|Long period market|Short period market|Very long period market|None of these|A
+For Giffen goods, price elasticity of demand is—|Negative|Positive|Zero|None of these|B
+Long-run production function is related to—|Law of demand|Law of returns to scale|Elasticity of demand|Law of increasing returns|B
+If the price of goods rises by 60% but supply increases by only 5%, the supply of goods will be—|Elastic|Inelastic|Highly elastic|Perfectly inelastic|A
+Which is the central problem of an economy?|Distribution of resources|Effective utilisation of resources|Economic development|All of these|D
+In which economy is a decision taken on the basis of price mechanism?|Socialist|Capitalist|Mixed|All of these|B
+The cycle which increases first and after being constant starts to reduce is called?|APP|MPP|TPP|All of these|B
+The quantity of goods which seller is ready to sell in a market at fixed price and time is called?|Supply|Demand|Elasticity of supply|Elasticity of demand|A
+Central Bank of India is—|Reserve Bank|State Bank|Public Bank|Share Market|A
+Which of the following is not a fixed cost?|Insurance Premium|Interest|Cost of raw material|Rent of the factory|C
+Which of the following is a component of budget receipts?|Revenue Receipts|Capital Receipts|Both (a) and (b)|None of these|C
+Which one of the following services is included in the secondary sector?|Insurance|Banking|Trade|Manufacturing|D
+Demand curve generally slopes—|Upward from left to right|Downward from left to right|Parallel to X-axis|None of these|B
+On which factor does Keynesian theory of employment depend?|Effective demand|Supply|Production|None of these|A
+Financial year in India is—|April 1 to March 31|January 1 to December 31|October 1 to September 30|None of these|A
+Credit money is increased when CRR—|Falls|Rises|Both (a) and (b)|None of these|A
+Narsimham Committee is related to—|Tax reforms|Banking reforms|Agriculture reforms|Infrastructure reforms|B
+Which type of currency is issued by the Central Bank?|Currency notes|Credit money|Coin|All the above|A
+In which year was the Reserve Bank of India established?|1947|1935|1937|1945|B
+The expenditure which does not create assets for the government is called—|Revenue Expenditure|Capital Expenditure|Both (a) and (b)|None of these|A
+For a change in which of the following is there no change in demand?|Change in price|Change in income|Change in taste and fashion|None of these|A
+With an increase in income, consumers decrease the consumption of which goods?|Inferior goods|Normal goods|Giffen goods|Both A and B|B
+The ability of satisfying human wants in goods is called—|Productivity|Satisfaction|Utility|Profitability|C
+Mention the name of the curve which shows economic problem—|Production curve|Demand curve|Indifference curve|Production possibility curve|D
+Consumer behaviour is studied in—|Micro Economics|Income Analysis|Macro Economics|None of these|A
+Which of the following is studied under Micro Economics?|Individual unit|Economic Aggregate|National Income|None of the above|A
+Utility is related to—|Usefulness|Morality|Satisfaction of human wants|All of the above|C
+For luxury goods, the demand is—|Inelastic|Elastic|Highly elastic|Perfectly inelastic|B
+In production function, production is a function of—|Price|Factors of production|Total expenditure|None of these|B
+At which time may all the factors of production be changed?|Short run|Long run|Very long run|All the three|B
+Banking Ombudsman Scheme was announced in the year—|1990|1995|1997|2000|C
+The alternative name of opportunity cost is—|Economic cost|Equilibrium price|Marginal cost|Average cost|A
+Central Bank controls credit through—|Bank Rate|Open Market Operations|CRR|All the above|D
+Who regulates money supply?|Government of India|Reserve Bank of India|Commercial Banks|Planning Commission|B
+For Keynes, investment implies—|Financial Investment|Real Investment|Both (a) and (b)|None of the above|B
+What is the duration of a Budget?|Annual|Two years|Five years|Ten years|A
+The factor(s) of production is/are—|Land|Labour|Capital|All of these|D
+Who invented the economic science?|Kautilya|Carlyle|William Morris|Charles Dickens|A
+Who said "Economics is the science of scarcity"?|Robbins|Adam Smith|Marshall|J.S. Mill|B
+Who said "Economics is the science of material welfare"?|Robbins|Marshall|J.B. Say|Senior|B
+On which basic has structure of economic problem been installed?|Unlimited wants|Limited resources|Both (a) and (b)|None of these|C
+For Giffen goods price elasticity of demand is—|Negative|Positive|Zero|None of these|B
+The main reason of operating the Law of Diminishing Returns is—|Scarcity of factors|Imperfect substitution between factors|Both (a) and (b)|None of these|A
+When supply increases more with a result of small increase in price, the nature of supply will be—|Elastic|Inelastic|Perfectly elastic|Perfectly inelastic|B
+Which of the following is the formula for measuring elasticity of demand?|Proportionate change in demand / Proportionate change in price|Proportionate change in price / Proportionate change in demand|Change in demand / Change in price|None of these|A
+To which factor are economic problems basically related?|Choice|Consumer's selection|Firm selection|None of these|A
+What does a monopolist market show?|Production Process|Distribution System|Nature of Market|None of these|C
+Which one is included in National Income?|Rent, Wage, Interest|Rent, Wage, Salary|Rent, Profit, Interest|Rent, Wage, Salary, Interest, Profit|D
+Market price is associated with—|Price for every short period|Normal Price|Permanent Price|All of the above|A
+Which is a reason for change in demand?|Change in Consumer's Income|Change in prices of Related Goods|Population increase|All of the above|D
+In which type of goods, price fall does not make any increase in demand?|Necessity Goods|Comfort Goods|Luxury Goods|None of the above|A
+In which market is product differentiation found?|Pure competition|Perfect competition|Monopoly|Monopolistic competition|D
+What are the advantages of Barter System?|Simple system|More mutual co-operation|No Economic Disparities|All of the above|D
+Deposits accepted by the commercial banks—|Current Deposits|Saving Deposits|Time Deposits|All of the above|D
+Which of the following function shows the law of supply?|S = f(P)|(a) and (b) above|S = f(Q)|None of the above|A
+Which of the following is an Indirect Tax?|Excise Duty|Sales Tax|Custom Duty|All of the above|D
+Which of the following is included in money cost?|Normal Profit|Explicit Cost|Implicit Cost|All of the above|D
+How many types of elasticity of demand has?|Three|Five|Six|Seven|B
+Which one is the item of Capital Account?|Government Transactions|Private Transactions|Foreign Direct Investment|All of the above|D
+Depreciation expenses are included in—|GNPMP|NNPMP|MNPFC|None of the above|A
+Which is the major objective of credit control?|To maintain price stability|To stabilize exchange rate|To promote production and employment|All of the above|D
+In perfect competition which of the following remains constant?|AR|MR|Both AR and MR|None of the above|C
+Which is the determining factor for investment?|Marginal Efficiency of Capital|Interest Rate|Both (a) and (b)|None of the above|C
+Which one is true?|MPC + MPS = 0|MPC + MPS < 1|MPC + MPS = 1|MPC + MPS > 1|C
+Which one is included in Secondary Sector?|Insurance|Manufacturing|Trade|Banking|B
+Which of the following is studied under Macro Economics?|National Income|Full Employment|Total Production|All the above|D
+Which monetary measures may be adopted to correct deficient demand?|Reduction in Bank Rate|Buying securities in open market|Reducing Cash Reserve Ratio|All of the above|D
+Which one of the following is included in 'Stock'?|Quantity of money|Wealth|Quantity of wheat stored in warehouse|All of the above|D
+With increase in output, the difference between total cost and total variable cost—|Decrease|Increase|Remains constant|None of the above|C
+Macro Economics studies—|Employment opportunities in economy|Consumption Theory|Elasticity of demand in Scooter|Price of wheat in market|A
+Balance of Trade means—|Capital Transaction|Import & Export of Goods|Total Debit and Credit|All of the above|B
+To which factor is economic problem basically related to—|Choice|Consumer's selection|Firm selection|None of the above|A
+Who basically propounded the concept of law of Equimarginal Utility?|Marshall|Gossen|Ricardo|Mill|B
+The full form of ATM is—|Any Time Money|All Time Money|Automated Teller Machine|Both A & B|D
+Which is component of Budget Receipt?|Revenue Receipt|Capital Receipt|Both (a) & (b)|None of the above|C
+In the situation of deflationary gap—|Demand increases rapidly|Supply increases rapidly|Both demand & supply are equal|None of the above|D
+Which type of currency is issued by Central Bank?|Currency notes|Credit money|Coins|All of the above|A
+Direct tax is—|Income Tax|Gift Tax|Both (a) & (b)|None of these|C
+A curve which rises first and starts declining after that is called?|APP|MPP|TPP|All of these|D
+Which type of expenditure is made in bridge construction?|Capital Expenditure|Revenue Expenditure|Both (a) & (b)|None of the above|A
+Which one is the item of Current Account?|Import of Visible Items|Expenses of Tourists|Export of Visible Items|All of the above|D
+Price of a good is determined at a point where—|Demand > Supply|Demand < Supply|Demand = Supply|None of the above|C
+Which sector is included in an economy?|Primary|Secondary|Tertiary|All of the above|D
+Which is correct order of money evolution?|Commodity money, Paper money, Metal money|Commodity money, Metal money, Paper money, Credit Money|Credit money, Metal money, Paper money|None of the above|B
+Law of variable proportion is related to—|Both Short run & Long run|Long run|Short run|Very long run|C
+Change in quantity of production has effects on—|Both Fixed and Variable Cost|Only Variable Cost|Only Fixed Cost|None of the above|B
+The reason of decrease in supply is—|Increase in production cost|Increase in price of substitute|Fall in number of firms in the Industry|All of the above|D
+Which one is the invisible item of Balance of Payments?|Banking|Shipping|Communication|All of the above|D
+In Keynesian Economics, the state of deficit demand is called as—|Full employment equilibrium|Non full employment equilibrium|Both (a) & (b)|None of the above|B
+The propounder of Law of diminishing marginal utility is—|Gossen|Adam Smith|Chapman|Hicks|A
+Which one of the following is true for monopoly?|Firm is price maker|Demand curve slopes downwards|Price discrimination possibility arises|All of the above|D
+The price of a good is determined by—|Demand|Supply|Both demand & supply|Government|C
+In which market AR = MR?|Monopoly|Monopolistic competition|Both (a) & (b)|Perfect competition|D
+Keynesian multiplier establishes relationship between—|Investment and Income|Income and consumption|Saving and Investment|None of the above|A
+Banking Ombudsman scheme was announced in the year—|1990|1995|1997|2000|D
+At which time all the factors of production may be changed?|Short run|Long run|Very long run|All the three|B`;
+const questions = D.split('\n').map(r=>{const a=r.split('|');return {q:a[0],o:[a[1],a[2],a[3],a[4]],a:a[5].trim()};});
+
+// ================== SECTION-B: SHORT ANSWER QUESTIONS (Q1–30) ==================
+const shortAnswerData = [
+  ["Q.1. Explain any two factors that affect price elasticity of demand.", "Ans. Factors affecting elasticity of demand:<br>(i) Substitutes: When substitute goods are available, the demand elasticity of such goods is highly elastic because when the price of these goods increases, substitutes are used in place of them. Tea, coffee, gas, sugar etc. are examples of substitutes.<br>(ii) Alternative Uses: When goods could be used in only one way, its demand will be inelastic and when it could be used in many ways, its demand will be elastic. For example, coal has many uses. It can be used in industries, houses, railways etc."],
+  ["Q.2. What is meant by law of increasing returns?", "Ans. Law of Increasing Returns:<br>Increasing returns to scale occurs when a given percentage increase in all factor inputs causes proportionately greater increase in output.<br>In this way, if factors of production are increased by 10%, then production increases more than 10%.<br>Increasing returns to scale occur due to division of labour and specialisation. Division of labour and specialisation increases productivity of labour. Due to increasing size of the scale, more efficient and specialised machines are used which give increasing returns to scale."],
+  ["Q.3. Where is the equilibrium price determined?", "Ans. Demand-Supply Equilibrium:<br>Buyer wants to give the least price while the seller wants to take the maximum price of the commodity. Bargaining takes place between both the parties and at last, the price of the commodity is determined at the price where both demand and supply of the commodity become equal. This price is called equilibrium price."],
+  ["Q.4. What is the difference between Micro-Economics and Macro-Economics?", "Ans. Micro Economics:<br>(i) In Micro Economics economic problems at individual level are studied, e.g., one consumer, one producer, one firm.<br>(ii) Individual and individual behaviour is studied in Micro Economics.<br>(iii) Micro economic analysis assumes macro parameters as constant.<br>Macro Economics:<br>(i) Macro Economics studies the economic units of the entire economy, e.g., national income, total consumption, general price level.<br>(ii) Society as a whole and its behaviour is studied in Macro Economics.<br>(iii) Macro Economic analysis assumes parameters as constant."],
+  ["Q.5. State the qualities of good money.", "Ans. Following are the qualities of good money:<br>(i) Utility: The metal with which coin is made must bear the feature of utility. Gold and silver are such metals which possess utility.<br>(ii) Portability: The metal with which coin is made can easily be transferred from one place to another.<br>(iii) Durable: Money is saved by people and hence coin should be made of such metal which is durable.<br>(iv) Divisibility: Money metal should be divisible without any loss in its value.<br>(v) Homogeneity: All units of money should be homogeneous.<br>(vi) Economy: Minting cost of coin should be minimum and depreciation in the coin should be least.<br>(vii) Stability of Value: Money metal should be stable in value.<br>(viii) Liquidity: Money metal should be liquid in nature.<br>(ix) Cognizability: Metal should easily be identified."],
+  ["Q.6. State the merits and demerits of Direct Taxes.", "Ans. Merits of Direct Taxes:<br>(i) Direct taxes ensure certainty. The government and the taxpayer both know fairly definitely what amount are to be paid.<br>(ii) Direct taxes are elastic whenever the government needs more revenue it may raise the rate of direct taxes.<br>(iii) Direct taxes are progressive in nature. It increases with the increase in money income.<br>(iv) Direct taxes are supposed to have an educative effect. The taxpayer is conscious that he provides funds to the government.<br>Demerits of Direct Taxes:<br>(i) Tax evasion is possible in case of direct taxes.<br>(ii) It has narrow base or limited area of functioning.<br>(iii) Direct taxes are numerous accounting and other formalities have to be observed and partly, because large lump sum tax payment have to be made."],
+  ["Q.7. What is meant by Balance of Trade?", "Ans. Balance of Trade:<br>It is defined as the difference between exports and imports of goods. It takes into account only those transactions arising out of exports and imports of goods (the visible items). It does not consider the exchange of services between the countries.<br>Symbolically, BOT = Vx − Vm<br>Where, Vx = Value of exports, Vm = Value of imports."],
+  ["Q.8. What are the different types of economic system?", "Ans. Economic System:<br>Economic system is a structure of such institutions with which all economic activities are operated in the society.<br>Every economy is based on an economic system which can be divided into three categories:<br>(i) Socialist Economy or planned Economy.<br>(ii) Capitalist Economy or market Economy.<br>(iii) Mixed Economy."],
+  ["Q.9. What is Indifference Curve?", "Ans. Indifference Curve:<br>Indifference curve explains the consumer's behaviour related with the combination of two goods and this consumer's behaviour is explained with the help of Indifference Schedule or Indifference set.<br>Various combinations of two goods giving equal satisfaction to the consumer become the component of Indifference Schedule.<br>When indifference schedule is represented on a graph paper, we get indifference curve."],
+  ["Q.10. What is elasticity of demand?", "Ans. Elasticity of Demand:<br>Elasticity means tendency of increasing or decreasing elasticity depends on two factors: Nature of Goods and the pressure on it.<br>When goods undergoes greater changes in response to less pressure, it is said to be highly elastic and when it produces less change in response to high pressure, it is said to be less elastic.<br>According to Marshall: \"The Elasticity of demand in a market is great or small according as the amount demanded increases much or little for a given fall in price, or diminishes much or little for a given rise in price.\"<br>Formula: Elasticity of Demand (ed) = Proportionate change in quantity demanded / Proportionate change in price."],
+  ["Q.11. What do you mean by Giffen goods?", "Ans. Giffen Goods:<br>Giffen goods are those inferior goods whose income effect is negative and price effect is positive. Law of demand is not applicable in case of Giffen Goods."],
+  ["Q.12. Explain the static and dynamic functions of money.", "Ans. Static Functions:<br>Static functions are those which help the operation of the economy but these do not create movement in the economy.<br>In this respect, the functions of money like medium of exchange, measure of value, store of value and measure of deferred payment are the static functions of money because these functions do not create any movement in economy.<br>Dynamic Functions:<br>The dynamic functions are those by which money actively influences the economic system through its impact on price level, interest rates, value of production, distribution of wealth and income."],
+  ["Q.13. How is central bank different from commercial bank?", "Ans. Distinction between central bank and commercial bank:<br>Central Bank:<br>(i) It is an apex bank in the country which controls all other banks.<br>(ii) Its main objective is to operate banking system in national interest. It does not work with profit earning motive.<br>(iii) Leaving USA where 12 central banks are working every country has only one central bank.<br>(iv) It is subordinate to the government.<br>(v) Apart from a few specific situations, it has no direct dealing with public.<br>Commercial Bank:<br>(i) It is a part of banking and works under the control of central bank.<br>(ii) Its main objective is to earn maximum profit with banking operations.<br>(iii) A country has a number of commercial banks.<br>(iv) These banks are basically banks of share holders. It may or may not be state owned.<br>(v) It directly deals with general public."],
+  ["Q.14. What do you mean by Returns to Scale?", "Ans. Returns to Scale:<br>Returns to scale refers to long run production function when none of the factors of production remains fixed. All factors of production become variable and they can be changed also.<br>Scale production can be changed in the long run. Internal and external economies are obtained in production due to technical improvement, division of labour, specialisation etc.<br>These economies are not permanent and they get converted to diseconomies in the continuous process of production.<br>According to Watson, Returns to scale refers to the behaviour of total output as all inputs are varied in the same proportion and is a long run concept."],
+  ["Q.15. What is the shape of demand curve of a firm in perfect competition?", "Ans. In perfect competition, a firm is a price taker. The demand curve is a horizontal straight line.<br>AR = MR = Price<br>When a demand schedule is graphically represented, we get a demand curve. It shows the inverse relationship between price and quantity demanded. Due to this inverse relationship, demand curve slopes downward from left to right. It shows that higher the price, lower will be the quantity demanded and vice versa."],
+  ["Q.16. What is the difference between trade balance and balance of payments?", "Ans. Difference between Balance of Trade and Balance of Payments:<br>Balance of Trade:<br>(i) Balance of trade refers to the difference between exports and imports of goods by a country in a year.<br>(ii) It is a narrow concept as it is a component of balance of payments.<br>(iii) It is only a partial record. Hence, it is not a true indicator of economic relationship with other countries.<br>(iv) It may be favourable or unfavourable.<br>Balance of Payments:<br>(i) Balance of payments is a statement of all economic transactions between the residents of a country and rest of the world during a year.<br>(ii) It is a wider concept.<br>(iii) It is a complete record of economic transactions with the rest of the world. Hence, it provides a true picture of the economy of a country.<br>(iv) From an accounting viewpoint, it is always balanced."],
+  ["Q.17. What is equilibrium price?", "Ans. Equilibrium price is the price at which demand and supply of a commodity are equal. It is determined by the interaction of the forces of demand and supply."],
+  ["Q.18. What is the difference between substitute goods and complementary goods?", "Ans. Substitute Goods:<br>Substitute goods means that goods which is used for each other for every one object, e.g. Tea-coffee.<br>Complementary Goods:<br>Complementary goods means that goods which used together to fulfill a particular object, e.g. Scooter-petrol."],
+  ["Q.19. By which percentage method elasticity of demand is measured?", "Ans. Percentage Method:<br>Elasticity of demand is measured by percentage method.<br>Formula: Ed = % change in quantity demanded / % change in price."],
+  ["Q.20. Explain the concept of Average Revenue.", "Ans. Average Revenue:<br>Average revenue is found by dividing the total revenue by total number of production.<br>AR = TR / Q<br>Where, AR = Average Revenue, TR = Total Revenue, Q = Quantity."],
+  ["Q.21. What are the causes of change in supply?", "Ans. The law of supply states that there is direct relation between price and supply of a commodity other things remaining the same.<br>Causes of changes in supply:<br>(i) Extension of supply.<br>(ii) Contraction of supply."],
+  ["Q.22. Explain different types of market.", "Ans. There are mainly three types of market:<br>(i) Perfect Competition: Perfect competition refers to a market situation in which there are large number of buyers and sellers. The seller sells homogeneous product at a single price throughout the market.<br>(ii) Monopoly: Monopoly refers to a market situation in which there are no close substitutes of the commodity sold by the monopolist.<br>(iii) Monopolistic Competition: Monopolistic competition refers to a market situation in which there are large number of buyers and sellers. The sellers sell closely related but not identical goods."],
+  ["Q.23. Why is short run average cost curve U-shaped?", "Ans. The total revenue curve of a price taking firm is an upward-sloping straight line because it is charged at a constant rate.<br>The total revenue curve of a price-taking firm passes through the origin (point O) because the total revenue of the firm becomes zero at zero output."],
+  ["Q.24. Explain firm's equilibrium in Non-perfect competition.", "Ans. A consumer is said to be in equilibrium when he is spending his given income on various goods in such a way that maximises his satisfaction."],
+  ["Q.25. Explain the causes of downward sloping in demand curve.", "Ans. Negative slope of demand curve is due to following reasons:<br>(i) Law of diminishing marginal utility: Law of demand is based on law of diminishing marginal utility. According to it marginal utility of a good diminishes as an individual consumes more units of a good.<br>(ii) Increase in purchasing power or Income Effect: When price of a goods power of consumer increases due to which he can maintain his previous level of consumption with less expenditure. In this way, at lower prices more goods could be purchased.<br>(iii) Substitution Effect: Substitution effect is due to inverse relation between price and demand of a good. Whenever there is a change in the relative prices of goods a rational consumer will be induced to substitute the relatively dearer commodity by the cheaper one.<br>(iv) Change in consumer number: Change in price also affects the number of consumers. When price decreases, number of consumers increases as cheaper goods can be purchased by many consumers."],
+  ["Q.26. Write the Functions of Money.", "Ans. Primary function of money are also called prime functions. These functions are of prime importance and common to all countries during all the periods.<br>Money has two primary functions:<br>(i) Medium of Exchange: Money acts as a medium of exchange. In modern days, exchange is the basis of entire economy and money makes this exchange possible. In old age barter system was in practice in which goods were exchanged for goods but it was difficult. The use of money has removed this difficulty.<br>(ii) Measure of Value: Money acts as unit of measure of value. In other words, it acts as a yardstick of standard measures of value by which all other things can be measured."],
+  ["Q.27. What do you mean by NNP?", "Ans. Net National Product at factor cost (NNPFC) is the sum of total factor income (rent + interest + profit + wages) generated within the domestic territory of a country along with net factor income from abroad during a year.<br>NNP is the sum of total factor incomes earned by normal residents of a country during a year."],
+  ["Q.28. Explain the importance of Government Budget.", "Ans. The notable objectives and importance of government budgets are as follows:<br>(i) Redistribution of income and wealth: Equitable distribution of income and wealth is a sign of social justice which is the principal objective of any welfare state.<br>(ii) Reallocation of resources: The government of a country directs the allocation of resources in a manner so that there is a balance between the goals of profit maximisation and social welfare.<br>(iii) Economic Stability: These refer to the phases of recession, depression, recovery and boom in the economy. Budget is used as an important policy instrument to combat the situations of deflation and inflation.<br>(iv) Managing public enterprises: The budgetary policy of the government shows interest of the government to increase the rate of growth through public enterprises."],
+  ["Q.29. Explain the merits or advantages of perfect competition.", "Ans. The following are the main advantages of perfect competition:<br>(i) Large number of firms or sellers: The number of firms selling a particular commodity is so large that any increase or decrease in the supply of one particular firm hardly influences the total market supply.<br>(ii) Large number of buyers: Not only is the number of sellers very large, also the number of buyers is very large. Accordingly, an individual buyer is also not able to influence the price of the commodity.<br>(iii) Homogeneous product: All sellers sell identical units of a given product. Selling homogeneous product at given price rules out the possibility of advertisement or other sales promotion expenses.<br>(iv) Perfect knowledge: Buyers and sellers are fully aware of the price prevailing in the market.<br>(v) Free entry and exit of firms: A firm can enter and leave any industry. There is no legal restriction on the entry or exit of firms.<br>(vi) Perfect mobility: Factors of production are perfectly mobile under perfect competition."],
+  ["Q.30. What is GDP?", "Ans. Gross Domestic Product (GDP):<br>Gross Domestic Product (GDP) is the market value of the final goods and services produced during a year within the domestic territory of a country.<br>GDP is the market value of the final goods and services produced within the domestic territory of a country during one year inclusive of depreciation.<br>There are both resident as well as foreign producers within the domestic territory of a country. In India, for example, there are many international banks as well as multinational companies. Gross domestic product includes the market value of the final goods and services produced by all such producers."]
+];
+const descriptiveQuestions = shortAnswerData.map((r,i)=>({q:r[0], a:r[1]}));
+
+const TOTAL = questions.length;
+let userName="", userAnswers=new Array(TOTAL).fill(null), clickHistory={};
+let timeLeft=195*60, timerInterval=null, startTime=0, submitted=false;
+let userIP="Fetching...", userLocation="Unknown", ipSource="-";
+let deviceDetails={}, behavioralData={tabSwitches:0,rightClicks:0,copyAttempts:0};
+let globalAdminData=[], currentModalUserIndex=-1, currentModalFilter='all', hasNotified50=false;
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtQuestion(text){ let safe=esc(text); safe=safe.replace(/\*\*(.+?)\*\*/g,'<span class="hl">$1</span>'); return safe.replace(/\n/g,'<br>'); }
+
+document.addEventListener("DOMContentLoaded",()=>{
+  const c=document.getElementById('desc-ans-container');
+  c.innerHTML = descriptiveQuestions.length ? descriptiveQuestions.map(dq=>`
+    <div class="p-4 rounded-xl border border-gray-100 bg-white shadow-sm mb-3">
+      <p class="font-bold text-gray-800 mb-2 whitespace-pre-line">${dq.q}</p>
+      <div class="text-sm text-gray-700 bg-blue-50 p-3 rounded-lg overflow-x-auto"><b>Ans:</b> ${dq.a}</div>
+    </div>`).join('') : '<p class="text-center text-gray-500 py-6">No descriptive questions.</p>';
+});
+
+// Forensics
+function getCanvasFingerprint(){ try{ const c=document.createElement('canvas'), x=c.getContext('2d'); x.textBaseline="top"; x.font="14px 'Arial'"; x.fillStyle="#f60"; x.fillRect(125,1,62,20); x.fillStyle="#069"; x.fillText("Studycare, testing fingerprint!",2,15); return btoa(c.toDataURL()).slice(-30); }catch(e){ return "Blocked"; } }
+async function getAudioFingerprint(){ try{ const ctx=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,44100,44100); const o=ctx.createOscillator(); o.type='triangle'; o.frequency.setValueAtTime(10000,ctx.currentTime); const c=ctx.createDynamicsCompressor(); c.threshold.setValueAtTime(-50,ctx.currentTime); o.connect(c); c.connect(ctx.destination); o.start(0); const b=await ctx.startRendering(); return b.getChannelData(0).slice(4500,5000).reduce((a,v)=>a+Math.abs(v),0).toString().slice(-10); }catch(e){ return "Blocked"; } }
+async function getHardwareDetails(){
+  let model=''; let ua=navigator.userAgent;
+  if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues){ try{ const h=await navigator.userAgentData.getHighEntropyValues(['model','platform','platformVersion']); if(h.model && h.model.trim()!=="") model=h.model; }catch(e){} }
+  if (!model||model==="K"||model==="Unknown"){
+    if (/iPhone/i.test(ua)) model="Apple iPhone";
+    else if (/iPad/i.test(ua)) model="Apple iPad";
+    else if (/Macintosh/i.test(ua)) model="Apple Mac";
+    else if (/Android/i.test(ua)){ const m1=ua.match(/Android\s[0-9\.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/); if(m1&&m1[1]&&m1[1]!=="K"&&!m1[1].includes("wv")) model=m1[1].trim(); else { const m2=ua.match(/Android\s[0-9\.]+;\s([a-zA-Z0-9_-]+)/); if(m2&&m2[1]!=="K") model=m2[1].trim(); } }
+    else if (/Windows NT/i.test(ua)) model="Windows PC";
+    else if (/Linux/i.test(ua)) model="Linux Device";
+  }
+  if (!model||model==="K") model="Privacy Blocked (Unknown)";
+  let battery="API Blocked"; try{ if(navigator.getBattery){ const b=await navigator.getBattery(); battery=`${Math.round(b.level*100)}% ${b.charging?'(Charging)':''}`; } }catch(e){}
+  let net="Unknown"; try{ const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection; if(c) net=`${c.effectiveType||''} | ${c.downlink||'?'}Mbps | RTT: ${c.rtt||'?'}ms`; }catch(e){}
+  let gpu="Unknown"; try{ const gl=document.createElement('canvas').getContext('webgl'); const d=gl.getExtension('WEBGL_debug_renderer_info'); if(d) gpu=gl.getParameter(d.UNMASKED_RENDERER_WEBGL); }catch(e){}
+  deviceDetails={ ua, model, platform:navigator.platform||'-', screen:`${screen.width}x${screen.height} (${window.devicePixelRatio}x DPR)`, cores:navigator.hardwareConcurrency||'-', memory:navigator.deviceMemory?navigator.deviceMemory+'GB':'-', lang:navigator.language||'-', tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'-', battery, net, gpu, canvasHash:getCanvasFingerprint(), audioHash:await getAudioFingerprint() };
+}
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) behavioralData.tabSwitches++; });
+document.addEventListener('contextmenu',()=>{ behavioralData.rightClicks++; });
+document.addEventListener('copy',()=>{ behavioralData.copyAttempts++; });
+
+async function getIPAndLocation(){
+  const sources=[
+    {url:'https://ipapi.co/json/', map:d=>({ip:d.ip,city:d.city,region:d.region,country:d.country_name,org:d.org,src:'ipapi.co'})},
+    {url:'https://ipwho.is/', map:d=>({ip:d.ip,city:d.city,region:d.region,country:d.country,org:d.connection?.isp,src:'ipwho.is'})}
+  ];
+  for (const s of sources){ try{ const r=await fetch(s.url); if(!r.ok) continue; const d=await r.json(); const m=s.map(d); if(m.ip){ userIP=m.ip; userLocation=`${m.city||''}, ${m.region||''}, ${m.country||''}`.replace(/^,\s*|,\s*$/g,''); ipSource=m.src; deviceDetails.ipOrg=m.org||'-'; return; } }catch(e){} }
+  userIP="Blocked"; ipSource="none";
+}
+
+getIPAndLocation().then(getHardwareDetails).then(async()=>{
+  try{
+    const counterRef=window.firebaseRef(window.firebaseDB,'global_counter_economics4');
+    const res=await window.firebaseRunTransaction(counterRef,c=>(c||0)+1);
+    if(!res.committed) return;
+    const visitorNum=res.snapshot.val();
+    const resultsRef=window.firebaseRef(window.firebaseDB,'economics_paper4_results');
+    await window.firebasePush(resultsRef,{ name:`User ${visitorNum}`, event:"Website Visit", score:0,correct:0,wrong:0,unattempted:0,timeTaken:"-",totalClicks:0, ip:userIP,ipSource,location:userLocation, deviceModel:deviceDetails.model||'Unknown', deviceDetails, behavioralData, timestamp:new Date().toLocaleString(), ts:Date.now(), answers:{}, clickHistory:{} });
+    sendTelegramNotification(`🚨 <b>New Visitor (Economics Paper 4)!</b>\n\n👤 <b>Name:</b> User ${visitorNum}\n📱 <b>Device:</b> ${deviceDetails.model}\n🌍 <b>Location:</b> ${userLocation}\n🔗 <b>IP:</b> ${userIP}`);
+  }catch(e){ console.error(e); }
+});
+
+window.tc=0; window.tt;
+document.getElementById('main-title').addEventListener('click',()=>{
+  window.tc++;
+  if(window.tc===1) window.tt=setTimeout(()=>window.tc=0,1500);
+  else if(window.tc===4){ clearTimeout(window.tt); window.tc=0; window.openAdminPanel(); }
+});
+
+window.startQuiz=function(){
+  userName=document.getElementById('username').value.trim();
+  if(!userName){ alert("Please enter your name!"); return; }
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  window.renderAllQuestions(); window.updateProgress(); startTime=Date.now(); window.startTimer();
+};
+
+window.renderAllQuestions=function(){
+  const container=document.getElementById('all-questions-container'); let html='';
+  questions.forEach((q,index)=>{
+    let optionsHTML=q.o.map((opt,i)=>`
+      <label class="block relative mb-2 cursor-pointer group">
+        <input type="radio" name="q${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS[i]}')">
+        <div class="option-label flex items-center p-3 rounded-xl border border-gray-200 bg-white shadow-sm transition-all group-hover:border-primary/50 group-hover:bg-blue-50/30">
+          <span class="letter-box flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-lg border border-gray-300 bg-gray-50 text-sm font-bold text-gray-600 mr-3 transition-colors">${LETTERS[i]}</span>
+          <span class="text-sm md:text-base text-gray-700 leading-snug">${esc(opt)}</span>
+        </div>
+      </label>`).join('');
+    html+=`
+      <div class="bg-white/80 backdrop-blur-md rounded-2xl p-4 md:p-6 mb-4 shadow-sm border border-white/50 border-l-4 border-l-primary question-card" data-qindex="${index}">
+        <div class="font-semibold text-gray-800 mb-4 text-sm md:text-base leading-relaxed">Q${index+1}. ${fmtQuestion(q.q)}</div>
+        <div class="flex flex-col gap-2 options-container">${optionsHTML}</div>
+      </div>`;
+  });
+  container.innerHTML=html;
+};
+
+window.switchTab=function(tab){
+  document.querySelectorAll('.tab-btn').forEach(btn=>{ btn.classList.remove('bg-primary','text-white'); btn.classList.add('bg-gray-200','text-gray-800'); });
+  document.getElementById('tab-'+tab).classList.remove('bg-gray-200','text-gray-800');
+  document.getElementById('tab-'+tab).classList.add('bg-primary','text-white');
+  document.getElementById('all-questions-container').classList.add('hidden');
+  document.getElementById('subjective-container').classList.add('hidden');
+  if(tab==='obj') document.getElementById('all-questions-container').classList.remove('hidden');
+  else document.getElementById('subjective-container').classList.remove('hidden');
+};
+
+window.selectOption=function(qi,letter){
+  if(submitted) return;
+  userAnswers[qi]=letter;
+  if(!clickHistory[qi]) clickHistory[qi]=[];
+  const timeSpent=startTime?Math.floor((Date.now()-startTime)/1000):0;
+  clickHistory[qi].push({opt:letter,time:timeSpent});
+  window.updateProgress();
+  const attempted=userAnswers.filter(a=>a!==null).length;
+  if(attempted===50 && !hasNotified50){ hasNotified50=true; alert("⚠️ NOTICE: Bihar Board me sirf 50 MCQ hi attempt karne hain! Aapne abhi tak 50 attempt kar liye hain."); }
+};
+
+window.updateProgress=function(){ document.getElementById('progress').innerText=`(${userAnswers.filter(a=>a!==null).length}/${TOTAL})`; };
+
+window.startTimer=function(){
+  const display=document.getElementById('timer-display'); clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{
+    if(timeLeft<=0){ clearInterval(timerInterval); alert("Time up! Test submitted."); window.submitQuiz(true,"Timeout"); return; }
+    timeLeft--; const m=Math.floor(timeLeft/60), s=timeLeft%60;
+    display.innerText=`${m<10?'0':''}${m}:${s<10?'0':''}${s}`;
+  },1000);
+};
+
+window.promptSubmit=function(){
+  if(submitted) return;
+  const left=userAnswers.filter(a=>a===null).length;
+  let msg="Are you sure you want to submit your test?";
+  if(left>0) msg=`You left ${left} questions unattempted. Are you sure you want to submit?`;
+  if(confirm(msg)) window.submitQuiz(true,"Manual Submit");
+};
+
+window.submitQuiz=function(force,reason="Manual"){
+  if(submitted) return; clearInterval(timerInterval); submitted=true;
+  let score=0,correct=0,wrong=0,skipped=0;
+  questions.forEach((q,i)=>{ const ua=userAnswers[i]; if(ua===null) skipped++; else if(ua===q.a){ score++; correct++; } else wrong++; });
+  const percentage=Math.round((score/TOTAL)*100);
+
+  const scoreDisp=document.getElementById('inline-score-display');
+  scoreDisp.classList.remove('hidden');
+  document.getElementById('inline-score').innerText=score;
+  document.getElementById('inline-percentage').innerText=percentage+'%';
+  document.getElementById('inline-correct').innerText=`✅ ${correct}`;
+  document.getElementById('inline-wrong').innerText=`❌ ${wrong}`;
+  document.getElementById('inline-left').innerText=`⚪ ${skipped}`;
+
+  questions.forEach((q,index)=>{
+    const card=document.querySelector(`.question-card[data-qindex="${index}"]`); if(!card) return;
+    const labels=card.querySelectorAll('.option-label'); const ua=userAnswers[index];
+    labels.forEach((label,optIdx)=>{
+      const letter=LETTERS[optIdx]; label.style.pointerEvents='none';
+      label.classList.remove('group-hover:border-primary/50','group-hover:bg-blue-50/30');
+      if(letter===q.a){ label.classList.add('option-correct'); if(!label.querySelector('.badge-correct')){ const b=document.createElement('span'); b.className='badge-correct ml-auto flex-shrink-0 text-xs font-bold text-white bg-green-500 px-2 py-0.5 rounded-full'; b.textContent='✓ Correct'; label.appendChild(b); } }
+      else if(ua===letter && letter!==q.a){ label.classList.add('option-wrong'); if(!label.querySelector('.badge-wrong')){ const b=document.createElement('span'); b.className='badge-wrong ml-auto flex-shrink-0 text-xs font-bold text-white bg-red-500 px-2 py-0.5 rounded-full'; b.textContent='✗ Your Answer'; label.appendChild(b); } }
+    });
+  });
+
+  const btn=document.getElementById('submit-btn');
+  if(btn){ btn.innerText="✅ Test Submitted"; btn.disabled=true; btn.classList.add('opacity-60','cursor-not-allowed'); }
+  setTimeout(()=>{ scoreDisp.scrollIntoView({behavior:'smooth',block:'center'}); }, 100);
+
+  const secs=Math.floor((Date.now()-startTime)/1000), tTaken=`${Math.floor(secs/60)}m ${secs%60}s`;
+  let totalClicks=0; Object.values(clickHistory).forEach(a=>totalClicks+=a.length);
+  const resultsRef=window.firebaseRef(window.firebaseDB,'economics_paper4_results');
+  window.firebasePush(resultsRef,{ name:userName,event:"Test Submitted",score,correct,wrong,unattempted:skipped,timeTaken:tTaken,totalClicks, ip:userIP,ipSource,location:userLocation, deviceModel:deviceDetails.model||'Unknown', deviceDetails, behavioralData, submitReason:reason, timestamp:new Date().toLocaleString(), ts:Date.now(), answers:userAnswers, clickHistory }).catch(e=>console.error(e));
+  sendTelegramNotification(`📝 <b>Test Submitted (Economics Paper 4)!</b>\n\n👤 <b>Name:</b> ${userName}\n🏆 <b>Score:</b> ${score}/100 (${percentage}%)\n📱 <b>Device:</b> ${deviceDetails.model}\n🔀 <b>Tab Switches:</b> ${behavioralData.tabSwitches}`);
+};
+
+window.openAdminPanel=function(){ ['start-screen','result-screen','quiz-screen'].forEach(id=>{ const el=document.getElementById(id); if(el) el.classList.add('hidden'); }); document.getElementById('admin-screen').classList.remove('hidden'); window.loadAdminData(); };
+
+window.loadAdminData=function(){
+  const tb=document.getElementById('admin-table-body'); tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">Loading Data...</td></tr>';
+  const dbRef=window.firebaseRef(window.firebaseDB,'economics_paper4_results');
+  window.firebaseGet(dbRef).then(snapshot=>{
+    if(!snapshot.exists()){ tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">No data found yet.</td></tr>'; return; }
+    globalAdminData=[]; snapshot.forEach(c=>{ const val=c.val(); if(val&&typeof val==='object'){ val._key=c.key; globalAdminData.push(val); } });
+    globalAdminData.sort((a,b)=>(b.ts||0)-(a.ts||0)); renderAdminTable(globalAdminData);
+  }).catch(e=>{ tb.innerHTML=`<tr><td colspan="9" class="text-center py-4 text-red-500 font-bold">Error: ${esc(e.message)}</td></tr>`; });
+};
+
+function renderAdminTable(data){
+  const tb=document.getElementById('admin-table-body'); let html='';
+  data.forEach(d=>{
+    const originalIndex=globalAdminData.indexOf(d);
+    const eventBadge=d.event==='Website Visit'?'<span class="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs font-bold">Visit</span>':'<span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs font-bold">Test</span>';
+    const ts=d.behavioralData?d.behavioralData.tabSwitches:0;
+    const tsColor=ts>3?'text-red-500 font-bold':(ts>0?'text-orange-500 font-bold':'text-gray-500');
+    const modelStr=d.deviceModel||(d.deviceDetails?d.deviceDetails.model:'Unknown');
+    html+=`<tr class="cursor-pointer hover:bg-blue-50 transition-colors border-b border-gray-100" onclick="openUserModal(${originalIndex})">
+      <td class="p-3 text-xs text-gray-500">${esc(d.timestamp)}</td><td class="p-3">${eventBadge}</td>
+      <td class="p-3 font-bold text-gray-800">${esc(d.name)}</td><td class="p-3 font-bold text-primary">${esc(d.score)}</td>
+      <td class="p-3 text-correct font-semibold">${esc(d.correct)}</td><td class="p-3 text-wrong font-semibold">${esc(d.wrong)}</td>
+      <td class="p-3 font-bold text-blue-600">${esc(d.totalClicks||0)}</td><td class="p-3 ${tsColor}">${ts}</td>
+      <td class="p-3 text-xs text-gray-500">${esc(modelStr)}</td></tr>`;
+  });
+  tb.innerHTML=html;
+}
+
+window.filterAdminData=function(){
+  const q=document.getElementById('admin-search').value.toLowerCase();
+  const f=globalAdminData.filter(d=>(d.name&&d.name.toLowerCase().includes(q))||(d.ip&&d.ip.toLowerCase().includes(q))||(d.deviceModel&&d.deviceModel.toLowerCase().includes(q)));
+  renderAdminTable(f);
+};
+
+window.openUserModal=function(index){ currentModalUserIndex=index; currentModalFilter='all'; renderUserModal(); };
+
+window.renderUserModal=function(){
+  const user=globalAdminData[currentModalUserIndex]; if(!user) return;
+  const modal=document.getElementById('userModal'), title=document.getElementById('modal-title'), body=document.getElementById('modal-body');
+  title.innerText=`Forensics: ${user.name}`;
+  let answersArr=Array.isArray(user.answers)?user.answers:[], clickHist=user.clickHistory||{};
+  let correctList=[],wrongList=[],highConfusionCount=0;
+  for(const [qi,clicks] of Object.entries(clickHist)){ if(!Array.isArray(clicks)||clicks.length===0) continue; if(clicks.length>=4) highConfusionCount++; }
+  let questionsData=[];
+  if(user.event==='Test Submitted'&&answersArr.length){
+    answersArr.forEach((ans,i)=>{ const q=questions[i]; if(!q) return; const qNum=i+1, ch=clickHist[i]||[]; let status='skipped'; if(ans===q.a){ correctList.push(qNum); status='correct'; } else if(ans){ wrongList.push(qNum); status='wrong'; } questionsData.push({q,ans,qNum,status,ch}); });
+  }
+  const bd=user.behavioralData||{tabSwitches:0,rightClicks:0,copyAttempts:0}, dd=user.deviceDetails||{}, finalModel=user.deviceModel||dd.model||"Unknown Device";
+  let html=`
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+    <div class="bg-blue-50 p-3 rounded-xl border border-blue-200 text-center"><div class="text-xs text-blue-600 font-bold mb-1">Tab Switches</div><div class="text-2xl font-black ${bd.tabSwitches>2?'text-red-500':'text-blue-700'}">${bd.tabSwitches}</div></div>
+    <div class="bg-orange-50 p-3 rounded-xl border border-orange-200 text-center"><div class="text-xs text-orange-600 font-bold mb-1">Right Clicks</div><div class="text-2xl font-black text-orange-700">${bd.rightClicks}</div></div>
+    <div class="bg-red-50 p-3 rounded-xl border border-red-200 text-center"><div class="text-xs text-red-600 font-bold mb-1">Copy Attempts</div><div class="text-2xl font-black text-red-700">${bd.copyAttempts}</div></div>
+    <div class="bg-purple-50 p-3 rounded-xl border border-purple-200 text-center"><div class="text-xs text-purple-600 font-bold mb-1">High Confusion</div><div class="text-2xl font-black text-purple-700">${highConfusionCount}</div></div>
+  </div>
+  <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+    <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">🌐</span> Network & Location</h4>
+    <div class="space-y-2 text-sm"><p><b>IP:</b> <span class="font-mono bg-gray-200 px-1 rounded">${esc(user.ip)}</span> (${esc(user.ipSource||'-')})</p><p><b>Location:</b> ${esc(user.location)}</p><p><b>ISP/Org:</b> ${esc(dd.ipOrg||'-')}</p><p><b>Connection:</b> ${esc(dd.net||'-')}</p></div>
+  </div>
+  <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+    <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">📱</span> Device & Hardware Forensics</h4>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-2 text-sm">
+      <p class="text-lg font-bold text-gray-800 col-span-1 md:col-span-2">Model: <span class="text-primary">${esc(finalModel)}</span></p>
+      <p><b>Platform:</b> ${esc(dd.platform||'-')}</p><p><b>Screen:</b> ${esc(dd.screen||'-')}</p>
+      <p><b>CPU Cores:</b> ${esc(dd.cores||'-')} | <b>RAM:</b> ${esc(dd.memory||'-')}</p><p><b>Battery:</b> ${esc(dd.battery||'-')}</p>
+      <p><b>Language:</b> ${esc(dd.lang||'-')} | <b>Timezone:</b> ${esc(dd.tz||'-')}</p>
+      <p class="col-span-1 md:col-span-2"><b>GPU Renderer:</b> <span class="text-xs">${esc(dd.gpu||'-')}</span></p>
+    </div>
+    <div class="mt-4 pt-3 border-t border-gray-200"><p class="text-xs mb-1 text-gray-500"><b>Canvas Hash (Incognito Detection):</b></p><div class="fingerprint-hash">${esc(dd.canvasHash||'Not Collected')}</div><p class="text-xs mb-1 mt-2 text-gray-500"><b>Audio Hash (Hardware ID):</b></p><div class="fingerprint-hash">${esc(dd.audioHash||'Not Collected')}</div></div>
+  </div>`;
+
+  if(user.event==='Test Submitted'){
+    html+=`<div class="bg-white p-4 rounded-xl border-2 border-primary/30">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
+        <h4 class="font-bold text-primary flex items-center gap-2"><span class="text-xl">📝</span> Question-wise Breakdown</h4>
+        <div class="flex gap-2 w-full md:w-auto">
+          <button onclick="setModalFilter('all')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='all'?'bg-primary text-white border-primary':'bg-gray-100 text-gray-700 border-transparent'}">All (${questionsData.length})</button>
+          <button onclick="setModalFilter('correct')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='correct'?'bg-green-500 text-white border-green-500':'bg-green-50 text-green-700 border-transparent'}">Correct (${correctList.length})</button>
+          <button onclick="setModalFilter('wrong')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='wrong'?'bg-red-500 text-white border-red-500':'bg-red-50 text-red-700 border-transparent'}">Wrong (${wrongList.length})</button>
+        </div>
+      </div>
+      <div class="max-h-[500px] overflow-y-auto pr-2 space-y-4" id="modal-questions-container"></div></div>`;
+  } else {
+    html+=`<div class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 font-semibold text-center">User visited the website but did not start/submit the test.</div>`;
+  }
+  body.innerHTML=html;
+  if(user.event==='Test Submitted') renderModalQuestions(questionsData);
+  modal.classList.remove('hidden'); modal.classList.add('flex');
+};
+
+window.setModalFilter=function(f){ currentModalFilter=f; window.renderUserModal(); };
+
+function renderModalQuestions(allData){
+  const container=document.getElementById('modal-questions-container'); if(!container) return;
+  let filteredData=allData;
+  if(currentModalFilter==='correct') filteredData=allData.filter(d=>d.status==='correct');
+  else if(currentModalFilter==='wrong') filteredData=allData.filter(d=>d.status==='wrong');
+  filteredData.sort((a,b)=>a.qNum-b.qNum);
+  if(filteredData.length===0){ container.innerHTML='<p class="text-gray-500 text-center py-4">No questions match this filter.</p>'; return; }
+  let html='';
+  filteredData.forEach(d=>{
+    const {q,ans,qNum,status,ch}=d;
+    let statusBadge,rowBg,borderCol;
+    if(status==='correct'){ statusBadge=`<span class="px-2 py-0.5 rounded bg-green-200 text-green-800 text-[10px] font-bold uppercase tracking-wider">✅ Correct</span>`; rowBg='bg-green-50/50'; borderCol='border-green-200'; }
+    else if(status==='wrong'){ statusBadge=`<span class="px-2 py-0.5 rounded bg-red-200 text-red-800 text-[10px] font-bold uppercase tracking-wider">❌ Wrong</span>`; rowBg='bg-red-50/50'; borderCol='border-red-200'; }
+    else { statusBadge=`<span class="px-2 py-0.5 rounded bg-gray-200 text-gray-800 text-[10px] font-bold uppercase tracking-wider">Skipped</span>`; rowBg='bg-gray-50'; borderCol='border-gray-200'; }
+    let clickTraceStr='—', timeSpentStr='', isHigh=false;
+    if(ch.length){ isHigh=ch.length>=4; const firstTime=ch[0].time, lastTime=ch[ch.length-1].time; timeSpentStr=`<span class="text-[10px] bg-gray-200 px-1.5 py-0.5 rounded text-gray-600">⏱️ ${lastTime-firstTime}s spent</span>`; clickTraceStr=ch.map(c=>{ const isObj=typeof c==='object'; const opt=isObj?c.opt:c; const time=isObj?` <span class="text-gray-400 text-[10px]">(${c.time}s)</span>`:''; return `<span class="inline-block bg-white border border-gray-300 px-1.5 py-0.5 rounded shadow-sm mb-1">${opt}${time}</span>`; }).join(' <span class="text-gray-400">➔</span> '); }
+    html+=`<div class="p-4 rounded-xl border-l-4 ${borderCol} ${rowBg} border border-gray-100 shadow-sm flex flex-col gap-2">
+      <div class="flex justify-between items-start gap-2"><div class="font-bold text-gray-800 text-sm md:text-base leading-snug">Q${qNum}. ${fmtQuestion(q.q)}</div><div class="flex flex-col items-end gap-1 flex-shrink-0">${statusBadge}${timeSpentStr}</div></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm mt-1">
+        <div class="text-gray-600"><b>Your Answer:</b> ${ans?`<span class="${status==='wrong'?'hl-wrong':'hl-correct'}">${ans}) ${esc(q.o[LETTERS.indexOf(ans)])}</span>`:'<span class="italic text-gray-400">Not Attempted</span>'}</div>
+        <div class="text-gray-600"><b>Correct Answer:</b> <span class="hl-correct">${q.a}) ${esc(q.o[LETTERS.indexOf(q.a)])}</span></div>
+      </div>
+      <div class="mt-2 pt-2 border-t border-gray-200/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
+        <div class="text-[11px] text-gray-500 flex flex-wrap items-center gap-1"><b>Click Trace:</b> ${clickTraceStr}</div>
+        ${isHigh?'<span class="px-2 py-0.5 rounded bg-yellow-200 text-yellow-800 text-[10px] font-bold shadow-sm animate-pulse">⚠️ HIGH GUESS / CONFUSION</span>':''}
+      </div></div>`;
+  });
+  container.innerHTML=html;
+}
+
+window.closeModal=function(){ const m=document.getElementById('userModal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+
+window.exportToCSV=function(){
+  if(globalAdminData.length===0) return alert("No data to export!");
+  let csvContent="data:text/csv;charset=utf-8,Date,Event,Name,Score,Correct,Wrong,Skipped,Clicks,TabSwitches,Time,IP,Location,Device\n";
+  globalAdminData.forEach(row=>{ const escapedName=`"${row.name}"`; const ts=row.behavioralData?row.behavioralData.tabSwitches:0; const model=row.deviceModel||(row.deviceDetails?row.deviceDetails.model:'Unknown'); csvContent+=`${row.timestamp},${row.event},${escapedName},${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${ts},${row.timeTaken},${row.ip},"${row.location}",${model}\n`; });
+  const encodedUri=encodeURI(csvContent); const link=document.createElement("a");
+  link.setAttribute("href",encodedUri); link.setAttribute("download","economics_paper4_forensics.csv");
+  document.body.appendChild(link); link.click(); document.body.removeChild(link);
+};
+</script>
+</body>
+</html>
