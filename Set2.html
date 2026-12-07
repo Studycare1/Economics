@@ -642,8 +642,29 @@ window.submitQuiz=function(force){
   const secs=Math.floor((Date.now()-startTime)/1000), tTaken=`${Math.floor(secs/60)}m ${secs%60}s`;
   let totalClicks=0; Object.values(clickHistory).forEach(a=>totalClicks+=a.length);
   
+  // ✅ SAVING DATA CORRECTLY TO FIREBASE
   const resultsRef=window.firebaseRef(window.firebaseDB,'econ_50min_results');
-  window.firebasePush(resultsRef,{ name:userName,event:"Test Submitted",score,correct,wrong,unattempted:skipped,timeTaken:tTaken,totalClicks, ip:userIP,ipSource,location:userLocation, deviceModel:deviceDetails.model||'Unknown', deviceDetails, behavioralData, timestamp:new Date().toLocaleString(), ts:Date.now(), answers:userAnswers, clickHistory, questionFirstSeen }).catch(e=>console.error(e));
+  window.firebasePush(resultsRef,{ 
+    name:userName,
+    event:"Test Submitted",
+    score,
+    correct,
+    wrong,
+    unattempted:skipped,
+    timeTaken:tTaken,
+    totalClicks,
+    ip:userIP,
+    ipSource,
+    location:userLocation, 
+    deviceModel:deviceDetails.model||'Unknown', 
+    deviceDetails, 
+    behavioralData, 
+    timestamp:new Date().toLocaleString(), 
+    ts:Date.now(), 
+    answers:userAnswers, // Array of answers
+    clickHistory,        // Object of click history
+    questionFirstSeen    // Object of first seen times
+  }).catch(e=>console.error(e));
 };
 
 window.openAdminPanel=function(){ ['start-screen','result-screen','quiz-screen'].forEach(id=>{ const el=document.getElementById(id); if(el) el.classList.add('hidden'); }); document.getElementById('admin-screen').classList.remove('hidden'); window.loadAdminData(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
@@ -700,22 +721,30 @@ window.renderUserModal=function(){
   const user=globalAdminData[currentModalUserIndex]; if(!user) return;
   const modal=document.getElementById('userModal'), title=document.getElementById('modal-title'), body=document.getElementById('modal-body');
   title.innerText=`Forensics: ${user.name}`;
-  let answersArr=Array.isArray(user.answers)?user.answers:[], clickHist=user.clickHistory||{};
+  
+  // ✅ SAFE ARRAY & OBJECT HANDLING FOR FIREBASE
+  let answersArr = Array.isArray(user.answers) ? user.answers : (user.answers ? Object.values(user.answers) : []);
+  let clickHist = user.clickHistory || {};
   let qFirstSeen = user.questionFirstSeen || {};
+  
   let correctList=[],wrongList=[],doubtList=[],highConfusionCount=0;
   let questionsData=[];
-  if(user.event==='Test Submitted'&&answersArr.length){
-    answersArr.forEach((ans,i)=>{ 
+  
+  if(user.event==='Test Submitted' && answersArr.length > 0){
+    // Limit to actual questions length to avoid index errors
+    answersArr.slice(0, questions.length).forEach((ans, i) => {
       const q=questions[i]; if(!q) return; 
-      const qNum=i+1, ch=clickHist[i]||[]; 
+      const qNum=i+1;
+      const ch = clickHist[i] || clickHist[String(i)] || [];
       const doubt = detectDoubt(ch);
       let status='skipped'; 
       if(ans===q.a){ correctList.push(qNum); status='correct'; } 
-      else if(ans){ wrongList.push(qNum); status='wrong'; } 
+      else if(ans){ wrongList.push(qNum); status='wrong'; }
       if (doubt.level === 'High') { doubtList.push(qNum); highConfusionCount++; }
       questionsData.push({q,ans,qNum,status,ch,doubt,firstSeen:qFirstSeen[i]??null}); 
     });
   }
+
   const bd=user.behavioralData||{tabSwitches:0,rightClicks:0,copyAttempts:0}, dd=user.deviceDetails||{}, finalModel=user.deviceModel||dd.model||"Unknown Device";
   const accuracy = questionsData.length ? ((correctList.length / questionsData.length) * 100).toFixed(1) : 0;
 
