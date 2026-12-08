@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studycare - Economics XII Intermediate 2025 (Forensic)</title>
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { sans: ['Poppins','system-ui','sans-serif'] },
+      colors: {
+        primary:'#0ea5e9', primaryDark:'#0284c7', primaryLight:'#e0f2fe',
+        correct:'#10b981', wrong:'#ef4444', unattempted:'#94a3b8',
+        ink:'#0f172a', paper:'#f0f9ff'
+      }
+    }
+  }
+}
+</script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --blue:#0ea5e9; --blue-d:#0284c7; --ink:#0f172a;
+    --paper:#f0f9ff; --card:#ffffff;
+    --green:#10b981; --red:#ef4444; --slate:#64748b;
+  }
+  *{ -webkit-tap-highlight-color: transparent; }
+  html,body{ overscroll-behavior-y:contain; }
+  body{
+    background:
+      radial-gradient(1100px 500px at 12% -8%, #bae6fd 0%, transparent 60%),
+      radial-gradient(900px 480px at 90% 0%, #e0f2fe 0%, transparent 55%),
+      linear-gradient(180deg,#f0f9ff 0%, #e0f2fe 40%, #f8fafc 100%);
+    color:var(--ink);
+    font-family:'Poppins',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    min-height:100vh;
+  }
+  .glass { background: rgba(255,255,255,.78); backdrop-filter: blur(14px) saturate(140%); border:1px solid rgba(255,255,255,.9); }
+  .card { background: var(--card); border:1px solid #e0f2fe; border-radius:20px; }
+
+  #main-title{
+    font-size: 2.4rem; letter-spacing:-.5px;
+    background: linear-gradient(180deg,#38bdf8 0%, #0ea5e9 55%, #0284c7 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 10px rgba(14,165,233,.25)); transition: transform .15s ease;
+  }
+  #main-title:hover{ transform: scale(1.02); }
+  @media(min-width:768px){ #main-title{ font-size: 3.1rem; } }
+
+  .btn-3d {
+    position:relative; display:inline-flex; align-items:center; justify-content:center;
+    gap:.55rem; font-weight:700; color:#fff; border-radius:16px;
+    padding:.95rem 1.4rem; background:linear-gradient(180deg,#38bdf8 0%, #0ea5e9 55%, #0284c7 100%);
+    box-shadow: 0 1px 0 #0284c7, 0 2px 0 #0369a1, 0 3px 0 #075985, 0 4px 0 #0c4a6e, 0 10px 20px rgba(14,165,233,.35);
+    transform: translateY(0); transition: transform .08s ease, box-shadow .08s ease, filter .15s ease;
+    border:1px solid rgba(255,255,255,.25); text-shadow: 0 1px 0 rgba(0,0,0,.18);
+    user-select:none; cursor:pointer;
+  }
+  .btn-3d:hover{ transform: translateY(-1px); filter:brightness(1.05); }
+  .btn-3d:active{ transform: translateY(3px); box-shadow: 0 1px 0 #0c4a6e, 0 2px 0 #0c4a6e, inset 0 1px 2px rgba(0,0,0,.18); }
+  .btn-3d:disabled{ filter:grayscale(.3) brightness(.9); cursor:not-allowed; transform:none; }
+
+  .btn-3d-light{
+    color:#0ea5e9; background:linear-gradient(180deg,#ffffff 0%, #e0f2fe 100%);
+    box-shadow: 0 1px 0 #bae6fd, 0 2px 0 #7dd3fc, 0 3px 0 #38bdf8, 0 4px 0 #0ea5e9, 0 8px 14px rgba(14,165,233,.18);
+    border:1px solid #bae6fd; text-shadow:none;
+  }
+  .btn-3d-green{
+    background: linear-gradient(180deg,#34d399 0%, #10b981 55%, #059669 100%);
+    box-shadow: 0 1px 0 #059669, 0 2px 0 #047857, 0 3px 0 #065f46, 0 4px 0 #064e3b, 0 10px 20px rgba(16,185,129,.35);
+  }
+
+  .tab-btn{ position:relative; padding:.7rem 1.1rem; border-radius:14px; font-weight:700; font-size:.86rem; white-space:nowrap; transition: all .18s ease; border:1px solid #e0f2fe; color:#334155; background:#f8fafc; cursor:pointer; }
+  .tab-btn.active{ color:#fff; background:linear-gradient(180deg,#38bdf8, #0ea5e9 60%, #0284c7); border-color:#0ea5e9; box-shadow: 0 6px 16px rgba(14,165,233,.3); }
+
+  .question-card{
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border:1px solid #e0f2fe; border-radius: 22px;
+    box-shadow: 0 2px 4px rgba(15,23,42,.03), 0 12px 28px rgba(14,165,233,.06);
+    position:relative; overflow:hidden; animation: cardIn .35s ease both;
+  }
+  .question-card::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:6px;
+    background: linear-gradient(180deg,#38bdf8, #0ea5e9 60%, #0284c7);
+    border-radius:22px 0 0 22px;
+  }
+  @keyframes cardIn{ from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
+
+  .qnum-badge{
+    display:inline-flex; align-items:center; justify-content:center;
+    min-width:2.6em; height:2.6em; padding:0 .6em;
+    background: linear-gradient(180deg,#38bdf8, #0ea5e9 60%, #0284c7);
+    color:#fff; font-weight:800; font-size:.9rem; border-radius:14px;
+    margin-right:.6rem; vertical-align:middle; flex-shrink:0;
+  }
+
+  .qtext{ font-size:1.045rem; line-height:1.85; color:#0f172a; font-weight:600; }
+  @media(min-width:768px){ .qtext{ font-size:1.11rem; } }
+
+  .option-label{
+    position:relative; display:flex; align-items:flex-start; gap:.75rem;
+    padding:.9rem 1rem; border-radius:16px; cursor:pointer;
+    border:1.6px solid #f1f5f9; background:#ffffff; transition: all .16s ease;
+  }
+  .option-label:hover{ border-color:#7dd3fc; background:#f0f9ff; transform:translateY(-1px); }
+
+  .letter-box{
+    flex-shrink:0; width:2.1rem; height:2.1rem; display:flex; align-items:center; justify-content:center;
+    border-radius:11px; font-weight:800; font-size:.85rem; color:#46557a;
+    background:linear-gradient(180deg,#ffffff,#f0f9ff); border:1.6px solid #bae6fd;
+  }
+  .option-radio{ display:none; }
+  .option-radio:checked + .option-label{ border-color:#0ea5e9; background: linear-gradient(180deg,#f0f9ff, #e0f2fe); }
+  .option-radio:checked + .option-label .letter-box{ background: linear-gradient(180deg,#38bdf8, #0ea5e9 60%, #0284c7); border-color:#0ea5e9; color:#fff; }
+
+  .option-correct{ background: linear-gradient(180deg,#ecfdf5, #d1fae5) !important; border-color:#10b981 !important; }
+  .option-correct .letter-box{ background: linear-gradient(180deg,#34d399, #10b981 60%, #059669) !important; color:#fff !important; border-color:#10b981 !important; }
+  .option-wrong{ background: linear-gradient(180deg,#fef2f2, #fee2e2) !important; border-color:#ef4444 !important; }
+  .option-wrong .letter-box{ background: linear-gradient(180deg,#f87171, #ef4444 60%, #b91c1c) !important; color:#fff !important; border-color:#ef4444 !important; }
+
+  .hl{ background:#fef08a; color:#854d0e; padding:1px 5px; border-radius:5px; font-weight:700; }
+  .hl-correct{ background:#d1fae5; color:#065f46; padding:1px 5px; border-radius:5px; font-weight:700; }
+  .hl-wrong{ background:#fee2e2; color:#991b1b; padding:1px 5px; border-radius:5px; font-weight:700; }
+
+  .badge-mark{ display:inline-flex; align-items:center; font-size:10.5px; font-weight:800; color:#0ea5e9; background:#e0f2fe; padding:3px 9px; border-radius:999px; margin-left:.5em; vertical-align:middle; border:1px solid #bae6fd; }
+  .badge-correct{ background: linear-gradient(180deg,#34d399, #10b981); color:#fff; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; }
+  .badge-wrong{ background: linear-gradient(180deg,#f87171, #ef4444); color:#fff; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; }
+
+  .timer-pill{
+    background: linear-gradient(180deg,#ffffff,#f0f9ff); color:#0ea5e9; font-weight:800; font-size:1rem;
+    padding:.45rem 1rem; border-radius:12px; border:1px solid #bae6fd;
+    font-variant-numeric: tabular-nums; min-width:96px; text-align:center;
+  }
+  .timer-warn{ color:#ef4444; animation: pulse 1.2s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1} 50%{opacity:.55} }
+
+  .progress-bar-outer{ height:6px; background:#e0f2fe; border-radius:999px; overflow:hidden; }
+  .progress-bar-inner{ height:100%; background:linear-gradient(90deg,#38bdf8,#0ea5e9); border-radius:999px; transition: width .35s ease; }
+
+  .fingerprint-hash{ font-family:ui-monospace,monospace; font-size:10px; background:#e0f2fe; padding:3px 6px; border-radius:5px; word-break:break-all; }
+
+  .admin-row{ transition: background .12s ease; }
+  .admin-row:hover{ background:#f0f9ff; cursor:pointer; }
+
+  .modal-scroll::-webkit-scrollbar{ width:8px; }
+  .modal-scroll::-webkit-scrollbar-thumb{ background:#bae6fd; border-radius:8px; }
+
+  .pill-heading{ display:inline-flex; align-items:center; font-size:.78rem; font-weight:800; color:#0ea5e9; background:#e0f2fe; padding:5px 12px; border-radius:999px; }
+
+  @media (max-width:640px){
+    .btn-3d{ padding:.85rem 1.1rem; font-size:.92rem; }
+    .qnum-badge{ min-width:2.2em; height:2.2em; font-size:.8rem; }
+    .qtext{ font-size:.98rem; }
+    #main-title{ font-size: 2rem; }
+  }
+  @keyframes popIn { 0%{opacity:0;transform:scale(.95)} 100%{opacity:1;transform:scale(1)} }
+</style>
+</head>
+<body class="pb-24">
+
+<!-- ========== HEADER ========== -->
+<div class="pt-8 pb-4 relative">
+  <div class="max-w-5xl mx-auto px-4 flex items-center justify-between">
+    <div>
+      <div class="text-[18px] font-black tracking-[4px] text-primary/70 uppercase mb-1">Studycare</div>
+      <h1 id="main-title" class="font-extrabold cursor-pointer select-none tracking-tight leading-tight">
+        Economics <span style="background:linear-gradient(180deg,#7dd3fc,#0ea5e9 60%,#0284c7);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">2025</span>
+      </h1>
+      <p class="text-sm md:text-base text-slate-500 font-semibold mt-1">• 100 MCQs • 50 Minutes</p>
+    </div>
+    <div class="hidden md:flex items-center gap-2">
+      <div class="pill-heading">🔒 Forensic Mode</div>
+      <div class="pill-heading">📘 I.Com.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== START SCREEN ========== -->
+<div class="max-w-3xl mx-auto px-4 my-4" id="start-screen">
+  <div class="glass rounded-3xl p-6 md:p-8 shadow-[0_10px_40px_-12px_rgba(14,165,233,.25)]">
+    <div class="rounded-2xl p-5 mb-6" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd); border:1px solid #7dd3fc;">
+      <div class="flex items-start gap-3">
+        <div class="text-2xl">📝</div>
+        <div>
+          <h4 class="text-primary font-bold mb-1">Instructions for Candidates</h4>
+          <ul class="text-sm space-y-1 text-slate-700 list-disc ml-4">
+            <li>Total Objective Questions: <b>100</b> (Answer any 50) | <b>Time: 50 Mins</b></li>
+            <li>Section-B: Short Answer Questions (Q1–30, 2 marks each, Answer any 15)</li>
+            <li>No negative marking for wrong answers.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <label class="block text-sm font-bold text-ink mb-2">Your Full Name</label>
+    <input type="text" id="username"
+      class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none mb-6 transition-all text-lg bg-white"
+      placeholder="Enter your name to begin">
+    <button class="btn-3d w-full text-lg" onclick="startQuiz()">
+      <span class="text-xl">▶</span> Start Test
+    </button>
+  </div>
+</div>
+
+<!-- ========== QUIZ SCREEN ========== -->
+<div id="quiz-screen" class="hidden">
+  <div class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-slate-200/70 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-b from-sky-500 to-sky-700 flex items-center justify-center text-white font-black shadow-md">EC</div>
+        <div class="min-w-0">
+          <div class="text-xs text-slate-500 font-semibold">Economics 2025 <span id="progress" class="text-primary font-black"></span></div>
+          <div class="text-sm font-extrabold text-ink truncate">I.Com. • Intermediate</div>
+        </div>
+      </div>
+      <div id="timer-display" class="timer-pill">50:00</div>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 pb-2">
+      <div class="progress-bar-outer"><div class="progress-bar-inner" id="progress-bar" style="width:0%"></div></div>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto">
+      <button onclick="switchTab('obj')" id="tab-obj" class="tab-btn active">Section A • Objective</button>
+      <button onclick="switchTab('desc')" id="tab-desc" class="tab-btn">Section B • Subjective</button>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-3 md:px-4 mt-4" id="all-questions-container"></div>
+  <div id="subjective-container" class="hidden max-w-5xl mx-auto px-3 md:px-4 mt-4"><div id="desc-ans-container" class="space-y-4"></div></div>
+
+  <div class="text-center mt-10 mb-6 px-4">
+    <button id="submit-btn" class="btn-3d btn-3d-green w-full md:w-auto text-lg md:px-16" onclick="promptSubmit()">
+      <span class="text-xl">✅</span> Submit Test
+    </button>
+  </div>
+
+  <div id="inline-score-display" class="hidden max-w-5xl mx-auto px-3 md:px-4 mb-10">
+    <div class="card p-6 text-center animate-[popIn_.35s_ease-out]">
+      <div class="pill-heading mb-3">📊 Your Result</div>
+      <div class="flex justify-center flex-wrap gap-8 items-center mt-2">
+        <div><div class="text-5xl font-black text-primary" id="inline-score">0</div><div class="text-xs text-slate-500 font-bold mt-1">SCORE / 100</div></div>
+        <div class="w-px h-14 bg-slate-200 hidden md:block"></div>
+        <div><div class="text-5xl font-black text-emerald-600" id="inline-percentage">0%</div><div class="text-xs text-slate-500 font-bold mt-1">PERCENTAGE</div></div>
+      </div>
+      <div class="flex justify-center flex-wrap gap-3 mt-5 text-sm font-bold">
+        <span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-4 py-2 rounded-xl" id="inline-correct">✅ 0 Correct</span>
+        <span class="text-red-700 bg-red-50 border border-red-200 px-4 py-2 rounded-xl" id="inline-wrong">❌ 0 Wrong</span>
+        <span class="text-slate-600 bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl" id="inline-left">⚪ 0 Skipped</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ADMIN SCREEN ========== -->
+<div class="hidden max-w-7xl mx-auto my-6 p-4 md:p-6" id="admin-screen">
+  <div class="card p-5 md:p-6 shadow-xl">
+    <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+      <div>
+        <div class="pill-heading mb-1">🔒 Forensic Admin</div>
+        <h2 class="text-xl md:text-2xl font-extrabold text-ink">Session Analytics</h2>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <input type="text" id="admin-search" onkeyup="filterAdminData()" placeholder="Search name, IP, device..." class="px-3 py-2 rounded-xl border border-slate-200 outline-none text-sm w-56 focus:border-primary">
+        <button class="btn-3d btn-3d-light text-sm py-2 px-4" onclick="loadAdminData()">🔄 Refresh</button>
+        <button class="btn-3d btn-3d-green text-sm py-2 px-4" onclick="exportToCSV()">⬇ CSV</button>
+        <button class="btn-3d btn-3d-light text-sm py-2 px-4" onclick="exitAdmin()">Exit</button>
+      </div>
+    </div>
+    <div class="overflow-x-auto rounded-xl border border-slate-200">
+      <table class="w-full text-sm text-left whitespace-nowrap">
+        <thead class="bg-gradient-to-b from-sky-500 to-sky-700 text-white text-xs uppercase tracking-wider">
+          <tr><th class="p-3">Time</th><th class="p-3">Event</th><th class="p-3">Name</th><th class="p-3">Score</th><th class="p-3">✅</th><th class="p-3">❌</th><th class="p-3">Clicks</th><th class="p-3">Tabs</th><th class="p-3">Device</th></tr>
+        </thead>
+        <tbody id="admin-table-body" class="divide-y divide-slate-100"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MODAL ========== -->
+<div id="userModal" class="hidden fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm flex justify-center items-center p-3">
+  <div class="bg-white rounded-3xl shadow-2xl w-full max-w-5xl max-h-[95vh] flex flex-col overflow-hidden animate-[popIn_.2s_ease-out]">
+    <div class="flex justify-between items-center p-4 border-b bg-slate-50">
+      <h2 id="modal-title" class="text-lg font-extrabold text-primary truncate">User Forensics</h2>
+      <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-500 hover:text-red-500 hover:border-red-300 text-2xl leading-none flex items-center justify-center">&times;</button>
+    </div>
+    <div id="modal-body" class="modal-scroll p-4 md:p-6 overflow-y-auto space-y-5 text-sm"></div>
+  </div>
+</div>
+
+<!-- ========== MAIN SCRIPT ========== -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref, push, get, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyARE0CwN3iqfgFfmTrSv-tZ0EDiXiIeaIM",
+  authDomain: "studycare-physics.firebaseapp.com",
+  databaseURL: "https://studycare-physics-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "studycare-physics",
+  storageBucket: "studycare-physics.firebasestorage.app",
+  messagingSenderId: "72712119080",
+  appId: "1:72712119080:web:4476868e6eb2b4ad28661d"
+};
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+window.firebaseDB = database; window.firebaseRef = ref; window.firebasePush = push; window.firebaseRunTransaction = runTransaction; window.firebaseGet = get;
+
+const LETTERS = ['A','B','C','D'];
+
+// ================== ECONOMICS 2025 — 100 MCQs ==================
+// Format: Question|OptionA|OptionB|OptionC|OptionD|CorrectLetter
+const D=`Which of the following is studied under micro economics?|Individual Family|Individual Firm|Individual Industry|All of these|D
+Who gave the concept of Limited Resources and unlimited wants?|Adam Smith|Marshall|Robbins|Samuelson|C
+Which of the following is a factor(s) of production?|Land|Labour|Capital|All the above|D
+The word "micro" is firstly used by:|Marshall|Boulding|Keynes|Ragnar Frish|D
+"Micros" Which means "small" belongs to :|Arabian word|Greek word|German word|English word|B
+Which of the following is not a welfare economist?|Canon|Pigou|J.B.Say|Marshall|C
+The central problem of an economy is:|What to produce|How to produce|How to distribute produced goods|All the above|D
+Which economy has a co-existence of private and public sectors?|Capitalist|Socialist|Mixed|None of these|C
+In which economy decision are taken on the basis of price mechanism?|Socialist|Capitalist|Mixed|None of these|B
+The slope of a production possibility curve falls:|From left to right|From right to left|From top to bottom|From bottom to top|A
+Consumer behaviour is studied in :|Micro Economics|Macro Economics|Income Theory|None of these|A
+Which is the First law of Gossen?|Law of Demand|Law of diminishing Marginal utility|Law of Equi-Marginal utility|Consumer’s Surplus|B
+Budget line indicates|Price Ratio|Income Ratio|Cost ratio|None of these|A
+From which of the following is the slope of indifference curve is measured?|Increasing MRS|Marginal rate of transformation|Marginal rate of substitution (MRS)|None of these|C
+Consumption of every additional unit of commodity, marginal utility|Diminishing|Increasing|Remains Constant|Become & zero|A
+How we calculate marginal utility?|ΔTU/ΔQ|ΔMU/ΔQ|ΔQ/ΔTU|ΔQ/ΔMU|B
+Utility can be measured by:|Money|Exchange of goods|Weight of the goods|None of these|A
+Who propounded the ordinal utility theory?|Marshall|Pigou|Hicks & Allen|Ricardo|C
+Utility in economics means:|Want satisfying power of a commodity|Pleasure|Happiness|Usefulness|A
+When total utility is fixed then Marginal utility is:|Zero|Positive|Negative|Qualitative|A
+Demand curve generally slopes|Upward from left to right|Downward from left to right|Parallel to x-axis|Parallel to y-axis|B
+Which of the following is a reason for fall in demand?|Fall in income|Fall in number of buyers|Fall in taste of consumer|All the above|D
+Goods which can alternatively be used, are called:|Complementary goods|Substituted goods|Comfort goods|None of these|B
+With the rise in coffee price, the demand of tea:|Rise|Remains stable|Falls|None of these|A
+In the following the example of substitute goods is:|Tea and Sugar|Shoes and Socks|Pen and Ink|Tea and Coffee|D
+For luxury goods the demand is:|Inelastic|Elastic|Highly elastic|Perfectly inelastic|C
+Which of the following shows elasticity less than one?|Necessary Goods|Comforts goods|Luxuries goods|All of the above|A
+Who propounded the percentage or proportionate method of measuring elasticity of demand?|Marshall|Flux|Hicks|None of these|A
+How many types of elasticity of demand has?|Three|Five|Six|Seven|B
+Elasticity of demand for substitute goods is:|Zero|Positive|Negative|Always less than unity|B
+If the increase in income of consumer reduces the demand of commodity "X", the commodity "X" will be:|Life Saving goods|Essential goods|Luxury goods|Giffin Goods|D
+Price elasticity of demand means:|Change in demand due to change in price|Charge in demand|Charge in real income|Charge in price|A
+In production function, production is a function of ?|Price|Factors of production|Total expenditure|None of these|B
+Long-run production function is related to which of the following?|Law of demand|Law of increasing return|Law of return to scale|Elasticity of demand|C
+Law of variable proportion is related to:|Both short term and long term|Long term|Short term|Very long- term|C
+When Average Product (AP) is maximum, then Marginal Product (MP) is?|Equal to AP|Less than AP|More than AP|Can be any one of the above|A
+The production function a firm is:|Production|Relationship between input and output|cost|factors|B
+When total fixed cost of production of 100 units is ₹ 30 and the average variable cost is ₹ 3, then the total cost will be-|₹ 3|₹ 30|₹ 270|₹ 330|D
+The shaped of average cost curve is:|U Shaped|Rectangular hyperbola shaped|Line parallel to x-axis|None of these|A
+Which of the following statement is true ?|AC=TFC–TVC|AC = AFC + TVC|AC=TFC+AVC|AC =AFC + AVC|D
+Which of the following is included in Monetary cost?|Implicit Cost|Normal Profit|Explicit Cost|All the above|C
+Which of the following is not fixed cost ?|Interest|Insurance Premium|Cost of Raw Material|Factory Rent|C
+MR is shown as:|ΔTR/ΔQ|TR/Q|ΔAR/Q|None of these|A
+In which market AR=MR?|Monopoly|Monopolistic competition|Both (A) and (B)|Perfect Competition|D
+Which of the following statement is true?|AR and Price are same|AR curve and Demand curve are Same.|Both (A) and (B)|None these|C
+In monopolistic competition, which of the following remains constant?|AR|MR|Both AR and MR|None of these|D
+For a firm’s equilibrium:|MR=MC|MR>MC|MR<MC|MR=MC=0|A
+Which is a method of producer’s equilibrium?|TR and TC Method|MR and MC Method|Both (A) and (B)|None of these|C
+A firm produces in the State of loss when:|Price is greater than AC|Price is equal to AC|Price is more than AVC|Price is less than AVC|D
+Determining factor of Supply of goods is:|Price of goods|Price of Related goods|Price of Factors of Production|All the above|D
+Which type of relationship is found between quantity supplied of a goods and its price?|Inverse|Direct|Both (A) and (B)|None of these|B
+If the price of goods rises by 60% but supply increases by only 5%, the supply of goods will be -|Highly elastic|Elastic|Inelastic|Perfectly Inelastic|C
+Which of the following is the characteristic of a market?|One Area|Presence of both buyers and sellers|Single Price of the commodity|All the above|D
+Market situation where there is only one buyer is called:|Monopoly|Duopoly|Monopsony|None of these|C
+Which one of the following is a feature of monopolistic competition?|Differentiated product|Selling cost|Imperfect knowledge of market|All the above|D
+In which market demand curve of a firm is perfectly elastic?|Perfect competition|Monopoly|Monopolistic competition|Oligopoly|A
+Which of the following remains constant in perfect competition?|AR|MR|Both (A) and (B)|None of these|C
+In which type of market Structure, there is one and only one producer of an article?|Perfect completion|Monopoly|Imperfect competition|None of these|B
+What types of goods do all firms produce in perfect competition market?|Near replacement|Homogeneous|Differentiated|Inferior|B
+Which factor determines equilibrium price?|Demand for commodity|supply of commodity|Both (A) and (B)|None of these|C
+Who said, “price is determined by both demand and supply forces.”|Jevons|Walras|Marshall|None of these|C
+Price of a commodity is determined at a point where|Demand of goods exceeds|Supply of goods exceeds|Demand of goods and supply of goods to be equal|None of these|C
+Which of the following is a reason of change in demand?|Change in consumers income|Change in price of Related goods|Population increase|All the above|D
+Market price is found in:|Short period market|Long period market|Very long period market|None of these|A
+In very short period supply will be :|Perfectly elastic|Perfectly inelastic|Elastic|None of these|B
+Demand is in a State of excess when|Quantity of demand is high|Demand and supply are equal|Demand is higher than supply|Demand is less than supply|C
+Which is/are the component of factor(s) price determination?|Rent|Wages|Interest|All the above|D
+Which one of the following is the limitation of Macro Economics?|Collective Economics Paradox|Ignores Individuals units|Both (A) and (B)|None of these|C
+Employment theory is related to:|Static Economics|Micro Economics|Macro Economics|None of these|C
+Macro Economics studies:|Full employment|Aggregate price level|Gross National Product|All the above|D
+Which one of the following is included in a ‘stock’?|Quantity of money|Wealth|Quantity of wheat stored in ware-house|All these|D
+Which of the following is not a subject matter of macro Economics?|National Income|Foreign Exchange|Law of Demand|Public Expenditure|C
+Which one of the following is included in Circular Flow?|Real Flow|Monetary Flow|Both (A) and (B)|None of these|C
+Which are of the following is included in flow?|Consumption|Investment|Income|All the above|D
+Which is the equilibrium condition of circular flow in four sector model?|C + I|C + I + G|C + I + G + (X – M)|None of these|C
+Net National Income at Factor cost is called?|National income|Gross investment|Domestic income|None of these|A
+The market value of all final goods and service produced in an economy over a year is called:|Gross National Product|National Income|Gross Domestic Income|Net National Product|C
+Which sector is included in an Economy?|Primary|Secondary|Tertiary|All of these|D
+Which is included in primary sector?|Land|Forest|Mining|All these|D
+Which one of the following is included in secondary sector?|Insurance|Manufacturing|Trade|Banking|B
+Which are of the following is a component of profit?|Dividend|Undistributed profit|Corporate Profit Tax|All the above|D
+Advantage(s) of Barter System is/are:|Simple System|More Mutual Cooperation|No Economic disparities|All the above|D
+“Money is what money does” who said it?|Hartley Withers|Hawtrey|Prof. Thomas|Keynes|A
+The functions of money is|Medium exchange|Measure of value|Store of value|All of these|D
+Which of the following is Legal Tender Money?|Credit Money|Circulated Paper Money|Draft|None of these|B
+Which of the primary function of Commercial Bank?|Accepting deposits|Provide loans|Credit creation|All the above|D
+Credit Multiplier is:|1/CRR|Cash × 1/CRR|Cash × CRR|None of these|B
+Commercial bank:|Issue currency notes|Accept deposits from customers|Provide loan to customers|Only (B) and (C)|D
+Which type of currency is issued by the central bank?|Currency|Credit money|Coins|All of these|A
+Who issues paper currency in the country?|Commercial bank|Central Bank|Industrial Bank|World Bank|B
+Which of the following is a qualitative method of credit control?|Change in cash reserve ratio of Banks|Restriction on consumer credit|Open market operation|Change in Bank Rate|B
+Who regulates money supply?|Government of India|Reserve Bank of India|Commercial Bank|Planning Commission|B
+Credit money is increased when CRR ?|Falls|Rises|Both (A) and (B)|None of these|A
+With which Narsimham committee is related to:|Tax Reform|Banking Reform|Agriculture Reform|Infrastructure reform|B
+How many banks were Nationalised in 1980 ?|20|6|8|10|B
+The great dispersion carb in which year?|1949|1939|1929|None of these|C
+Which increases due to increases in aggregate demand of equilibrium level of income and production?|Employment|Production|Income|All the above|D
+Keynesian multiplier theory establishes relationship between which of the following?|Investment and Income|Income and Consumption|Saving and Investment|None of these|A
+Which one is included in Fiscal Policy?|Public Expenditure|Taxation|Public Debt|All the above|D
+Which of the following is not a revenue receipt?|Recovery of Loans|Foreign Grants|Profit of Public Enterprises|Wealth Tax|A`;
+
+const questions = D.split('\n').map(r=>{
+  const a = r.split('|');
+  return { q: a[0], o: [a[1], a[2], a[3], a[4]], a: a[5].trim() };
+});
+
+// ================== SECTION-B: SHORT ANSWER QUESTIONS (Q1–30) ==================
+const shortAnswerData = [
+  ["Q.1. What is meant by factor price determination?", "Ans. Factor price determination refers to the process by which the prices of factors of production (land, labour, capital, and entrepreneurship) are determined in the factor market. These prices are rent, wages, interest, and profit respectively. They are determined by the interaction of demand for and supply of factors of production."],
+  ["Q.2. Explain capitalistic Economy.", "Ans. A capitalistic economy is an economic system in which the means of production are privately owned and operated for profit. Decisions regarding production, investment, and distribution are taken by private individuals and firms through the price mechanism. There is freedom of enterprise, competition, and minimal government intervention. The central problems are solved by the market forces of demand and supply."],
+  ["Q.3. Define consumer’s Equilibrium.", "Ans. Consumer's equilibrium refers to a situation in which a consumer maximizes his satisfaction given his income and prices of goods. It occurs when the marginal utility of a commodity equals its price (MU = P) or when the marginal rate of substitution equals the price ratio of two goods."],
+  ["Q.4. Mention two differences between ‘Desire’ and ‘Demand’.", "Ans. (i) Desire is a wish to have a commodity, while demand is the desire backed by ability and willingness to pay. (ii) Desire is unlimited and not measurable in economic terms, whereas demand is measurable and refers to a specific quantity at a given price and time."],
+  ["Q.5. When the demand becomes Perfectly Elastic Demand?", "Ans. Demand becomes perfectly elastic when the quantity demanded changes infinitely with a very small change in price. The demand curve is a horizontal straight line parallel to the x-axis, and the price elasticity of demand is infinite (Ed = ∞). It occurs in a perfectly competitive market."],
+  ["Q.6. What is meant by fixed factors of production?", "Ans. Fixed factors of production are those factors whose quantity cannot be changed in the short run. Examples include plant, machinery, and building. They remain constant regardless of the level of output in the short period."],
+  ["Q.7. Define Marginal Cost.", "Ans. Marginal cost (MC) is the addition to total cost resulting from the production of one additional unit of output. MC = ΔTC/ΔQ. It is the change in total cost divided by the change in quantity produced."],
+  ["Q.8. When does the Total revenue (TR) starts declining?", "Ans. Total revenue starts declining when marginal revenue (MR) becomes negative. This happens when a firm produces beyond the point where MR = 0, i.e., at a level of output where additional units reduce total revenue."],
+  ["Q.9. What is the meaning of Firm’s Equilibrium?", "Ans. A firm is in equilibrium when it maximizes its profit and has no tendency to change its level of output. The conditions for equilibrium are MR = MC and MC must be rising (cutting MR from below)."],
+  ["Q.10. State the Law of Supply.", "Ans. The law of supply states that, other things remaining constant, the quantity supplied of a commodity increases with a rise in price and decreases with a fall in price. There is a direct relationship between price and quantity supplied."],
+  ["Q.11. What does price elasticity of supply mean?", "Ans. Price elasticity of supply measures the degree of responsiveness of quantity supplied to a change in price. It is calculated as es = (% change in quantity supplied)/(% change in price)."],
+  ["Q.12. Write two features of perfect competition.", "Ans. (i) There are a large number of buyers and sellers, so no individual can influence the price. (ii) All firms produce and sell homogeneous products, i.e., identical goods."],
+  ["Q.13. Explain the market equilibrium price.", "Ans. Market equilibrium price is the price at which the quantity demanded of a commodity equals the quantity supplied. At this price, there is neither excess demand nor excess supply. It is determined by the intersection of the demand curve and supply curve."],
+  ["Q.14. What is derived Demand?", "Ans. Derived demand refers to the demand for a good that is not for its own sake but for the sake of the goods it helps to produce. For example, the demand for labour is derived from the demand for the goods it produces."],
+  ["Q.15. Mention the difference between Micro Economics and Macro Economics.", "Ans. (i) Microeconomics studies individual units like a consumer, firm, or industry, whereas macroeconomics studies the economy as a whole, like national income and aggregate demand. (ii) Microeconomics uses the method of partial equilibrium analysis, while macroeconomics uses general equilibrium analysis."],
+  ["Q.16. Why Flow of income is called circular Flow?", "Ans. The flow of income is called circular flow because it moves continuously in a circular manner among the different sectors of the economy. Production generates income, income leads to expenditure, and expenditure again leads to production, forming a never-ending circle."],
+  ["Q.17. Mention two differences between Gross Domestic product and Gross National Product.", "Ans. (i) GDP is the value of all final goods and services produced within the domestic territory of a country, whereas GNP includes net factor income from abroad. (ii) GNP = GDP + Net factor income from abroad (NFIA). GNP can be greater or less than GDP depending on NFIA."],
+  ["Q.18. What is transfer payment?", "Ans. Transfer payments are payments made by the government for which no goods or services are rendered in return. Examples include pensions, unemployment allowances, and scholarships. They are not included in national income as they are just transfers of income."],
+  ["Q.19. State two secondary functions of money.", "Ans. (i) Money acts as a store of value, allowing people to save purchasing power for future use. (ii) Money serves as a standard for deferred payments, facilitating credit transactions and future payments."],
+  ["Q.20. Who creates credit in the Economy?", "Ans. Credit is created by commercial banks in the economy. They create credit by accepting deposits and advancing loans. The process is known as credit creation, and the credit multiplier is 1/CRR."],
+  ["Q.21. What is meant by Open market operation?", "Ans. Open market operations refer to the buying and selling of government securities by the central bank in the open market to control the money supply. When the central bank sells securities, it reduces money supply, and when it buys securities, it increases money supply."],
+  ["Q.22. Mention any two recommendations of first Narsimham committee.", "Ans. (i) The establishment of a four-tier banking system: a three-tier structure of commercial banks and a separate tier for rural banks. (ii) Reduction of the Statutory Liquidity Ratio (SLR) and Cash Reserve Ratio (CRR) to enable banks to deploy more funds for lending."],
+  ["Q.23. State the meaning of aggregate demand.", "Ans. Aggregate demand refers to the total demand for all final goods and services in an economy at a given price level and time period. It is the sum of consumption expenditure, investment expenditure, government expenditure, and net exports."],
+  ["Q.24. What is Keynesian saving-investment view point?", "Ans. According to Keynes, savings and investment are not automatically equal. Savings are determined by income, while investment is determined by expectations of profit (MEC). Equilibrium occurs when aggregate demand equals aggregate supply, and savings equal investment, but this equilibrium may not be at full employment."],
+  ["Q.25. State the formula of investment multiplier in terms of MPC.", "Ans. The formula for investment multiplier (K) in terms of marginal propensity to consume (MPC) is K = 1/(1 − MPC) or K = 1/MPS, where MPS is the marginal propensity to save."],
+  ["Q.26. Explain the concept of deflationary gap.", "Ans. A deflationary gap is the difference between the actual level of aggregate demand and the full-employment level of aggregate demand when the actual demand is less than the full-employment demand. It leads to unemployment and underproduction in the economy. It is also known as a recessionary gap."],
+  ["Q.27. What is bank rate policy?", "Ans. Bank rate policy refers to the policy of the central bank to control money supply by changing the bank rate, which is the rate at which the central bank lends to commercial banks. An increase in bank rate reduces borrowing and money supply, while a decrease increases borrowing and money supply."],
+  ["Q.28. Define Progressive Tax.", "Ans. A progressive tax is a tax in which the rate of tax increases as the income or wealth of the taxpayer increases. Higher-income groups pay a higher percentage of their income as tax. For example, income tax is progressive in nature."],
+  ["Q.29. What is fixed exchange rate?", "Ans. A fixed exchange rate is an exchange rate system in which the value of a country's currency is fixed or pegged to another currency, a basket of currencies, or a commodity like gold. The central bank maintains the exchange rate by buying or selling foreign exchange reserves."],
+  ["Q.30. What is meant by Trade balance?", "Ans. Trade balance, also known as balance of trade, is the difference between the value of a country's exports and imports of visible goods over a period of time. If exports exceed imports, it is a trade surplus; if imports exceed exports, it is a trade deficit."]
+];
+const descriptiveQuestions = shortAnswerData.map((r,i)=>({q:r[0], a:r[1]}));
+
+const TOTAL = questions.length;
+let userName="", userAnswers=new Array(TOTAL).fill(null), clickHistory={};
+let questionFirstSeen = {};
+let timeLeft=50*60; // 50 minutes
+let timerInterval=null, startTime=0, submitted=false;
+let userIP="Fetching...", userLocation="Unknown", ipSource="-";
+let deviceDetails={}, behavioralData={tabSwitches:0,rightClicks:0,copyAttempts:0};
+let globalAdminData=[], currentModalUserIndex=-1, currentModalFilter='all';
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtQuestion(text){ let safe=esc(text); safe=safe.replace(/\*\*(.+?)\*\*/g,'<span class="hl">$1</span>'); return safe.replace(/\n/g,'<br>'); }
+
+document.addEventListener("DOMContentLoaded",()=>{
+  const c=document.getElementById('desc-ans-container');
+  c.innerHTML = descriptiveQuestions.length ? descriptiveQuestions.map(dq=>`
+    <div class="card p-5 border-l-4 border-l-primary mb-4">
+      <p class="font-bold text-ink mb-3 text-[15px]">${fmtQuestion(dq.q)}<span class="badge-mark">2 Marks</span></p>
+      <div class="text-sm text-ink bg-sky-50 p-4 rounded-xl overflow-x-auto border border-sky-100"><b class="text-primary">Answer:</b> ${dq.a}</div>
+    </div>`).join('') : '<p class="text-center text-gray-500 py-6">No descriptive questions.</p>';
+});
+
+// Forensics
+function getCanvasFingerprint(){ try{ const c=document.createElement('canvas'), x=c.getContext('2d'); x.textBaseline="top"; x.font="14px 'Arial'"; x.fillStyle="#f60"; x.fillRect(125,1,62,20); x.fillStyle="#069"; x.fillText("Studycare, testing fingerprint!",2,15); return btoa(c.toDataURL()).slice(-30); }catch(e){ return "Blocked"; } }
+async function getAudioFingerprint(){ try{ const ctx=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,44100,44100); const o=ctx.createOscillator(); o.type='triangle'; o.frequency.setValueAtTime(10000,ctx.currentTime); const c=ctx.createDynamicsCompressor(); c.threshold.setValueAtTime(-50,ctx.currentTime); o.connect(c); c.connect(ctx.destination); o.start(0); const b=await ctx.startRendering(); return b.getChannelData(0).slice(4500,5000).reduce((a,v)=>a+Math.abs(v),0).toString().slice(-10); }catch(e){ return "Blocked"; } }
+async function getHardwareDetails(){
+  let model=''; let ua=navigator.userAgent;
+  if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues){ try{ const h=await navigator.userAgentData.getHighEntropyValues(['model','platform','platformVersion']); if(h.model && h.model.trim()!=="") model=h.model; }catch(e){} }
+  if (!model||model==="K"||model==="Unknown"){
+    if (/iPhone/i.test(ua)) model="Apple iPhone";
+    else if (/iPad/i.test(ua)) model="Apple iPad";
+    else if (/Macintosh/i.test(ua)) model="Apple Mac";
+    else if (/Android/i.test(ua)){ const m1=ua.match(/Android\s[0-9\.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/); if(m1&&m1[1]&&m1[1]!=="K"&&!m1[1].includes("wv")) model=m1[1].trim(); else { const m2=ua.match(/Android\s[0-9\.]+;\s([a-zA-Z0-9_-]+)/); if(m2&&m2[1]!=="K") model=m2[1].trim(); } }
+    else if (/Windows NT/i.test(ua)) model="Windows PC";
+    else if (/Linux/i.test(ua)) model="Linux Device";
+  }
+  if (!model||model==="K") model="Privacy Blocked (Unknown)";
+  let battery="API Blocked"; try{ if(navigator.getBattery){ const b=await navigator.getBattery(); battery=`${Math.round(b.level*100)}% ${b.charging?'(Charging)':''}`; } }catch(e){}
+  let net="Unknown"; try{ const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection; if(c) net=`${c.effectiveType||''} | ${c.downlink||'?'}Mbps | RTT: ${c.rtt||'?'}ms`; }catch(e){}
+  let gpu="Unknown"; try{ const gl=document.createElement('canvas').getContext('webgl'); const d=gl.getExtension('WEBGL_debug_renderer_info'); if(d) gpu=gl.getParameter(d.UNMASKED_RENDERER_WEBGL); }catch(e){}
+  deviceDetails={ ua, model, platform:navigator.platform||'-', screen:`${screen.width}x${screen.height} (${window.devicePixelRatio}x DPR)`, cores:navigator.hardwareConcurrency||'-', memory:navigator.deviceMemory?navigator.deviceMemory+'GB':'-', lang:navigator.language||'-', tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'-', battery, net, gpu, canvasHash:getCanvasFingerprint(), audioHash:await getAudioFingerprint() };
+}
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) behavioralData.tabSwitches++; });
+document.addEventListener('contextmenu',()=>{ behavioralData.rightClicks++; });
+document.addEventListener('copy',()=>{ behavioralData.copyAttempts++; });
+
+async function getIPAndLocation(){
+  const sources=[
+    {url:'https://ipapi.co/json/', map:d=>({ip:d.ip,city:d.city,region:d.region,country:d.country_name,org:d.org,src:'ipapi.co'})},
+    {url:'https://ipwho.is/', map:d=>({ip:d.ip,city:d.city,region:d.region,country:d.country,org:d.connection?.isp,src:'ipwho.is'})}
+  ];
+  for (const s of sources){ try{ const r=await fetch(s.url); if(!r.ok) continue; const d=await r.json(); const m=s.map(d); if(m.ip){ userIP=m.ip; userLocation=`${m.city||''}, ${m.region||''}, ${m.country||''}`.replace(/^,\s*|,\s*$/g,''); ipSource=m.src; deviceDetails.ipOrg=m.org||'-'; return; } }catch(e){} }
+  userIP="Blocked"; ipSource="none";
+}
+
+getIPAndLocation().then(getHardwareDetails).then(async()=>{
+  try{
+    const counterRef=window.firebaseRef(window.firebaseDB,'global_counter_econ100');
+    const res=await window.firebaseRunTransaction(counterRef,c=>(c||0)+1);
+    if(!res.committed) return;
+    const visitorNum=res.snapshot.val();
+    const resultsRef=window.firebaseRef(window.firebaseDB,'econ_100_results');
+    await window.firebasePush(resultsRef,{ name:`User ${visitorNum}`, event:"Website Visit", score:0,correct:0,wrong:0,unattempted:0,timeTaken:"-",totalClicks:0, ip:userIP,ipSource,location:userLocation, deviceModel:deviceDetails.model||'Unknown', deviceDetails, behavioralData, timestamp:new Date().toLocaleString(), ts:Date.now(), answers:{}, clickHistory:{} });
+  }catch(e){ console.error(e); }
+});
+
+window.tc=0; window.tt;
+const titleEl = document.getElementById('main-title');
+if (titleEl) {
+  titleEl.addEventListener('click', () => {
+    window.tc++;
+    if (window.tc === 1) window.tt = setTimeout(() => window.tc = 0, 2000);
+    titleEl.style.transform = 'scale(0.96)';
+    setTimeout(() => { titleEl.style.transform = 'scale(1)'; }, 120);
+    if (window.tc >= 5) { clearTimeout(window.tt); window.tc = 0; window.openAdminPanel(); }
+  });
+}
+
+window.startQuiz=function(){
+  userName=document.getElementById('username').value.trim();
+  if(!userName){ alert("Please enter your name!"); return; }
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  window.renderAllQuestions(); window.updateProgress(); startTime=Date.now(); window.startTimer();
+};
+
+window.renderAllQuestions=function(){
+  const container=document.getElementById('all-questions-container'); let html='';
+  questions.forEach((q,index)=>{
+    let optionsHTML=q.o.map((opt,i)=>`
+      <label class="block relative">
+        <input type="radio" name="q${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS[i]}')">
+        <div class="option-label">
+          <span class="letter-box">${LETTERS[i]}</span>
+          <span class="text-[15px] text-ink leading-relaxed flex-1 min-w-0">${esc(opt)}</span>
+        </div>
+      </label>`).join('');
+    html+=`
+      <div class="question-card p-4 md:p-6 mb-4 pl-5 md:pl-7" data-qindex="${index}">
+        <div class="flex items-start mb-4">
+          <span class="qnum-badge">${index+1}</span>
+          <div class="qtext flex-1 min-w-0">${fmtQuestion(q.q)}</div>
+        </div>
+        <div class="flex flex-col gap-2.5">${optionsHTML}</div>
+      </div>`;
+  });
+  container.innerHTML=html;
+};
+
+window.switchTab=function(tab){
+  ['obj','desc'].forEach(t=>{
+    const el = document.getElementById('tab-'+t);
+    if(el) el.classList.toggle('active', t === tab);
+  });
+  document.getElementById('all-questions-container').classList.toggle('hidden', tab !== 'obj');
+  document.getElementById('subjective-container').classList.toggle('hidden', tab !== 'desc');
+};
+
+window.selectOption=function(qi,letter){
+  if(submitted) return;
+  userAnswers[qi]=letter;
+  if(!clickHistory[qi]) clickHistory[qi]=[];
+  if(!questionFirstSeen[qi]) questionFirstSeen[qi]=Math.floor((Date.now()-startTime)/1000);
+  const timeSpent=Math.floor((Date.now()-startTime)/1000);
+  clickHistory[qi].push({opt:letter,time:timeSpent});
+  window.updateProgress();
+};
+
+window.updateProgress=function(){
+  const done = userAnswers.filter(a => a !== null).length;
+  const el = document.getElementById('progress');
+  if(el) el.innerText = `(${done}/${TOTAL})`;
+  const bar = document.getElementById('progress-bar');
+  if(bar) bar.style.width = ((done/TOTAL)*100).toFixed(1) + '%';
+};
+
+window.startTimer=function(){
+  const display=document.getElementById('timer-display'); clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{
+    if(timeLeft<=0){ clearInterval(timerInterval); alert("Time up! Test submitted."); window.submitQuiz(true); return; }
+    timeLeft--; const h=Math.floor(timeLeft/3600), m=Math.floor((timeLeft%3600)/60), s=timeLeft%60;
+    display.innerText = `${h}:${m<10?'0':''}${m}:${s<10?'0':''}${s}`;
+    if(timeLeft<=300) display.classList.add('timer-warn'); else display.classList.remove('timer-warn');
+  },1000);
+};
+
+window.promptSubmit=function(){
+  if(submitted) return;
+  const left=userAnswers.filter(a=>a===null).length;
+  let msg="Are you sure you want to submit your test?";
+  if(left>0) msg=`You left ${left} questions unattempted. Are you sure you want to submit?`;
+  if(confirm(msg)) window.submitQuiz(true);
+};
+
+window.submitQuiz=function(force){
+  if(submitted) return; clearInterval(timerInterval); submitted=true;
+
+  let score=0,correct=0,wrong=0,skipped=0;
+  questions.forEach((q,i)=>{ const ua=userAnswers[i]; if(ua===null) skipped++; else if(ua===q.a){ score++; correct++; } else wrong++; });
+  const percentage=Math.round((score/TOTAL)*100);
+
+  const scoreDisp=document.getElementById('inline-score-display');
+  if(scoreDisp){
+    scoreDisp.classList.remove('hidden');
+    document.getElementById('inline-score').innerText=score;
+    document.getElementById('inline-percentage').innerText=percentage+'%';
+    document.getElementById('inline-correct').innerText=`✅ ${correct} Correct`;
+    document.getElementById('inline-wrong').innerText=`❌ ${wrong} Wrong`;
+    document.getElementById('inline-left').innerText=`⚪ ${skipped} Skipped`;
+  }
+
+  questions.forEach((q,index)=>{
+    const card=document.querySelector(`.question-card[data-qindex="${index}"]`);
+    if(!card) return;
+    const labels=card.querySelectorAll('.option-label'); const ua=userAnswers[index];
+    labels.forEach((label,optIdx)=>{
+      const letter=LETTERS[optIdx]; label.style.pointerEvents='none';
+      if(letter===q.a){ label.classList.add('option-correct'); if(!label.querySelector('.badge-correct')){ const b=document.createElement('span'); b.className='badge-correct ml-auto'; b.textContent='✓ Correct'; label.appendChild(b); } }
+      else if(ua===letter && letter!==q.a){ label.classList.add('option-wrong'); if(!label.querySelector('.badge-wrong')){ const b=document.createElement('span'); b.className='badge-wrong ml-auto'; b.textContent='✗ Your Answer'; label.appendChild(b); } }
+    });
+  });
+
+  const btn=document.getElementById('submit-btn');
+  if(btn){ btn.innerText="✅ Test Submitted"; btn.disabled=true; }
+  setTimeout(()=>{ if(scoreDisp) scoreDisp.scrollIntoView({behavior:'smooth',block:'center'}); }, 100);
+
+  const secs=Math.floor((Date.now()-startTime)/1000), tTaken=`${Math.floor(secs/60)}m ${secs%60}s`;
+  let totalClicks=0; Object.values(clickHistory).forEach(a=>totalClicks+=a.length);
+
+  const resultsRef=window.firebaseRef(window.firebaseDB,'econ_100_results');
+  window.firebasePush(resultsRef,{
+    name:userName,
+    event:"Test Submitted",
+    score,
+    correct,
+    wrong,
+    unattempted:skipped,
+    timeTaken:tTaken,
+    totalClicks,
+    ip:userIP,
+    ipSource,
+    location:userLocation,
+    deviceModel:deviceDetails.model||'Unknown',
+    deviceDetails,
+    behavioralData,
+    timestamp:new Date().toLocaleString(),
+    ts:Date.now(),
+    answers:userAnswers,
+    clickHistory,
+    questionFirstSeen
+  }).catch(e=>console.error(e));
+};
+
+window.openAdminPanel=function(){ ['start-screen','result-screen','quiz-screen'].forEach(id=>{ const el=document.getElementById(id); if(el) el.classList.add('hidden'); }); document.getElementById('admin-screen').classList.remove('hidden'); window.loadAdminData(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+window.exitAdmin=function(){ document.getElementById('admin-screen').classList.add('hidden'); document.getElementById('start-screen').classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+
+window.loadAdminData=function(){
+  const tb=document.getElementById('admin-table-body'); tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">Loading Data...</td></tr>';
+  const dbRef=window.firebaseRef(window.firebaseDB,'econ_100_results');
+  window.firebaseGet(dbRef).then(snapshot=>{
+    if(!snapshot.exists()){ tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">No data found yet.</td></tr>'; return; }
+    globalAdminData=[]; snapshot.forEach(c=>{ const val=c.val(); if(val&&typeof val==='object'){ val._fbKey=c.key; globalAdminData.push(val); } });
+    globalAdminData.sort((a,b)=>(b.ts||0)-(a.ts||0)); renderAdminTable(globalAdminData);
+  }).catch(e=>{ tb.innerHTML=`<tr><td colspan="9" class="text-center py-4 text-red-500 font-bold">Error: ${esc(e.message)}</td></tr>`; });
+};
+
+function renderAdminTable(data){
+  const tb=document.getElementById('admin-table-body'); if (data.length === 0) { tb.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-gray-500">No matching records.</td></tr>'; return; }
+  let html='';
+  data.forEach(d=>{
+    const originalIndex=globalAdminData.findIndex(x => x._fbKey === d._fbKey);
+    const eventBadge=d.event==='Website Visit'?'<span class="bg-slate-200 text-slate-700 px-2 py-1 rounded text-xs font-bold">Visit</span>':'<span class="bg-emerald-100 text-emerald-800 px-2 py-1 rounded text-xs font-bold">Test</span>';
+    const ts=d.behavioralData?d.behavioralData.tabSwitches:0;
+    const tsColor=ts>3?'text-red-500 font-bold':(ts>0?'text-orange-500 font-bold':'text-gray-500');
+    const modelStr=d.deviceModel||(d.deviceDetails?d.deviceDetails.model:'Unknown');
+    html+=`<tr class="admin-row border-b border-slate-100" data-idx="${originalIndex}" onclick="openUserModalFromRow(this)">
+      <td class="p-3 text-xs text-gray-500">${esc(d.timestamp)}</td><td class="p-3">${eventBadge}</td>
+      <td class="p-3 font-bold text-gray-800">${esc(d.name)}</td><td class="p-3 font-bold text-primary">${esc(d.score)}</td>
+      <td class="p-3 text-correct font-semibold">${esc(d.correct)}</td><td class="p-3 text-wrong font-semibold">${esc(d.wrong)}</td>
+      <td class="p-3 font-bold text-blue-600">${esc(d.totalClicks||0)}</td><td class="p-3 ${tsColor}">${ts}</td>
+      <td class="p-3 text-xs text-gray-500">${esc(modelStr)}</td></tr>`;
+  });
+  tb.innerHTML=html;
+}
+
+window.openUserModalFromRow=function(rowEl){ const idx=parseInt(rowEl.dataset.idx,10); if(isNaN(idx)||idx<0) return; window.openUserModal(idx); };
+window.filterAdminData=function(){ const query=(document.getElementById('admin-search').value||'').toLowerCase().trim(); if(!query){ renderAdminTable(globalAdminData); return; } const filtered=globalAdminData.filter(d=>(d.name&&String(d.name).toLowerCase().includes(query))||(d.ip&&String(d.ip).toLowerCase().includes(query))||(d.deviceModel&&String(d.deviceModel).toLowerCase().includes(query))||(d.deviceDetails&&d.deviceDetails.model&&String(d.deviceDetails.model).toLowerCase().includes(query))); renderAdminTable(filtered); };
+window.openUserModal=function(index){ currentModalUserIndex=index; currentModalFilter='all'; renderUserModal(); };
+
+function detectDoubt(ch) {
+  if (!ch || ch.length === 0) return { level: 'None', changes: 0, timeSpent: 0, sequence: '-' };
+  const changes = ch.length - 1;
+  const firstTime = ch[0].time;
+  const lastTime = ch[ch.length - 1].time;
+  const timeSpent = lastTime - firstTime;
+  let level = 'Low';
+  if (changes >= 3 || timeSpent > 60) level = 'High';
+  else if (changes >= 2 || timeSpent > 30) level = 'Medium';
+  else if (changes === 0 && timeSpent < 10) level = 'Instant';
+  const sequence = ch.map(c => (typeof c === 'object' ? c.opt : c)).join(' → ');
+  return { level, changes, timeSpent, sequence };
+}
+
+window.renderUserModal=function(){
+  const user=globalAdminData[currentModalUserIndex]; if(!user) return;
+  const modal=document.getElementById('userModal'), title=document.getElementById('modal-title'), body=document.getElementById('modal-body');
+  title.innerText=`Forensics: ${user.name}`;
+
+  let answersArr = Array.isArray(user.answers) ? user.answers : (user.answers ? Object.values(user.answers) : []);
+  let clickHist = user.clickHistory || {};
+  let qFirstSeen = user.questionFirstSeen || {};
+
+  let correctList=[],wrongList=[],doubtList=[],highConfusionCount=0;
+  let questionsData=[];
+
+  if(user.event==='Test Submitted' && answersArr.length > 0){
+    answersArr.slice(0, questions.length).forEach((ans, i) => {
+      const q=questions[i]; if(!q) return;
+      const qNum=i+1;
+      const ch = clickHist[i] || clickHist[String(i)] || [];
+      const doubt = detectDoubt(ch);
+      let status='skipped';
+      if(ans===q.a){ correctList.push(qNum); status='correct'; }
+      else if(ans){ wrongList.push(qNum); status='wrong'; }
+      if (doubt.level === 'High') { doubtList.push(qNum); highConfusionCount++; }
+      questionsData.push({q,ans,qNum,status,ch,doubt,firstSeen:qFirstSeen[i]??null});
+    });
+  }
+
+  const bd=user.behavioralData||{tabSwitches:0,rightClicks:0,copyAttempts:0}, dd=user.deviceDetails||{}, finalModel=user.deviceModel||dd.model||"Unknown Device";
+  const accuracy = questionsData.length ? ((correctList.length / questionsData.length) * 100).toFixed(1) : 0;
+
+  let html=`
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+    <div class="bg-blue-50 p-3 rounded-xl border border-blue-200 text-center"><div class="text-xs text-blue-600 font-bold mb-1">Tab Switches</div><div class="text-2xl font-black ${bd.tabSwitches>2?'text-red-500':'text-blue-700'}">${bd.tabSwitches}</div></div>
+    <div class="bg-orange-50 p-3 rounded-xl border border-orange-200 text-center"><div class="text-xs text-orange-600 font-bold mb-1">Right Clicks</div><div class="text-2xl font-black text-orange-700">${bd.rightClicks}</div></div>
+    <div class="bg-red-50 p-3 rounded-xl border border-red-200 text-center"><div class="text-xs text-red-600 font-bold mb-1">Copy Attempts</div><div class="text-2xl font-black text-red-700">${bd.copyAttempts}</div></div>
+    <div class="bg-purple-50 p-3 rounded-xl border border-purple-200 text-center"><div class="text-xs text-purple-600 font-bold mb-1">High Doubt</div><div class="text-2xl font-black text-purple-700">${highConfusionCount}</div></div>
+  </div>
+  <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+    <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">🌐</span> Network & Location</h4>
+    <div class="space-y-2 text-sm"><p><b>IP:</b> <span class="font-mono bg-gray-200 px-1 rounded">${esc(user.ip)}</span> (${esc(user.ipSource||'-')})</p><p><b>Location:</b> ${esc(user.location)}</p><p><b>ISP/Org:</b> ${esc(dd.ipOrg||'-')}</p><p><b>Connection:</b> ${esc(dd.net||'-')}</p></div>
+  </div>
+  <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+    <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">📱</span> Device & Hardware Forensics</h4>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-2 text-sm">
+      <p class="text-lg font-bold text-gray-800 col-span-1 md:col-span-2">Model: <span class="text-primary">${esc(finalModel)}</span></p>
+      <p><b>Platform:</b> ${esc(dd.platform||'-')}</p><p><b>Screen:</b> ${esc(dd.screen||'-')}</p>
+      <p><b>CPU Cores:</b> ${esc(dd.cores||'-')} | <b>RAM:</b> ${esc(dd.memory||'-')}</p><p><b>Battery:</b> ${esc(dd.battery||'-')}</p>
+      <p><b>Language:</b> ${esc(dd.lang||'-')} | <b>Timezone:</b> ${esc(dd.tz||'-')}</p>
+      <p class="col-span-1 md:col-span-2"><b>GPU Renderer:</b> <span class="text-xs">${esc(dd.gpu||'-')}</span></p>
+    </div>
+    <div class="mt-4 pt-3 border-t border-gray-200"><p class="text-xs mb-1 text-gray-500"><b>Canvas Hash (Incognito Detection):</b></p><div class="fingerprint-hash">${esc(dd.canvasHash||'Not Collected')}</div><p class="text-xs mb-1 mt-2 text-gray-500"><b>Audio Hash (Hardware ID):</b></p><div class="fingerprint-hash">${esc(dd.audioHash||'Not Collected')}</div></div>
+  </div>`;
+
+  if(user.event==='Test Submitted'){
+    html+=`
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div class="bg-green-50 p-3 rounded-xl border border-green-200 text-center"><div class="text-xs text-green-600 font-bold mb-1">✅ Sahi</div><div class="text-2xl font-black text-green-700">${correctList.length}</div></div>
+      <div class="bg-red-50 p-3 rounded-xl border border-red-200 text-center"><div class="text-xs text-red-600 font-bold mb-1">❌ Galat</div><div class="text-2xl font-black text-red-700">${wrongList.length}</div></div>
+      <div class="bg-gray-50 p-3 rounded-xl border border-gray-200 text-center"><div class="text-xs text-gray-600 font-bold mb-1">⚪ Left</div><div class="text-2xl font-black text-gray-700">${questionsData.length - correctList.length - wrongList.length}</div></div>
+      <div class="bg-primary/10 p-3 rounded-xl border border-primary/30 text-center"><div class="text-xs text-primary font-bold mb-1">🎯 Accuracy</div><div class="text-2xl font-black text-primary">${accuracy}%</div></div>
+    </div>`;
+    if (doubtList.length > 0) {
+      html += `
+        <div class="bg-yellow-50 p-4 rounded-xl border-2 border-yellow-300">
+          <h4 class="font-bold text-yellow-800 mb-2">⚠️ Doubt Analysis (${doubtList.length} questions)</h4>
+          <p class="text-sm text-yellow-700 mb-2">In questions pe 3+ option changes ya 60s+ laga — weak areas:</p>
+          <div class="flex flex-wrap gap-1">${doubtList.map(n => `<span class="bg-yellow-200 text-yellow-900 px-2 py-1 rounded text-xs font-bold">Q${n}</span>`).join('')}</div>
+        </div>`;
+    }
+    html+=`
+    <div class="bg-white p-4 rounded-xl border-2 border-primary/30">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
+        <h4 class="font-bold text-primary flex items-center gap-2"><span class="text-xl">📝</span> Question-wise Breakdown</h4>
+        <div class="flex gap-2 w-full md:w-auto">
+          <button onclick="setModalFilter('all')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='all'?'bg-primary text-white border-primary':'bg-gray-100 text-gray-700 border-transparent'}">All (${questionsData.length})</button>
+          <button onclick="setModalFilter('correct')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='correct'?'bg-green-500 text-white border-green-500':'bg-green-50 text-green-700 border-transparent'}">Correct (${correctList.length})</button>
+          <button onclick="setModalFilter('wrong')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='wrong'?'bg-red-500 text-white border-red-500':'bg-red-50 text-red-700 border-transparent'}">Wrong (${wrongList.length})</button>
+          <button onclick="setModalFilter('doubt')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='doubt'?'bg-yellow-500 text-white border-yellow-500':'bg-yellow-50 text-yellow-700 border-transparent'}">Doubt (${doubtList.length})</button>
+        </div>
+      </div>
+      <div class="max-h-[500px] overflow-y-auto pr-2 space-y-4" id="modal-questions-container"></div>
+    </div>`;
+  } else {
+    html+=`<div class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 font-semibold text-center">User visited the website but did not start/submit the test.</div>`;
+  }
+  body.innerHTML=html;
+  if(user.event==='Test Submitted') renderModalQuestions(questionsData);
+  modal.classList.remove('hidden'); modal.classList.add('flex');
+};
+
+window.setModalFilter=function(f){ currentModalFilter=f; window.renderUserModal(); };
+
+function renderModalQuestions(allData){
+  const container=document.getElementById('modal-questions-container'); if(!container) return;
+  let filteredData=allData;
+  if(currentModalFilter==='correct') filteredData=allData.filter(d=>d.status==='correct');
+  else if(currentModalFilter==='wrong') filteredData=allData.filter(d=>d.status==='wrong');
+  else if(currentModalFilter==='doubt') filteredData=allData.filter(d=>d.doubt.level==='High');
+  filteredData.sort((a,b)=>a.qNum-b.qNum);
+  if(filteredData.length===0){ container.innerHTML='<p class="text-gray-500 text-center py-4">No questions match this filter.</p>'; return; }
+  let html='';
+  filteredData.forEach(d=>{
+    const {q,ans,qNum,status,ch,doubt,firstSeen}=d;
+    let statusBadge,rowBg,borderCol;
+    if(status==='correct'){ statusBadge=`<span class="px-2 py-0.5 rounded bg-green-200 text-green-800 text-[10px] font-bold uppercase tracking-wider">✅ Correct</span>`; rowBg='bg-green-50/50'; borderCol='border-green-200'; }
+    else if(status==='wrong'){ statusBadge=`<span class="px-2 py-0.5 rounded bg-red-200 text-red-800 text-[10px] font-bold uppercase tracking-wider">❌ Wrong</span>`; rowBg='bg-red-50/50'; borderCol='border-red-200'; }
+    else { statusBadge=`<span class="px-2 py-0.5 rounded bg-gray-200 text-gray-800 text-[10px] font-bold uppercase tracking-wider">Skipped</span>`; rowBg='bg-gray-50'; borderCol='border-gray-200'; }
+
+    const doubtColor = doubt.level === 'High' ? 'bg-red-100 text-red-800' : doubt.level === 'Medium' ? 'bg-orange-100 text-orange-800' : doubt.level === 'Instant' ? 'bg-blue-100 text-blue-800' : 'bg-green-100 text-green-800';
+    let clickTraceStr='—';
+    if(ch.length){ clickTraceStr=ch.map(c=>{ const isObj=typeof c==='object'; const opt=isObj?c.opt:c; const time=isObj?` <span class="text-gray-400 text-[10px]">(${c.time}s)</span>`:''; return `<span class="inline-block bg-white border border-gray-300 px-1.5 py-0.5 rounded shadow-sm mb-1">${opt}${time}</span>`; }).join(' <span class="text-gray-400">➔</span> '); }
+
+    html+=`<div class="p-4 rounded-xl border-l-4 ${borderCol} ${rowBg} border border-gray-100 shadow-sm flex flex-col gap-2">
+      <div class="flex justify-between items-start gap-2"><div class="font-bold text-gray-800 text-sm md:text-base leading-snug">Q${qNum}. ${fmtQuestion(q.q)}</div><div class="flex flex-col items-end gap-1 flex-shrink-0">${statusBadge}</div></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm mt-1">
+        <div class="text-gray-600"><b>Your Answer:</b> ${ans?`<span class="${status==='wrong'?'hl-wrong':'hl-correct'}">${ans}) ${esc(q.o[LETTERS.indexOf(ans)])}</span>`:'<span class="italic text-gray-400">Not Attempted</span>'}</div>
+        <div class="text-gray-600"><b>Correct Answer:</b> <span class="hl-correct">${q.a}) ${esc(q.o[LETTERS.indexOf(q.a)])}</span></div>
+      </div>
+      <div class="mt-2 pt-2 border-t border-gray-200/50 flex flex-col gap-2">
+        <div class="flex flex-wrap items-center gap-2 text-[11px]">
+          <span class="px-2 py-0.5 rounded font-bold ${doubtColor}">🎯 Doubt: ${doubt.level}</span>
+          <span class="px-2 py-0.5 rounded bg-gray-200 text-gray-700">🔄 ${doubt.changes} changes</span>
+          <span class="px-2 py-0.5 rounded bg-gray-200 text-gray-700">⏱️ ${doubt.timeSpent}s on question</span>
+          ${firstSeen!==null?`<span class="px-2 py-0.5 rounded bg-gray-200 text-gray-700">🕐 first seen @ ${firstSeen}s</span>`:''}
+        </div>
+        <div class="text-[11px] text-gray-500"><b>Click Trace:</b> ${clickTraceStr}</div>
+      </div></div>`;
+  });
+  container.innerHTML=html;
+}
+
+window.closeModal=function(){ const m=document.getElementById('userModal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+window.exportToCSV=function(){
+  if(globalAdminData.length===0) return alert("No data to export!");
+  let csvContent="data:text/csv;charset=utf-8,Date,Event,Name,Score,Correct,Wrong,Skipped,Clicks,TabSwitches,RightClicks,CopyAttempts,Time,IP,Location,Device,CanvasHash\n";
+  globalAdminData.forEach(row=>{ const escapedName=`"${row.name}"`; const ts=row.behavioralData?row.behavioralData.tabSwitches:0; const rc=row.behavioralData?row.behavioralData.rightClicks:0; const ca=row.behavioralData?row.behavioralData.copyAttempts:0; const canvas=row.deviceDetails?row.deviceDetails.canvasHash:'-'; const model=row.deviceModel||(row.deviceDetails?row.deviceDetails.model:'Unknown'); csvContent+=`${row.timestamp},${row.event},${escapedName},${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${ts},${rc},${ca},${row.timeTaken},${row.ip},${row.location},${model},${canvas}\n`; });
+  const encodedUri=encodeURI(csvContent); const link=document.createElement("a");
+  link.setAttribute("href",encodedUri); link.setAttribute("download","economics_100_forensics.csv");
+  document.body.appendChild(link); link.click(); document.body.removeChild(link);
+};
+</script>
+</body>
+</html>
