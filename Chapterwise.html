@@ -57,6 +57,7 @@ tailwind.config = {
   #main-title:hover{ transform: scale(1.02); }
   @media(min-width:768px){ #main-title{ font-size: 3.1rem; } }
 
+  /* Main 3D Button */
   .btn-3d {
     position:relative; display:inline-flex; align-items:center; justify-content:center;
     gap:.55rem; font-weight:700; color:#fff; border-radius:16px;
@@ -75,12 +76,42 @@ tailwind.config = {
     box-shadow: 0 1px 0 #0a8f6b, 0 2px 0 #088a68, 0 3px 0 #067656, 0 4px 0 #056146, 0 10px 20px rgba(10,161,122,.35);
   }
 
+  /* Chapter 3D Buttons */
   .chapter-btn {
-    background: white; border: 2px solid #e3ebff; border-radius: 16px; padding: 20px; text-align: left;
-    transition: all 0.3s ease; cursor: pointer; width: 100%;
+    background: linear-gradient(180deg, #ffffff 0%, #f0f5ff 100%);
+    border: 1px solid #dbe6ff;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: left;
+    transition: all 0.1s ease;
+    cursor: pointer;
+    width: 100%;
+    position: relative;
+    box-shadow: 0 1px 0 #c3d5ff, 0 2px 0 #b1c7ff, 0 3px 0 #9fb9ff, 0 4px 0 #8daaff, 0 8px 15px rgba(11,92,255,0.1);
   }
   .chapter-btn:hover {
-    border-color: var(--blue); box-shadow: 0 10px 25px -5px rgba(11,92,255,0.2); transform: translateY(-2px);
+    transform: translateY(-1px);
+    box-shadow: 0 1px 0 #c3d5ff, 0 2px 0 #b1c7ff, 0 3px 0 #9fb9ff, 0 5px 0 #8daaff, 0 10px 20px rgba(11,92,255,0.15);
+  }
+  .chapter-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #c3d5ff, 0 1px 0 #b1c7ff, inset 0 2px 4px rgba(0,0,0,0.05);
+  }
+
+  /* Back Button 3D */
+  .btn-back {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: linear-gradient(180deg, #ffffff 0%, #eef3ff 100%);
+    color: #64748b; font-weight: 700; font-size: 0.85rem;
+    padding: 8px 16px; border-radius: 10px;
+    border: 1px solid #dbe6ff;
+    box-shadow: 0 1px 0 #c3d5ff, 0 2px 0 #b1c7ff, 0 3px 0 #9fb9ff;
+    transition: all 0.1s ease; cursor: pointer;
+  }
+  .btn-back:hover { color: var(--blue); background: #f8faff; }
+  .btn-back:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 #c3d5ff, inset 0 1px 2px rgba(0,0,0,0.05);
   }
 
   .question-card{
@@ -135,6 +166,7 @@ tailwind.config = {
     background: linear-gradient(180deg,#ffffff,#eef3ff); color:#0b5cff; font-weight:800; font-size:1rem;
     padding:.45rem 1rem; border-radius:12px; border:1px solid #dbe6ff;
     font-variant-numeric: tabular-nums; min-width:96px; text-align:center;
+    box-shadow: 0 2px 0 #d6e2ff;
   }
   .timer-warn{ color:#e0344d; animation: pulse 1.2s infinite; }
   @keyframes pulse{ 0%,100%{opacity:1} 50%{opacity:.55} }
@@ -173,7 +205,7 @@ tailwind.config = {
     
     <label class="block text-sm font-bold text-ink mb-2">Your Full Name</label>
     <input type="text" id="username"
-      class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none mb-6 transition-all text-lg bg-white"
+      class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none mb-6 transition-all text-lg bg-white shadow-inner"
       placeholder="Enter your name to begin">
 
     <!-- Chapters List -->
@@ -183,10 +215,10 @@ tailwind.config = {
       <button class="chapter-btn" onclick="startChapter(1)">
         <div class="flex justify-between items-center">
           <div>
-            <h3 class="font-bold text-lg text-ink">Lesson 1: Introduction</h3>
-            <p class="text-sm text-slate-500">36 Questions • 36 Mins</p>
+            <h3 class="font-extrabold text-lg text-ink">Lesson 1: Introduction</h3>
+            <p class="text-sm text-slate-500 font-medium">36 Questions • 36 Mins</p>
           </div>
-          <span class="text-primary font-bold text-2xl">→</span>
+          <span class="text-primary font-black text-2xl">→</span>
         </div>
       </button>
 
@@ -194,10 +226,10 @@ tailwind.config = {
       <button class="chapter-btn" onclick="startChapter(2)">
         <div class="flex justify-between items-center">
           <div>
-            <h3 class="font-bold text-lg text-ink">Lesson 2: Consumer Behaviour</h3>
-            <p class="text-sm text-slate-500">75 Questions • 75 Mins</p>
+            <h3 class="font-extrabold text-lg text-ink">Lesson 2: Consumer Behaviour</h3>
+            <p class="text-sm text-slate-500 font-medium">75 Questions • 75 Mins</p>
           </div>
-          <span class="text-primary font-bold text-2xl">→</span>
+          <span class="text-primary font-black text-2xl">→</span>
         </div>
       </button>
 
@@ -205,10 +237,10 @@ tailwind.config = {
       <button class="chapter-btn" onclick="startChapter(3)">
         <div class="flex justify-between items-center">
           <div>
-            <h3 class="font-bold text-lg text-ink">Lesson 3: Production & Cost</h3>
-            <p class="text-sm text-slate-500">3 Questions • 3 Mins</p>
+            <h3 class="font-extrabold text-lg text-ink">Lesson 3: Production & Cost</h3>
+            <p class="text-sm text-slate-500 font-medium">3 Questions • 3 Mins</p>
           </div>
-          <span class="text-primary font-bold text-2xl">→</span>
+          <span class="text-primary font-black text-2xl">→</span>
         </div>
       </button>
 
@@ -233,7 +265,10 @@ tailwind.config = {
       <div class="progress-bar-outer"><div class="progress-bar-inner" id="progress-bar" style="width:0%"></div></div>
     </div>
     <div class="max-w-5xl mx-auto px-4 pb-3">
-        <button onclick="exitQuiz()" class="text-sm font-bold text-slate-500 hover:text-red-500">← Back to Chapters</button>
+        <!-- 3D Back Button -->
+        <button onclick="exitQuiz()" class="btn-back">
+            <span class="text-lg">←</span> Back to Chapters
+        </button>
     </div>
   </div>
 
