@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studycare - Economics Model Paper (Forensic)</title>
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { sans: ['Poppins','system-ui','sans-serif'] },
+      colors: {
+        primary:'#0ea5e9', primaryDark:'#0284c7', primaryLight:'#e0f2fe',
+        correct:'#10b981', wrong:'#ef4444', unattempted:'#94a3b8',
+        ink:'#0f172a', paper:'#f0f9ff'
+      }
+    }
+  }
+}
+</script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --blue:#0ea5e9; --blue-d:#0284c7; --ink:#0f172a;
+    --paper:#f0f9ff; --card:#ffffff;
+    --green:#10b981; --red:#ef4444; --slate:#64748b;
+  }
+  *{ -webkit-tap-highlight-color: transparent; }
+  html,body{ overscroll-behavior-y:contain; }
+  body{
+    background:
+      radial-gradient(1100px 500px at 12% -8%, #bae6fd 0%, transparent 60%),
+      radial-gradient(900px 480px at 90% 0%, #e0f2fe 0%, transparent 55%),
+      linear-gradient(180deg,#f0f9ff 0%, #e0f2fe 40%, #f8fafc 100%);
+    color:var(--ink);
+    font-family:'Poppins',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    min-height:100vh;
+  }
+  .glass { background: rgba(255,255,255,.78); backdrop-filter: blur(14px) saturate(140%); border:1px solid rgba(255,255,255,.9); }
+  .card { background: var(--card); border:1px solid #e0f2fe; border-radius:20px; }
+
+  #main-title{
+    font-size: 2.4rem; letter-spacing:-.5px;
+    background: linear-gradient(180deg,#38bdf8 0%, #0ea5e9 55%, #0284c7 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 10px rgba(14,165,233,.25)); transition: transform .15s ease;
+  }
+  #main-title:hover{ transform: scale(1.02); }
+  @media(min-width:768px){ #main-title{ font-size: 3.1rem; } }
+
+  .btn-3d {
+    position:relative; display:inline-flex; align-items:center; justify-content:center;
+    gap:.55rem; font-weight:700; color:#fff; border-radius:16px;
+    padding:.95rem 1.4rem; background:linear-gradient(180deg,#38bdf8 0%, #0ea5e9 55%, #0284c7 100%);
+    box-shadow: 0 1px 0 #0284c7, 0 2px 0 #0369a1, 0 3px 0 #075985, 0 4px 0 #0c4a6e, 0 10px 20px rgba(14,165,233,.35);
+    transform: translateY(0); transition: transform .08s ease, box-shadow .08s ease, filter .15s ease;
+    border:1px solid rgba(255,255,255,.25); text-shadow: 0 1px 0 rgba(0,0,0,.18);
+    user-select:none; cursor:pointer;
+  }
+  .btn-3d:hover{ transform: translateY(-1px); filter:brightness(1.05); }
+  .btn-3d:active{ transform: translateY(3px); box-shadow: 0 1px 0 #0c4a6e, 0 2px 0 #0c4a6e, inset 0 1px 2px rgba(0,0,0,.18); }
+  .btn-3d:disabled{ filter:grayscale(.3) brightness(.9); cursor:not-allowed; transform:none; }
+
+  .btn-3d-light{
+    color:#0ea5e9; background:linear-gradient(180deg,#ffffff 0%, #e0f2fe 100%);
+    box-shadow: 0 1px 0 #bae6fd, 0 2px 0 #7dd3fc, 0 3px 0 #38bdf8, 0 4px 0 #0ea5e9, 0 8px 14px rgba(14,165,233,.18);
+    border:1px solid #bae6fd; text-shadow:none;
+  }
+  .btn-3d-green{
+    background: linear-gradient(180deg,#34d399 0%, #10b981 55%, #059669 100%);
+    box-shadow: 0 1px 0 #059669, 0 2px 0 #047857, 0 3px 0 #065f46, 0 4px 0 #064e3b, 0 10px 20px rgba(16,185,129,.35);
+  }
+
+  .tab-btn{ position:relative; padding:.7rem 1.1rem; border-radius:14px; font-weight:700; font-size:.86rem; white-space:nowrap; transition: all .18s ease; border:1px solid #e0f2fe; color:#334155; background:#f8fafc; cursor:pointer; }
+  .tab-btn.active{ color:#fff; background:linear-gradient(180deg,#38bdf8, #0ea5e9 60%, #0284c7); border-color:#0ea5e9; box-shadow: 0 6px 16px rgba(14,165,233,.3); }
+
+  .question-card{
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border:1px solid #e0f2fe; border-radius: 22px;
+    box-shadow: 0 2px 4px rgba(15,23,42,.03), 0 12px 28px rgba(14,165,233,.06);
+    position:relative; overflow:hidden; animation: cardIn .35s ease both;
+  }
+  .question-card::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:6px;
+    background: linear-gradient(180deg,#38bdf8, #0ea5e9 60%, #0284c7);
+    border-radius:22px 0 0 22px;
+  }
+  @keyframes cardIn{ from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
+
+  .qnum-badge{
+    display:inline-flex; align-items:center; justify-content:center;
+    min-width:2.6em; height:2.6em; padding:0 .6em;
+    background: linear-gradient(180deg,#38bdf8, #0ea5e9 60%, #0284c7);
+    color:#fff; font-weight:800; font-size:.9rem; border-radius:14px;
+    margin-right:.6rem; vertical-align:middle; flex-shrink:0;
+  }
+
+  .qtext{ font-size:1.045rem; line-height:1.85; color:#0f172a; font-weight:600; }
+  @media(min-width:768px){ .qtext{ font-size:1.11rem; } }
+
+  .option-label{
+    position:relative; display:flex; align-items:flex-start; gap:.75rem;
+    padding:.9rem 1rem; border-radius:16px; cursor:pointer;
+    border:1.6px solid #f1f5f9; background:#ffffff; transition: all .16s ease;
+  }
+  .option-label:hover{ border-color:#7dd3fc; background:#f0f9ff; transform:translateY(-1px); }
+
+  .letter-box{
+    flex-shrink:0; width:2.1rem; height:2.1rem; display:flex; align-items:center; justify-content:center;
+    border-radius:11px; font-weight:800; font-size:.85rem; color:#46557a;
+    background:linear-gradient(180deg,#ffffff,#f0f9ff); border:1.6px solid #bae6fd;
+  }
+  .option-radio{ display:none; }
+  .option-radio:checked + .option-label{ border-color:#0ea5e9; background: linear-gradient(180deg,#f0f9ff, #e0f2fe); }
+  .option-radio:checked + .option-label .letter-box{ background: linear-gradient(180deg,#38bdf8, #0ea5e9 60%, #0284c7); border-color:#0ea5e9; color:#fff; }
+
+  .option-correct{ background: linear-gradient(180deg,#ecfdf5, #d1fae5) !important; border-color:#10b981 !important; }
+  .option-correct .letter-box{ background: linear-gradient(180deg,#34d399, #10b981 60%, #059669) !important; color:#fff !important; border-color:#10b981 !important; }
+  .option-wrong{ background: linear-gradient(180deg,#fef2f2, #fee2e2) !important; border-color:#ef4444 !important; }
+  .option-wrong .letter-box{ background: linear-gradient(180deg,#f87171, #ef4444 60%, #b91c1c) !important; color:#fff !important; border-color:#ef4444 !important; }
+
+  .hl{ background:#fef08a; color:#854d0e; padding:1px 5px; border-radius:5px; font-weight:700; }
+  .hl-correct{ background:#d1fae5; color:#065f46; padding:1px 5px; border-radius:5px; font-weight:700; }
+  .hl-wrong{ background:#fee2e2; color:#991b1b; padding:1px 5px; border-radius:5px; font-weight:700; }
+
+  .badge-mark{ display:inline-flex; align-items:center; font-size:10.5px; font-weight:800; color:#0ea5e9; background:#e0f2fe; padding:3px 9px; border-radius:999px; margin-left:.5em; vertical-align:middle; border:1px solid #bae6fd; }
+  .badge-correct{ background: linear-gradient(180deg,#34d399, #10b981); color:#fff; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; }
+  .badge-wrong{ background: linear-gradient(180deg,#f87171, #ef4444); color:#fff; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; }
+
+  .timer-pill{
+    background: linear-gradient(180deg,#ffffff,#f0f9ff); color:#0ea5e9; font-weight:800; font-size:1rem;
+    padding:.45rem 1rem; border-radius:12px; border:1px solid #bae6fd;
+    font-variant-numeric: tabular-nums; min-width:96px; text-align:center;
+  }
+  .timer-warn{ color:#ef4444; animation: pulse 1.2s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1} 50%{opacity:.55} }
+
+  .progress-bar-outer{ height:6px; background:#e0f2fe; border-radius:999px; overflow:hidden; }
+  .progress-bar-inner{ height:100%; background:linear-gradient(90deg,#38bdf8,#0ea5e9); border-radius:999px; transition: width .35s ease; }
+
+  .fingerprint-hash{ font-family:ui-monospace,monospace; font-size:10px; background:#e0f2fe; padding:3px 6px; border-radius:5px; word-break:break-all; }
+
+  .admin-row{ transition: background .12s ease; }
+  .admin-row:hover{ background:#f0f9ff; cursor:pointer; }
+
+  .modal-scroll::-webkit-scrollbar{ width:8px; }
+  .modal-scroll::-webkit-scrollbar-thumb{ background:#bae6fd; border-radius:8px; }
+
+  .pill-heading{ display:inline-flex; align-items:center; font-size:.78rem; font-weight:800; color:#0ea5e9; background:#e0f2fe; padding:5px 12px; border-radius:999px; }
+
+  @media (max-width:640px){
+    .btn-3d{ padding:.85rem 1.1rem; font-size:.92rem; }
+    .qnum-badge{ min-width:2.2em; height:2.2em; font-size:.8rem; }
+    .qtext{ font-size:.98rem; }
+    #main-title{ font-size: 2rem; }
+  }
+  @keyframes popIn { 0%{opacity:0;transform:scale(.95)} 100%{opacity:1;transform:scale(1)} }
+</style>
+</head>
+<body class="pb-24">
+
+<!-- ========== HEADER ========== -->
+<div class="pt-8 pb-4 relative">
+  <div class="max-w-5xl mx-auto px-4 flex items-center justify-between">
+    <div>
+      <div class="text-[18px] font-black tracking-[4px] text-primary/70 uppercase mb-1">Studycare</div>
+      <h1 id="main-title" class="font-extrabold cursor-pointer select-none tracking-tight leading-tight">
+        Economics <span style="background:linear-gradient(180deg,#7dd3fc,#0ea5e9 60%,#0284c7);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">Model Paper</span>
+      </h1>
+      <p class="text-sm md:text-base text-slate-500 font-semibold mt-1">• 100 MCQs • 50 Minutes</p>
+    </div>
+    <div class="hidden md:flex items-center gap-2">
+      <div class="pill-heading">🔒 Forensic Mode</div>
+      <div class="pill-heading">📘 Class XII</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== START SCREEN ========== -->
+<div class="max-w-3xl mx-auto px-4 my-4" id="start-screen">
+  <div class="glass rounded-3xl p-6 md:p-8 shadow-[0_10px_40px_-12px_rgba(14,165,233,.25)]">
+    <div class="rounded-2xl p-5 mb-6" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd); border:1px solid #7dd3fc;">
+      <div class="flex items-start gap-3">
+        <div class="text-2xl">📝</div>
+        <div>
+          <h4 class="text-primary font-bold mb-1">Instructions for Candidates</h4>
+          <ul class="text-sm space-y-1 text-slate-700 list-disc ml-4">
+            <li>Total Objective Questions: <b>100</b> (Answer any 50) | <b>Time: 50 Mins</b></li>
+            <li>Section-B: Short Answer Questions (Q1-30, 2 marks each)</li>
+            <li>No negative marking for wrong answers.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <label class="block text-sm font-bold text-ink mb-2">Your Full Name</label>
+    <input type="text" id="username"
+      class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none mb-6 transition-all text-lg bg-white"
+      placeholder="Enter your name to begin">
+    <button class="btn-3d w-full text-lg" onclick="startQuiz()">
+      <span class="text-xl">▶</span> Start Test
+    </button>
+  </div>
+</div>
+
+<!-- ========== QUIZ SCREEN ========== -->
+<div id="quiz-screen" class="hidden">
+  <div class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-slate-200/70 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-b from-sky-500 to-sky-700 flex items-center justify-center text-white font-black shadow-md">EC</div>
+        <div class="min-w-0">
+          <div class="text-xs text-slate-500 font-semibold">Economics Model Paper <span id="progress" class="text-primary font-black"></span></div>
+          <div class="text-sm font-extrabold text-ink truncate">Class 12</div>
+        </div>
+      </div>
+      <div id="timer-display" class="timer-pill">50:00</div>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 pb-2">
+      <div class="progress-bar-outer"><div class="progress-bar-inner" id="progress-bar" style="width:0%"></div></div>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto">
+      <button onclick="switchTab('obj')" id="tab-obj" class="tab-btn active">Section A • Objective</button>
+      <button onclick="switchTab('desc')" id="tab-desc" class="tab-btn">Section B • Subjective</button>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-3 md:px-4 mt-4" id="all-questions-container"></div>
+  <div id="subjective-container" class="hidden max-w-5xl mx-auto px-3 md:px-4 mt-4"><div id="desc-ans-container" class="space-y-4"></div></div>
+
+  <div class="text-center mt-10 mb-6 px-4">
+    <button id="submit-btn" class="btn-3d btn-3d-green w-full md:w-auto text-lg md:px-16" onclick="promptSubmit()">
+      <span class="text-xl">✅</span> Submit Test
+    </button>
+  </div>
+
+  <div id="inline-score-display" class="hidden max-w-5xl mx-auto px-3 md:px-4 mb-10">
+    <div class="card p-6 text-center animate-[popIn_.35s_ease-out]">
+      <div class="pill-heading mb-3">📊 Your Result</div>
+      <div class="flex justify-center flex-wrap gap-8 items-center mt-2">
+        <div><div class="text-5xl font-black text-primary" id="inline-score">0</div><div class="text-xs text-slate-500 font-bold mt-1">SCORE / 100</div></div>
+        <div class="w-px h-14 bg-slate-200 hidden md:block"></div>
+        <div><div class="text-5xl font-black text-emerald-600" id="inline-percentage">0%</div><div class="text-xs text-slate-500 font-bold mt-1">PERCENTAGE</div></div>
+      </div>
+      <div class="flex justify-center flex-wrap gap-3 mt-5 text-sm font-bold">
+        <span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-4 py-2 rounded-xl" id="inline-correct">✅ 0 Correct</span>
+        <span class="text-red-700 bg-red-50 border border-red-200 px-4 py-2 rounded-xl" id="inline-wrong">❌ 0 Wrong</span>
+        <span class="text-slate-600 bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl" id="inline-left">⚪ 0 Skipped</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ADMIN SCREEN ========== -->
+<div class="hidden max-w-7xl mx-auto my-6 p-4 md:p-6" id="admin-screen">
+  <div class="card p-5 md:p-6 shadow-xl">
+    <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+      <div>
+        <div class="pill-heading mb-1">🔒 Forensic Admin</div>
+        <h2 class="text-xl md:text-2xl font-extrabold text-ink">Session Analytics</h2>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <input type="text" id="admin-search" onkeyup="filterAdminData()" placeholder="Search name, IP, device..." class="px-3 py-2 rounded-xl border border-slate-200 outline-none text-sm w-56 focus:border-primary">
+        <button class="btn-3d btn-3d-light text-sm py-2 px-4" onclick="loadAdminData()">🔄 Refresh</button>
+        <button class="btn-3d btn-3d-green text-sm py-2 px-4" onclick="exportToCSV()">⬇ CSV</button>
+        <button class="btn-3d btn-3d-light text-sm py-2 px-4" onclick="exitAdmin()">Exit</button>
+      </div>
+    </div>
+    <div class="overflow-x-auto rounded-xl border border-slate-200">
+      <table class="w-full text-sm text-left whitespace-nowrap">
+        <thead class="bg-gradient-to-b from-sky-500 to-sky-700 text-white text-xs uppercase tracking-wider">
+          <tr><th class="p-3">Time</th><th class="p-3">Event</th><th class="p-3">Name</th><th class="p-3">Score</th><th class="p-3">✅</th><th class="p-3">❌</th><th class="p-3">Clicks</th><th class="p-3">Tabs</th><th class="p-3">Device</th></tr>
+        </thead>
+        <tbody id="admin-table-body" class="divide-y divide-slate-100"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MODAL ========== -->
+<div id="userModal" class="hidden fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm flex justify-center items-center p-3">
+  <div class="bg-white rounded-3xl shadow-2xl w-full max-w-5xl max-h-[95vh] flex flex-col overflow-hidden animate-[popIn_.2s_ease-out]">
+    <div class="flex justify-between items-center p-4 border-b bg-slate-50">
+      <h2 id="modal-title" class="text-lg font-extrabold text-primary truncate">User Forensics</h2>
+      <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-500 hover:text-red-500 hover:border-red-300 text-2xl leading-none flex items-center justify-center">&times;</button>
+    </div>
+    <div id="modal-body" class="modal-scroll p-4 md:p-6 overflow-y-auto space-y-5 text-sm"></div>
+  </div>
+</div>
+
+<!-- ========== MAIN SCRIPT ========== -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref, push, get, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyARE0CwN3iqfgFfmTrSv-tZ0EDiXiIeaIM",
+  authDomain: "studycare-physics.firebaseapp.com",
+  databaseURL: "https://studycare-physics-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "studycare-physics",
+  storageBucket: "studycare-physics.firebasestorage.app",
+  messagingSenderId: "72712119080",
+  appId: "1:72712119080:web:4476868e6eb2b4ad28661d"
+};
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+window.firebaseDB = database; window.firebaseRef = ref; window.firebasePush = push; window.firebaseRunTransaction = runTransaction; window.firebaseGet = get;
+
+const LETTERS = ['A','B','C','D'];
+
+// ================== ECONOMICS MODEL PAPER — 100 MCQs (BSEB 2026) ==================
+const D = `यदि विनिमय दर संतुलन दर से अधिक हो जाती है, तो दोला की पूर्ति उनकी मांग की तुलना में क्या होगी? / If the exchange rate is more than the equilibrium rate, what will be the supply of dollar compared to its demand?|बढ़ेगी / Increase|घटेगी / Decrease|बराबर होगी / Remain equal|इनमें कोई नहीं / None of these|A
+विस्तृत सीमा पट्टी प्रणाली के अंतर्गत स्थिर विनिमय दर में कितने प्रतिशत तक कमी या वृद्धि की अनुमति रहती है? / Under the broad band system, how much percentage decrease or increase in the fixed exchange rate is allowed?|5%|10%|1%|2.50%|D
+किस विनिमय दर प्रणाली में लोचशीलता नहीं होती है? / Which exchange rate system does not have flexibility?|स्वच्छ तैरती प्रणाली / Clean floating system|गन्दी तैरती प्रणाली / Dirty floating system|चलित सीमा बन्ध प्रणाली / Adjustable peg system|इनमें से कोई नहीं / None of these|D
+एक देश की मुद्रा को किसी अन्य देश की मुद्रा के रूप में कीमत को कहते हैं— / The price of one country's currency in terms of another country's currency is called—|अवमूल्यन / Devaluation|मूल्य ह्रास / Depreciation|विनिमय दर / Exchange rate|इनमें कोई नहीं / None of these|C
+लोचपूर्ण विनिमय दर के निम्नलिखित में कौन-से गुण है? / Which of the following are the merits of flexible exchange rate?|सरल प्रणाली / Simple system|स्वतः समायोजन / Auto-adjustment|पूंजीयन संतुलन में सुधार / Improvement in capital balance|इनमें से सभी / All of these|D
+निम्नलिखित में से कौन-सा घटक संतुलन घाटे का हिस्सा है? / Which of the following components is part of the balance of trade deficit?|व्यापार अधिशेष / Trade surplus|चालू खाता घाटा / Current account deficit|बाहरी अनुदान / External grant|दशकों का निर्यात / Export of decades|B
+निम्नलिखित में से कौन-सा कथन सही है? / Which of the following statements is true?|भुगतान संतुलन खाते में पूंजीगत प्रकृति के लेनदेन का रिकॉर्ड नहीं होता है / Capital nature transactions are not recorded in the balance of payments account|व्यापार संतुलन दृश्य वस्तुओं के निर्यात और आयात का योग है / Balance of trade is the sum of exports and imports of visible goods|जब निर्यात आयात से अधिक होता है तो व्यापार खाते का शोध घाटे में होता है / When exports are more than imports, the balance of trade account is in deficit|भुगतान संतुलन खाते में दृश्य मदें, अदृश्य मदें, दीर्घी हस्तांतरण और एकपक्षीय हस्तांतरण शामिल है / The balance of payments account includes visible items, invisible items, long-term transfers and unilateral transfers|B
+अदृश्य वस्तुओं के आयात और निर्यात को कहा जाता है— / Imports and exports of invisible items are called—|अदृश्य व्यापार / Invisible trade|दृश्य व्यापार / Visible trade|वास्तविक व्यापार / Real trade|इनमें से कोई नहीं / None of these|A
+भारत पर निम्नलिखित में से किस रूप में सबसे अधिक विदेशी ऋण है? / In which of the following forms does India have the maximum foreign debt?|वाणिज्यिक उधार / Commercial borrowings|व्यापारिक उधार / Trade borrowings|सोना / Gold|अनिवासी भारतीय (NRI) जमा / Non-Resident Indian (NRI) deposits|A
+एक भारतीय रियल एस्टेट कम्पनी को न्यूयॉर्क में गुलाल से किराया मिला। यह लेन-देन किस पक्ष के किस खाते में दर्ज किया जाएगा? / An Indian real estate company received rent from Gulal in New York. In which account and under which side will this transaction be recorded?|लेनदारी पक्ष, चालू खाता / Credit side, Current account|लेनदारी पक्ष, पूंजी खाता / Credit side, Capital account|देनदारी पक्ष, पूंजी खाता / Debit side, Capital account|देनदारी पक्ष, चालू खाता / Debit side, Current account|C
+एक बंद अर्थव्यवस्था में जहाँ विदेश से प्राप्त शुद्ध साधन आय शून्य है, राष्ट्रीय आय और चरलू आय होगी— / In a closed economy where net factor income from abroad is zero, National Income and Current Income will be—|स्थिर / Constant|शून्य / Zero|बराबर / Equal|इनमें कोई नहीं / None of these|C
+निम्नलिखित में से आय विधि द्वारा राष्ट्रीय आय की गणना में किसे सम्मिलित नहीं किया जाता है? / Which of the following is not included in the calculation of National Income by Income Method?|नियम कर और आयकर / Law tax and income tax|हस्तांतरण भुगतान / Transfer payments|आरक्षित कर / Reserve tax|इनमें से सभी / All of these|B
+निम्नलिखित में से मुद्रा पूर्ति के सबसे तरल एवं बहुत कम व्यापक माप कौन है? / Which of the following is the most liquid and least broad measure of money supply?|M1|M2|M3|M4|A
+तरलता जाल कब प्राप्त होता है? / When is the liquidity trap reached?|न्यूनतम ब्याज दर पर / At minimum interest rate|उच्चतम ब्याज दर पर / At maximum interest rate|स्थिर ब्याज दर पर / At constant interest rate|इनमें से कोई नहीं / None of these|A
+साखा अधिक्य के लिए पूर्ति का क्या अर्थ— / What is the meaning of supply for credit creation?|आमाज को प्रति विनिमय होती है / It is exchanged for the public|व्यय के प्रति विनिमय होती है / It is exchanged for expenditure|(A) और (B) दोनों / Both (A) and (B)|इनमें से कोई नहीं / None of these|C
+गोण जमा में शामिल है— / Demand deposits include—|बचत खाता जमा और सावधिक जमा / Saving account deposits and fixed deposits|बचत खाता जमा और चालू खाता जमा / Saving account deposits and current account deposits|चालू खाता जमा और सावधिक जमा / Current account deposits and fixed deposits|उपर्युक्त प्रकार की जमाएँ / The above types of deposits|B
+भारत की मौद्रिक नीति किसके द्वारा नियंत्रित की जाती है? / India's monetary policy is controlled by?|नीति आयोग / NITI Aayog|रिज़र्व बैंक ऑफ इंडिया / Reserve Bank of India|वित्त विभाग / Finance Department|भारत सरकार / Government of India|B
+अर्थव्यवस्था में निवेश को प्रोत्साहित करने के लिए केंद्रीय बैंक क्या करता है? / What does the central bank do to encourage investment in the economy?|नकद आरक्षित अनुपात कम करता है / Decreases Cash Reserve Ratio|नकद आरक्षित अनुपात बढ़ाता है / Increases Cash Reserve Ratio|खुले बाजार में सरकारी प्रतिभूतियाँ बेचता है / Sells government securities in open market|बैंक दर को बढ़ाता है / Increases bank rate|A
+रिज़र्व बैंक के पास स्वर्ण एवं विदेशी प्रतिभूति मिलाकर कम से कम कितने करोड़ रुपये मूल्य के होने चाहिए? / What should be the value of gold and foreign securities combined with the Reserve Bank at least in crores of rupees?|रु. 115 करोड़ / Rs. 115 crore|रु. 200 करोड़ / Rs. 200 crore|रु. 150 करोड़ / Rs. 150 crore|रु. 125 करोड़ / Rs. 125 crore|B
+केंद्रीय बैंक निम्न में से किस तरीके से ऋण की उपलब्धता बढ़ा सकती है? / In which of the following ways can the central bank increase the availability of credit?|रेपो रेट बढ़ाकर / By increasing repo rate|रिवर्स रेपो रेट बढ़ाकर / By increasing reverse repo rate|सरकारी प्रतिभूतियाँ खरीदकर / By buying government securities|सरकारी प्रतिभूतियाँ बेचकर / By selling government securities|C
+आर्थिक क्रियाओं के आधार पर अर्थशास्त्र को दो शाखाओं, व्यष्टि और समष्टि में किस अर्थशास्त्री ने विभाजित किया? / Which economist divided economics into two branches, micro and macro, on the basis of economic activities?|मार्शल / Marshall|माल्थस / Malthus|रैगनर फ्रिश / Ragnar Frisch|रिकार्डो / Ricardo|C
+अर्थशास्त्र में 'अदृश्य हाथ' का प्रयोग किसने दिया जाता है? / Who is credited with using the term 'invisible hand' in economics?|एडम स्मिथ / Adam Smith|अमर्त्य सेन / Amartya Sen|सैम्युलसन / Samuelson|रॉबिन्स / Robbins|A
+पूंजीवादी अर्थव्यवस्था में केंद्रीय समस्या का समाधान निम्न में किसके द्वारा होता है? / In a capitalist economy, the central problem is solved by which of the following?|केंद्र सरकार द्वारा / By the Central Government|मूल्य-तंत्र द्वारा / By Price Mechanism|योजना आयोग द्वारा / By Planning Commission|पूंजीपति द्वारा / By Capitalists|B
+अर्थव्यवस्था की किस समस्या का संबंध उत्पादन के वितरण से है? / Which economic problem is related to the distribution of production?|क्या उत्पादन करें? / What to produce?|कैसे उत्पादन करें? / How to produce?|कितनी मात्रा में उत्पादन करें? / How much to produce?|किसके लिए उत्पादन करें? / For whom to produce?|D
+PPC (उत्पादन संभावना वक्र) A से PPCB तक की गति का क्या कारण है? / What is the reason for the shift of PPC (Production Possibility Curve) from A to PPCB? (See Figure)|बढ़े पैमाने पर बेरोजगारी / Large scale unemployment|संसाधनों की कमी / Lack of resources|संसाधनों में वृद्धि / Increase in resources|इनमें से कोई नहीं / None of these|C
+अर्थशास्त्र किसका अध्ययन करता है? / What does economics study?|समाज अपने असीमित संसाधनों का प्रबंध कैसे करता है? / How society manages its unlimited resources?|अपनी आवश्यकताओं को कैसे पूरा करें जब वे असंतुष्ट न हो जाएँ? / How to fulfill needs when they are not satisfied?|समाज अपने सीमित संसाधनों का आवंटन कैसे करता है? / How society allocates its limited resources?|अपनी असीमित आवश्यकताओं को पूरी तरह से कैसे संतुष्ट करें? / How to fully satisfy unlimited wants?|C
+उत्पादन संभावना वक्र की ढाल गिरती है— / The slope of the production possibility curve falls—|बाएँ से दाएँ नीचे की ओर / From left to right downward|दाएँ से बाएँ नीचे की ओर / From right to left downward|नीचे से ऊपर की ओर / From bottom to top|इनमें से कोई नहीं / None of these|A
+सीमांत अवसर लागत नियम में कौन है? / Which is the marginal opportunity cost rule?|ΔY/ΔI|ΔY/ΔX|MUX/MUY|इनमें से कोई नहीं / None of these|B
+उपयोगिता के नियम में कौन-सी विशेषता है? / Which is a characteristic of the law of utility?|उपयोगिता एक मनोवैज्ञानिक धारणा है / Utility is a psychological concept|उपयोगिता व्यक्तिपरक होती है / Utility is subjective|उपयोगिता का विचार सापेक्षिक है / The idea of utility is relative|इनमें से सभी / All of these|D
+यदि किसी वस्तु की एक अतिरिक्त इकाई के उपभोग से कुल उपयोगिता (TU) में कोई परिवर्तन नहीं होता है, तो सीमांत उपयोगिता (MU) क्या होगी? / If the consumption of an additional unit of a commodity causes no change in total utility (TU), what will be the marginal utility (MU)?|शून्य / Zero|धनात्मक / Positive|ऋणात्मक / Negative|स्थिर / Constant|A
+निम्न में से कौन-सी चीजों के स्टॉक की वृद्धि कहलाती है? / An increase in the stock of which of the following is called an increase in stock?|ऊँची इमारत / Tall building|पुरानी लाभ / Old profit|पूँजी निर्माण / Capital formation|इनमें से कोई नहीं / None of these|C
+किसी अर्थव्यवस्था में वस्तुओं और धन के निरंतर क्षेत्रीय प्रवाह को क्या कहते हैं? / What is the continuous regional flow of goods and money in an economy called?|वास्तविक प्रवाह / Real flow|चक्रीय प्रवाह / Circular flow|मौद्रिक प्रवाह / Money flow|इनमें से कोई नहीं / None of these|B
+निम्नलिखित में से मौद्रिक प्रवाह से होने वाला रिसाव कौन है? / Which of the following is a leakage from the monetary flow?|निवेश / Investment|बचत / Saving|उपभोग / Consumption|इनमें से सभी / All of these|B
+अंतिम उपभोग के लिए किसी परिवार द्वारा खरीदी गई रोटी को माना जाएगा— / Bread bought by a family for final consumption will be considered—|मध्यवर्ती वस्तुदें / Intermediate goods|अंतिम वस्तुदें / Final goods|उपभोक्ता वस्तुदें / Consumer goods|इनमें से कोई नहीं / None of these|B
+द्वि-क्षेत्रीय अर्थव्यवस्था में, निम्न में कौन-सी संतुलन की शर्त है? / In a two-sector economy, which of the following is the condition for equilibrium?|I=S|I+G=S+T|C+I+G+X=S+T+M|C+I=I+S|A
+द्वार-क्षेत्रीय मॉडल किस तरह की अर्थव्यवस्था में अपनाई जाती है? / In which type of economy is the two-sector model adopted?|बंद अर्थव्यवस्था / Closed economy|खुली अर्थव्यवस्था / Open economy|(A) और (B) दोनों / Both (A) and (B)|इनमें से कोई नहीं / None of these|A
+निम्नलिखित में से कौन साधन भुगतान नहीं है? / Which of the following is not a factor payment?|रक्षा कर्मियों को मुफ्त वर्दी / Free uniform to defense personnel|सरदार सदस्यों का वेतन / Salary of panchayat members|मालिक द्वारा अधिगृहीत भवन का किराया / Rent of building occupied by owner|चायों को दी जाने वाली छात्रवृति / Scholarship given to students|A
+तेलीविजन है— / Television is—|एकल उपयोगी वस्तु / Single-use good|एकल उपभोग उपभोक्ता वस्तु / Single consumption consumer good|एक टिकाऊ उपभोक्ता वस्तु / A durable consumer good|इनमें से सभी / All of these|C
+राष्ट्रीय आय को मापने की मूल्यवर्धित विधि को ........ भी कहा जाता है। / The value-added method of measuring national income is also called ........|शुद्ध उत्पादन विधि / Net output method|उत्पादन विधि / Production method|आय विधि / Income method|इनमें से सभी / All of these|B
+साधन लागत पर शुद्ध राष्ट्रीय उत्पाद (NNP) होता है— / Net National Product (NNP) at factor cost is—|राष्ट्रीय आय के बराबर / Equal to national income|राष्ट्रीय आय से कम / Less than national income|राष्ट्रीय आय से ज्यादा / More than national income|इनमें से कोई नहीं / None of these|A
+यदि किसी वस्तु की मांग रेखा कीमत अक्ष (Y-अक्ष) के समानांतर है तो वस्तु की कीमत मांग लोच का मान क्या होगा? / If the demand curve of a commodity is parallel to the price axis (Y-axis), what will be the value of price elasticity of demand?|1|1 से कम / Less than 1|1 से अधिक / More than 1|शून्य / Zero|D
+निम्नलिखित वांछित वस्त्रों में से कौन अधिक लोचदार है? / Which of the following desired goods is more elastic?|F|E|G|H|A
+परिवर्तनशील अनुपात के नियम के अनुसार एक विवेकशील उत्पादक उत्पादन के किस अवस्था तक उत्पादन करना चाहता है? / According to the law of variable proportions, up to which stage of production does a rational producer want to produce?|प्रथम अवस्था / First stage|द्वितीय अवस्था / Second stage|तृतीय अवस्था / Third stage|इनमें से कोई नहीं / None of these|B
+जब सीमांत उत्पाद (MP) ऋणात्मक हो जाता है तो कुल उत्पाद (TP) का व्यवहार क्या होता है? / When marginal product (MP) becomes negative, what is the behaviour of total product (TP)?|कुल उत्पाद (TP) बढ़ती दर से बढ़ता है / Total product (TP) increases at an increasing rate|कुल उत्पाद (TP) घटती दर से बढ़ता है / Total product (TP) increases at a decreasing rate|कुल उत्पाद (TP) अपने अधिकतम बिंदु पर होता है / Total product (TP) is at its maximum point|कुल उत्पाद (TP) घटता है / Total product (TP) decreases|D
+वह कौन-सी समयावधि है जिसमें उत्पादन के सभी साधन परिवर्तित किये जा सकते हैं? / What is the time period during which all factors of production can be changed?|अल्पकाल / Short run|दीर्घकाल / Long run|बाजार अवधि / Market period|इनमें से सभी / All of these|B
+निम्नलिखित में से सीमांत लागत की गणना करने के लिए कौन-सा सूत्र सही है? / Which of the following is the correct formula for calculating marginal cost?|MCn = TPCn = TFCn-1|MCn = ACn - ACn-1|MCn = AVCn - AVCn-1|MCn = TCn - TCn-1|D
+निम्न में किस वक्र का आकार उल्टा U आकार का होता है? / Which of the following curves has an inverted U shape?|औसत स्थिर लागत वक्र (AFC) / Average fixed cost curve (AFC)|औसत परिवर्ती लागत वक्र (AVC) / Average variable cost curve (AVC)|सीमांत लागत वक्र (MCC) / Marginal cost curve (MCC)|औसत उत्पाद वक्र (APC) / Average product curve (APC)|A
+सीमांत लागत (MC) वक्र औसत परिवर्ती लागत (AVC) और औसत लागत (AC) वक्र को काटता है— / The marginal cost (MC) curve cuts the average variable cost (AVC) and average cost (AC) curves—|ऊपर से / From above|नीचे से / From below|या तो (A) या (B) / Either (A) or (B)|इनमें से कोई नहीं / None of these|B
+निम्नलिखित में से कौन-सा अंतर्निहित लागत का उदाहरण है? / Which of the following is an example of implicit cost?|भुगतान की गई मजदूरी / Wages paid|कच्चे माल की लागत / Cost of raw material|मालिक की पूँजी पर ब्याज / Interest on owner's capital|इनमें से कोई नहीं / None of these|C
+बाजार की किस स्थिति में AR तथा MR वक्र अधिक लोचदार होता है? / In which market situation are the AR and MR curves more elastic?|पूर्ण प्रतियोगिता / Perfect competition|एकाधिकार / Monopoly|एकाधिकारी प्रतियोगिता / Monopolistic competition|इनमें से कोई नहीं / None of these|C
+कमजोर सार्वजनिक क्षेत्र के बैंकों के पुनर्जीवन एवं उनकी पुनःसंरचना हेतु निम्नलिखित में किस समिति का गठन हुआ? / Which committee was formed for the revival and restructuring of weak public sector banks?|वर्मा समिति / Verma Committee|गोस्वामी समिति / Goswami Committee|रेखी समिति / Rekhi Committee|नरसिम्हम समिति / Narasimham Committee|D
+द्वि-क्षेत्रीय अर्थव्यवस्था में कुल माँग बराबर होता है— / In a two-sector economy, aggregate demand is equal to—|उपभोग + आयात / Consumption + Import|उपभोग + निर्यात / Consumption + Export|उपभोग + निवेश / Consumption + Investment|उपभोग सरकारी व्यय / Consumption + Government Expenditure|C
+अगर MPC = 1, तो गुणक का मान होगा— / If MPC = 1, then the value of multiplier will be—|0|1|0 और 1 के बीच / Between 0 and 1|अनंत / Infinite|D
+यदि MPC = 0.5 के बराबर है, तो आय में 100 की वृद्धि होने पर C में क्या परिवर्तन होगा? / If MPC = 0.5, then what will be the change in C when income increases by 100?|60|50|40|70|B
+विनियोग की मात्रा में वृद्धि होने से MEC में क्या परिवर्तन होता है? / What happens to MEC (Marginal Efficiency of Capital) when the amount of investment increases?|बढ़ती है / Increases|घटती है / Decreases|स्थिर रहती है / Remains constant|इनमें से कोई नहीं / None of these|B
+औसत उपभोग प्रवृत्ति (APC) का मान बराबर है— / Average Propensity to Consume (APC) is equal to—|AC/ΔY|S+C|C/Y|S/Y|C
+प्रतिष्ठित रोजगार सिद्धांत निम्न में से किसत तथ्य पर आधारित है? / Classical employment theory is based on which fact?|'से' का बाजार नियम / Say's law of market|मजदूरी दर की लोचशीलता / Flexibility of wage rate|ब्याज दर की लोचशीलता / Flexibility of interest rate|इनमें से सभी / All of these|D
+निम्नलिखित में से कौन-सा सही है? / Which of the following is correct?|MPC+MPS=1|MPC+MPS>1|MPC-MPS=1|MPC+MPS=0|A
+स्फीतिक अंतराल निम्नलिखित में से किसकी माप है? / Inflationary gap is a measure of which of the following?|न्यून मांग की / Deficient demand|अतिरिक्त मांग की / Excess demand|पूर्ण रोजगार की / Full employment|इनमें से कोई नहीं / None of these|B
+न्यून मांग की स्थिति में अर्थव्यवस्था कौन-सी अवस्था में रहती है? / In a situation of deficient demand, the economy is in which state?|मंदी की / Depression|समृद्धि की / Prosperity|प्रतिसार की / Expansion|इनमें से कोई नहीं / None of these|A
+यदि अर्थव्यवस्था में आय का संतुलन स्तर पूर्ण रोजगार के स्तर से पहले निर्धारित हो जाता है, तब इसे क्या कहते हैं? / If the equilibrium level of income in the economy is determined before the full employment level, then what is it called?|न्यून मांग की स्थिति / Deficient demand situation|आधिक मांग की स्थिति / Excess demand situation|अतिरिक्त मांग की स्थिति / Excess demand situation|इनमें से कोई नहीं / None of these|A
+पूर्ण रोजगार के आगे की सामूहिक मांग तथा पूर्ण रोजगार वाली सामूहिक मांग का अंतर क्या व्यक्त करता है? / What does the difference between aggregate demand beyond full employment and aggregate demand at full employment represent?|स्फीतिक अंतराल / Inflationary gap|अवस्फीतिक अंतराल / Deflationary gap|(A) और (B) दोनों / Both (A) and (B)|इनमें से कोई नहीं / None of these|A
+दी गई आकृति में अंतराल AC क्या दर्शाता है? / What does gap AC represent in the given figure?|स्फीतिक अंतराल / Inflationary gap|अवस्फीतिक अंतराल / Deflationary gap|समग्र मांग / Aggregate demand|अतिरिक्त मांग / Excess demand|B
+निम्नलिखित में से कौन गैर-ऋण पूँजी प्राप्ति का उदाहरण है? / Which of the following is an example of non-debt capital receipts?|प्राकृत प्रभावित क्षेत्र में पीड़ितों को दिए गए सहायता राशि / Relief amount given to victims in disaster-affected areas|अंतर्राष्ट्रीय मुद्रा कोष से ऋण / Loan from International Monetary Fund|राज्य सरकारों से ऋण की वसूली / Recovery of loans from state governments|भारतीय स्टेट बैंक द्वारा सरकार को लाभांश का भुगतान / Payment of dividend to the government by State Bank of India|A
+ऐसे व्यय, जो सरकार के लिए परिसंपत्ति का सृजन नहीं करते, क्या कहलाते हैं? / Expenditures that do not create assets for the government are called?|राजस्व व्यय / Revenue expenditure|पूंजीगत व्यय / Capital expenditure|(A) और (B) दोनों / Both (A) and (B)|इनमें से कोई नहीं / None of these|A
+निम्न में से कौन अप्रत्यक्ष कर नहीं है? / Which of the following is not an indirect tax?|उत्पाद शुल्क / Excise duty|सभी कर / All taxes|सीमा शुल्क / Custom duty|सेवा कर / Service tax|B
+जब खोखों की आय में वृद्धि के साथ कर की दर भी बढ़ जाती है तो उस कर प्रणाली को कहते हैं— / When the tax rate increases with an increase in income, the tax system is called—|आनुपातिक कर / Proportional tax|प्रगतिशील कर / Progressive tax|वजटीय कर / Regressive tax|आवधिक कर / Periodic tax|B
+निम्नलिखित में से कौन निवेश है? / Which of the following is an investment?|ट्रैफिक व्यय / Traffic expenditure|पूँजीगत प्रतिभूति / Capital security|राजस्व व्यय / Revenue expenditure|राजस्व प्रतिभूति / Revenue security|B
+जब सरकार राज्य के खर्च में एकत्रित राशि से अधिक खर्च करती है, यह कहलाता है— / When the government spends more than the amount collected in state expenditure, it is called—|बजट अधिक्य / Budget surplus|घाटे का बजट / Deficit budget|पूंजीगत व्यय / Capital expenditure|राजस्व व्यय / Revenue expenditure|B
+निम्नलिखित में से कौन-सा मूल्य वर्धित कर का उदाहरण है? / Which of the following is an example of Value Added Tax?|वस्तु एवं सेवा कर (GST) / Goods and Services Tax (GST)|सेवा कर / Service tax|आय कर / Income tax|इनमें से कोई नहीं / None of these|A
+पूर्ति के नियम को निम्न में से कौन-सा फलन प्रदर्शित करता है? / Which of the following functions represents the law of supply?|S = f(1/P)|S = f(Q)|S = f(P)|इनमें से कोई नहीं / None of these|C
+धन का वह भाग जिसे अधिक धनार्जन के लिए लगाया जाता है, कहलाता है— / The part of wealth which is used for further earning is called—|उत्पादन / Production|पूँजी / Capital|निवेश / Investment|इनमें से कोई नहीं / None of these|C
+राष्ट्रीय आय लेखांकन में समग्र के प्रत्येक लेन-देन को किस प्रणाली के अंतर्गत लिखा जाता है? / Under which system is each transaction of the aggregate recorded in national income accounting?|एकल प्रविष्ट प्रणाली / Single entry system|दोहरी प्रविष्ट प्रणाली / Double entry system|(A) और (B) दोनों / Both (A) and (B)|इनमें से कोई नहीं / None of these|B
+रिकार्डो के अनुसार पूर्ण प्रतियोगिता में मूल्य निर्धारण होता है— / According to Ricardo, in perfect competition, price is determined by—|आवश्यकता द्वारा / By necessity|मांग द्वारा / By demand|उत्पादन लागत द्वारा / By cost of production|उपयोगिता द्वारा / By utility|C
+सरकारी व्यय जिससे परिसंपत्ति का सृजन होता है, कहलाता है— / Government expenditure that creates an asset is called—|राजस्व व्यय / Revenue expenditure|पूंजीगत व्यय / Capital expenditure|नियोजित व्यय / Planned expenditure|बजट व्यय / Budget expenditure|B
+'मानव विकास सूचकांक' में निम्न में से कौन शामिल है? / Which of the following is included in the 'Human Development Index'?|दीर्घ आयु / Longevity|शैक्षिक उपलब्धि / Educational attainment|संसाधन पर नियंत्रण के लिए प्रति व्यक्ति आय / Per capita income for control over resources|इनमें से सभी / All of these|D
+अवसर लागत क्या है? / What is opportunity cost?|वह विकल्प जिसका परित्याग कर दिया गया है / The alternative that has been given up|खोया हुआ अवसर / The lost opportunity|हस्तांतरित आय / Transferred income|इनमें से सभी / All of these|A
+शुद्ध अप्रत्यक्ष कर बराबर है— / Net indirect tax is equal to—|अप्रत्यक्ष कर - सहायिकी / Indirect tax - Subsidy|अप्रत्यक्ष कर + सहायिकी / Indirect tax + Subsidy|अप्रत्यक्ष कर - प्रत्यक्ष कर / Indirect tax - Direct tax|इनमें से कोई नहीं / None of these|A
+परिवार एवं फर्म के बीच वस्तुओं एवं सेवाओं के प्रवाह को कहते हैं— / The flow of goods and services between households and firms is called—|मौद्रिक प्रवाह / Money flow|वास्तविक प्रवाह / Real flow|आय का चक्रीय प्रवाह / Circular flow of income|पूँजी प्रवाह / Capital flow|B
+मूल्य ह्रास को रोकने के लिए निम्न में से क्या कहते हैं? / What is used to prevent depreciation?|प्रतिस्थापन निवेश / Replacement investment|निवल निवेश / Net investment|विसावट के लिए राशि / Amount for disposal|(A) और (C) दोनों / Both (A) and (C)|A
+जिस बिंदु पर उदासीनता वक्र कीमत रेखा को स्पर्श करती है वहाँ उपभोक्ता संतुलन में होगा, क्योंकि इस बिंदु पर— / The consumer will be in equilibrium at the point where the indifference curve touches the price line, because at this point—|एम.आर.एस. < मूल्य अनुपात / MRS < Price ratio|एम.आर.एस. = मूल्य अनुपात / MRS = Price ratio|एम.आर.एस. = मूल्य अनुपात / MRS = Price ratio|इनमें से कोई नहीं / None of these|B
+एक उपभोक्ता दो वस्तुओं A और B के उपभोग में संतुलन पर है। A और B की कीमत क्रमशः 10 रुपये और 20 रुपये है तथा वस्तु B की सीमांत उपयोगिता 50 है तो वस्तु A की सीमांत उपयोगिता क्या होगी? / A consumer is in equilibrium in the consumption of two goods A and B. The prices of A and B are Rs 10 and Rs 20 respectively and the marginal utility of good B is 50, then what will be the marginal utility of good A?|100|25|250|4|B
+तटस्थता वक्र का ढुलकाव कैसा होता है? / What is the slope of an indifference curve?|दायें से बायें / From right to left|बायें से दायें / From left to right|दायें और बायें / Right and left|इनमें से कोई नहीं / None of these|A
+मांग में विस्तार का क्या कारण है? / What is the reason for the expansion of demand?|दी गई वस्तु की कीमत में वृद्धि / Increase in the price of the given commodity|दी गई वस्तु की कीमत में गिरावट / Decrease in the price of the given commodity|स्थानापन्न वस्तुओं की कीमत में वृद्धि / Increase in the price of substitute goods|पूरक वस्तुओं की कीमत में गिरावट / Decrease in the price of complementary goods|B
+आड़ी मांग (cross demand) निम्न में से किसके बीच सम्बन्ध बताता है? / Cross demand shows the relationship between which of the following?|दी गई वस्तु की मांग और संबंधित वस्तुओं की कीमत / Demand of a given good and prices of related goods|दी गई वस्तु की मांग और उपभोक्ता की आय / Demand of a given good and consumer's income|दी गई वस्तु की मांग और रुचि एवं पसंद / Demand of a given good and taste and preferences|इनमें से कोई नहीं / None of these|A
+निम्नलिखित में से कौन-सा बाजार मांग का निर्धारक है? / Which of the following is a determinant of market demand?|उपभोक्ता की आय / Consumer's income|ऋतु और मौसम / Season and weather|संबंधित वस्तुओं की कीमत / Price of related goods|इनमें से सभी / All of these|D
+मांग वक्र का ढलान ऋणात्मक होने का निम्न में से कौन-सा कारण है? / Which of the following is the reason for the demand curve sloping downwards?|घटती सीमांत उपयोगिता का नियम / Law of diminishing marginal utility|आय प्रभाव / Income effect|प्रतिस्थापन प्रभाव / Substitution effect|इनमें से सभी / All of these|D
+पेट्रोल की कीमत बढ़ जाने पर कार का मांग वक्र बाएं ओर खिसक जाता है— / When the price of petrol increases, the demand curve for a car shifts to the left—|दायें तरफ / Rightwards|नीचे की ओर / Downwards|बायें तरफ / Leftwards|(B) और (C) दोनों / Both (B) and (C)|C
+निम्नलिखित चित्र में, मांग वक्र पर संचालन का कारण है— / In the following diagram, the reason for movement along the demand curve is— (See Figure)|दी गई वस्तु की कीमत में वृद्धि / Increase in the price of the given commodity|दी गई वस्तु की कीमत में कमी / Decrease in the price of the given commodity|स्थानापन्न वस्तुओं की कीमत में वृद्धि / Increase in the price of substitute goods|(A) एवं (B) दोनों / Both (A) and (B)|D
+लोचदार पदार्थों की मांग की मात्रा की लोच कैसी होती है? / What is the elasticity of demand for elastic substances?|शून्य से कम / Less than zero|शून्य / Zero|अल्पाधिक लोचदार / Less elastic|पूर्णतया लोचदार / Perfectly elastic|D
+एक फर्म स्थिति के स्थिति में उत्पादन तब करती है जब— / A firm produces in a situation when—|मूल्य औसत लागत से अधिक हो / Price is more than average cost|मूल्य औसत लागत के बराबर हो / Price is equal to average cost|मूल्य औसत परिवर्ती लागत से अधिक हो / Price is more than average variable cost|मूल्य औसत परिवर्ती लागत से कम हो / Price is less than average variable cost|A
+यदि वस्तु x की बाजार पूर्ति तकनीकी में सुधार के कारण बढ़ती है, तो बाजार की पूर्ति वक्र— / If the market supply of good x increases due to improvement in technology, then the market supply curve—|दायीं ओर खिसकेगा / Shifts to the right|बायीं ओर खिसकेगा / Shifts to the left|कोई खिसकाव नहीं होगा / No shift will occur|इनमें से कोई नहीं / None of these|A
+निम्नलिखित चित्र प्रदर्शित करता है— / The following figure shows— (See Figure)|इकाई लोचदार पूर्ति रेखा / Unit elastic supply line|इकाई से अधिक लोचदार पूर्ति रेखा / Elasticity of supply greater than unit|इकाई से कम लोचदार पूर्ति रेखा / Elasticity of supply less than unit|इनमें से कोई नहीं / None of these|A
+निम्नलिखित में से कौन किसी वस्तु के पूर्ति वक्र में बदलाव का कारण नहीं बनता है? / Which of the following does not cause a change in the supply curve of a commodity?|साधन की कीमत / Price of factors|वस्तु की कीमत / Price of commodity|वस्तु एवं सेवा कर / Goods and Services Tax|सहायिकी / Subsidy|B
+पूर्ण प्रतियोगिता में कौन-सा वक्र X अक्ष के समान्तर एक क्षैतिज सीधी रेखा होती है? / In perfect competition, which curve is a horizontal straight line parallel to the X-axis?|सीमांत लागत / Marginal cost|बुलत लागत / Average cost|कुल आगम / Total revenue|सीमांत आगम / Marginal revenue|D
+एकाधिकार एवं एकाधिकारी प्रतियोगिता में होता है— / In monopoly and monopolistic competition—|AR=MR|AR>MR|AR<MR|इनमें से कोई नहीं / None of these|B
+वास्तविक जीवन में बाजार की कौन-सी स्थिति देखने को मिलती है? / Which market situation is seen in real life?|पूर्ण प्रतियोगिता / Perfect competition|एकाधिकार / Monopoly|एकाधिकारी प्रतियोगिता / Monopolistic competition|अल्पाधिकार / Oligopoly|C
+निम्नलिखित चित्र द्वारा किस स्थिति को दर्शाया गया है? / Which situation is shown by the following figure? (See Figure)|कीमत न्यूनतम सीमा / Minimum price limit|कीमत उच्चतम सीमा / Maximum price limit|(A) और (B) दोनों / Both (A) and (B)|इनमें से कोई नहीं / None of these|B
+निम्न में से किस क्षेत्र में परिवर्तन की प्रवृति पायी जाती है? / In which of the following sectors is the tendency of change found?|बाजार कीमत / Market price|सामान्य कीमत / Normal price|(A) और (B) दोनों / Both (A) and (B)|इनमें से कोई नहीं / None of these|A
+उच्चतम निर्धारित कीमत से बाजार में निम्न में कौन-सी स्थिति उत्पन्न होती है? / Which of the following situations arises in the market due to maximum price fixation?|संतुलन / Equilibrium|मांग आधिक्य / Excess demand|पूर्ति आधिक्य / Excess supply|न्यून मांग / Deficient demand|B`;
+
+const questions = D.split('\n').map(r=>{
+  const a = r.split('|');
+  return { q: a[0], o: [a[1], a[2], a[3], a[4]], a: a[5].trim() };
+});
+
+// ================== SECTION-B: SHORT ANSWER QUESTIONS ==================
+const shortAnswerData = [
+  ["Q.1. Distinguish between explicit and implicit costs.", "Ans. Explicit costs are actual monetary payments made by a firm to outsiders for hiring factors of production, e.g., wages, rent, interest. Implicit costs are the estimated value of self-owned factors used in production, e.g., owner's own labour, own building, which do not involve actual cash payment."],
+  ["Q.2. Explain the relation between MR and AR.", "Ans. The relationship between AR and MR depends on market structure. Under perfect competition, AR = MR (a horizontal line). Under monopoly and monopolistic competition, AR is downward sloping, and MR falls faster than AR (MR < AR). MR can be zero or negative when AR is positive."],
+  ["Q.3. What are the conditions of Profit Maximisation of a firm?", "Ans. A firm maximizes profit when two conditions are met: (i) Marginal Revenue (MR) must equal Marginal Cost (MC). (ii) MC must be rising at the point of intersection, i.e., MC should cut MR from below."],
+  ["Q.4. Distinguish between Inflationary and Deflationary Gap.", "Ans. Inflationary gap is the excess of aggregate demand over aggregate supply at full employment level, leading to rising prices. Deflationary gap is the shortfall of aggregate demand below the aggregate supply required for full employment, leading to unemployment and falling prices."],
+  ["Q.5. What is bank rate policy?", "Ans. Bank rate policy is a quantitative tool of credit control by the central bank. It involves changing the rate of interest at which the central bank lends money to commercial banks. An increase in bank rate reduces credit creation, and a decrease encourages it."],
+  ["Q.6. Give two examples each of Direct and Indirect Tax.", "Ans. Direct Taxes: (i) Income Tax, (ii) Corporate Tax. Indirect Taxes: (i) GST (Goods and Services Tax), (ii) Customs Duty."],
+  ["Q.7. What do you understand by Micro-Economics?", "Ans. Microeconomics is the branch of economics that studies the economic behaviour of individual units like a consumer, a household, or a firm. It focuses on price determination of goods and factors of production, and allocation of resources."],
+  ["Q.8. Define opportunity cost.", "Ans. Opportunity cost is the value of the next best alternative foregone when a choice is made. For example, if a piece of land is used for farming, the opportunity cost is the factory that could have been built there instead."],
+  ["Q.9. What is indifference curve?", "Ans. An indifference curve is a graphical representation of different combinations of two goods that provide the same level of satisfaction to the consumer. The consumer is indifferent between any two points on the curve because each combination yields equal utility."],
+  ["Q.10. What is meant by producer's equilibrium?", "Ans. Producer's equilibrium refers to a situation where a producer maximizes profit and has no incentive to change the level of output. It occurs where Marginal Revenue (MR) equals Marginal Cost (MC), and MC is rising."],
+  ["Q.11. Define capital goods.", "Ans. Capital goods are those final goods which are used in the production process for further production, rather than for final consumption. Examples include machinery, tools, factories, and equipment."],
+  ["Q.12. Define the secondary sector of the economy.", "Ans. The secondary sector includes economic activities that transform raw materials (from the primary sector) into finished or semi-finished goods. It includes manufacturing, construction, and processing industries."],
+  ["Q.13. What is forward market?", "Ans. A forward market is a financial market where participants buy and sell financial instruments or commodities for delivery on a future date at a price agreed upon at the time of the contract. It is used for hedging and speculation."],
+  ["Q.14. When is a firm price taker?", "Ans. A firm is a price taker in a perfectly competitive market. Due to the presence of a large number of sellers and buyers, and homogeneous products, an individual firm has no power to influence the market price. It must accept the prevailing market price."],
+  ["Q.15. What is Green GNP?", "Ans. Green GNP is an eco-friendly measure of national income. It accounts for the depletion of natural resources and the costs of environmental degradation caused by economic activities. Green GNP = GNP - Depletion of natural resources - Environmental degradation costs."],
+  ["Q.16. What is Demand Schedule?", "Ans. A demand schedule is a tabular statement that shows different quantities of a commodity demanded at different prices during a given time period, assuming other factors remain constant (ceteris paribus)."],
+  ["Q.17. What is meant by Price Elasticity of Demand?", "Ans. Price elasticity of demand measures the degree of responsiveness of quantity demanded to a change in the price of the commodity. It is calculated as: (Percentage change in quantity demanded) / (Percentage change in price)."],
+  ["Q.18. What do you mean by Law of Diminishing Returns?", "Ans. The Law of Diminishing Returns states that as more units of a variable factor (like labour) are applied to fixed factors (like land or machinery), the marginal product of the variable factor will eventually decline. It applies to the short run."],
+  ["Q.19. What is Banking Ombudsman Scheme?", "Ans. The Banking Ombudsman Scheme is an expeditious and inexpensive forum for bank customers to resolve complaints relating to certain services rendered by banks. It is introduced by the RBI under the Banking Regulation Act, 1949."],
+  ["Q.20. Define marginal propensity to consume.", "Ans. Marginal Propensity to Consume (MPC) is the ratio of change in consumption expenditure to a change in income. It indicates what proportion of additional income is spent on consumption. MPC = ΔC / ΔY. Its value lies between 0 and 1."],
+  ["Q.21. Explain briefly the process of investment multiplier.", "Ans. The investment multiplier (K) shows how an initial increase in investment leads to a multiplied increase in final income. The process works through successive rounds of consumption spending. K = 1 / (1 - MPC) or 1 / MPS. The higher the MPC, the higher the multiplier effect."],
+  ["Q.22. What is law of supply?", "Ans. The law of supply states that, other things remaining constant, the quantity supplied of a commodity increases with a rise in price and decreases with a fall in price. It establishes a direct relationship between price and quantity supplied."],
+  ["Q.23. What do you mean by Elasticity of supply?", "Ans. Elasticity of supply measures the responsiveness of quantity supplied to a change in the price of the commodity. It is the ratio of the percentage change in quantity supplied to the percentage change in price. Es = (%ΔQ) / (%ΔP)."],
+  ["Q.24. What is meant by Price Discrimination?", "Ans. Price discrimination refers to the practice of charging different prices for the same product from different buyers, in different markets, or at different times, where the price differences are not justified by cost differences. It is a feature of monopoly."],
+  ["Q.25. What is meant by National Income?", "Ans. National Income is the total money value of all final goods and services produced by a country's residents during a financial year. It is also known as Net National Product at Factor Cost (NNPFC) and includes wages, rent, interest, and profit."],
+  ["Q.26. What do you mean by double counting?", "Ans. Double counting is the error of including the value of a good or service more than once in the calculation of national income. For example, counting the value of wheat and then also counting the value of flour and bread made from it. Only value added or final goods should be counted."],
+  ["Q.27. What are the static functions of Money?", "Ans. The static functions of money are those functions which are performed by money in the day-to-day economic life. These include: (i) Medium of exchange, (ii) Measure of value, (iii) Store of value, and (iv) Standard of deferred payments."],
+  ["Q.28. What is Liquidity Trap?", "Ans. A liquidity trap is a situation where the rate of interest is so low that people prefer to hold cash rather than invest in bonds. In this situation, monetary policy becomes ineffective as any additional money supply is held as idle cash balances, failing to stimulate investment and demand."],
+  ["Q.29. Explain the process of money creation by commercial banks.", "Ans. Commercial banks create credit (money) through the process of multiple expansions of deposits based on a fractional reserve system. When a bank receives a deposit, it keeps a fraction as reserves (CRR) and lends out the rest, which comes back as a new deposit, creating a multiplier effect. Total money creation = Initial Deposit × (1/CRR)."],
+  ["Q.30. What is the meaning of credit control?", "Ans. Credit control refers to the measures adopted by the central bank of a country (RBI in India) to regulate or control the volume and direction of credit created by the commercial banks in the economy. Its goal is to achieve economic stability, control inflation, or promote growth."]
+];
+const descriptiveQuestions = shortAnswerData.map((r,i)=>({q:r[0], a:r[1]}));
+
+const TOTAL = questions.length;
+let userName="", userAnswers=new Array(TOTAL).fill(null), clickHistory={};
+let questionFirstSeen = {};
+let timeLeft=50*60; // 50 minutes
+let timerInterval=null, startTime=0, submitted=false;
+let userIP="Fetching...", userLocation="Unknown", ipSource="-";
+let deviceDetails={}, behavioralData={tabSwitches:0,rightClicks:0,copyAttempts:0};
+let globalAdminData=[], currentModalUserIndex=-1, currentModalFilter='all';
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtQuestion(text){ let safe=esc(text); safe=safe.replace(/\*\*(.+?)\*\*/g,'<span class="hl">$1</span>'); return safe.replace(/\n/g,'<br>'); }
+
+document.addEventListener("DOMContentLoaded",()=>{
+  const c=document.getElementById('desc-ans-container');
+  c.innerHTML = descriptiveQuestions.length ? descriptiveQuestions.map(dq=>`
+    <div class="card p-5 border-l-4 border-l-primary mb-4">
+      <p class="font-bold text-ink mb-3 text-[15px]">${fmtQuestion(dq.q)}<span class="badge-mark">2 Marks</span></p>
+      <div class="text-sm text-ink bg-sky-50 p-4 rounded-xl overflow-x-auto border border-sky-100"><b class="text-primary">Answer:</b> ${dq.a}</div>
+    </div>`).join('') : '<p class="text-center text-gray-500 py-6">No descriptive questions.</p>';
+});
+
+// Forensics
+function getCanvasFingerprint(){ try{ const c=document.createElement('canvas'), x=c.getContext('2d'); x.textBaseline="top"; x.font="14px 'Arial'"; x.fillStyle="#f60"; x.fillRect(125,1,62,20); x.fillStyle="#069"; x.fillText("Studycare, testing fingerprint!",2,15); return btoa(c.toDataURL()).slice(-30); }catch(e){ return "Blocked"; } }
+async function getAudioFingerprint(){ try{ const ctx=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,44100,44100); const o=ctx.createOscillator(); o.type='triangle'; o.frequency.setValueAtTime(10000,ctx.currentTime); const c=ctx.createDynamicsCompressor(); c.threshold.setValueAtTime(-50,ctx.currentTime); o.connect(c); c.connect(ctx.destination); o.start(0); const b=await ctx.startRendering(); return b.getChannelData(0).slice(4500,5000).reduce((a,v)=>a+Math.abs(v),0).toString().slice(-10); }catch(e){ return "Blocked"; } }
+async function getHardwareDetails(){
+  let model=''; let ua=navigator.userAgent;
+  if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues){ try{ const h=await navigator.userAgentData.getHighEntropyValues(['model','platform','platformVersion']); if(h.model && h.model.trim()!=="") model=h.model; }catch(e){} }
+  if (!model||model==="K"||model==="Unknown"){
+    if (/iPhone/i.test(ua)) model="Apple iPhone";
+    else if (/iPad/i.test(ua)) model="Apple iPad";
+    else if (/Macintosh/i.test(ua)) model="Apple Mac";
+    else if (/Android/i.test(ua)){ const m1=ua.match(/Android\s[0-9\.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/); if(m1&&m1[1]&&m1[1]!=="K"&&!m1[1].includes("wv")) model=m1[1].trim(); else { const m2=ua.match(/Android\s[0-9\.]+;\s([a-zA-Z0-9_-]+)/); if(m2&&m2[1]!=="K") model=m2[1].trim(); } }
+    else if (/Windows NT/i.test(ua)) model="Windows PC";
+    else if (/Linux/i.test(ua)) model="Linux Device";
+  }
+  if (!model||model==="K") model="Privacy Blocked (Unknown)";
+  let battery="API Blocked"; try{ if(navigator.getBattery){ const b=await navigator.getBattery(); battery=`${Math.round(b.level*100)}% ${b.charging?'(Charging)':''}`; } }catch(e){}
+  let net="Unknown"; try{ const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection; if(c) net=`${c.effectiveType||''} | ${c.downlink||'?'}Mbps | RTT: ${c.rtt||'?'}ms`; }catch(e){}
+  let gpu="Unknown"; try{ const gl=document.createElement('canvas').getContext('webgl'); const d=gl.getExtension('WEBGL_debug_renderer_info'); if(d) gpu=gl.getParameter(d.UNMASKED_RENDERER_WEBGL); }catch(e){}
+  deviceDetails={ ua, model, platform:navigator.platform||'-', screen:`${screen.width}x${screen.height} (${window.devicePixelRatio}x DPR)`, cores:navigator.hardwareConcurrency||'-', memory:navigator.deviceMemory?navigator.deviceMemory+'GB':'-', lang:navigator.language||'-', tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'-', battery, net, gpu, canvasHash:getCanvasFingerprint(), audioHash:await getAudioFingerprint() };
+}
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) behavioralData.tabSwitches++; });
+document.addEventListener('contextmenu',()=>{ behavioralData.rightClicks++; });
+document.addEventListener('copy',()=>{ behavioralData.copyAttempts++; });
+
+async function getIPAndLocation(){
+  const sources=[
+    {url:'https://ipapi.co/json/', map:d=>({ip:d.ip,city:d.city,region:d.region,country:d.country_name,org:d.org,src:'ipapi.co'})},
+    {url:'https://ipwho.is/', map:d=>({ip:d.ip,city:d.city,region:d.region,country:d.country,org:d.connection?.isp,src:'ipwho.is'})}
+  ];
+  for (const s of sources){ try{ const r=await fetch(s.url); if(!r.ok) continue; const d=await r.json(); const m=s.map(d); if(m.ip){ userIP=m.ip; userLocation=`${m.city||''}, ${m.region||''}, ${m.country||''}`.replace(/^,\s*|,\s*$/g,''); ipSource=m.src; deviceDetails.ipOrg=m.org||'-'; return; } }catch(e){} }
+  userIP="Blocked"; ipSource="none";
+}
+
+getIPAndLocation().then(getHardwareDetails).then(async()=>{
+  try{
+    const counterRef=window.firebaseRef(window.firebaseDB,'global_counter_econ_model');
+    const res=await window.firebaseRunTransaction(counterRef,c=>(c||0)+1);
+    if(!res.committed) return;
+    const visitorNum=res.snapshot.val();
+    const resultsRef=window.firebaseRef(window.firebaseDB,'econ_model_results');
+    await window.firebasePush(resultsRef,{ name:`User ${visitorNum}`, event:"Website Visit", score:0,correct:0,wrong:0,unattempted:0,timeTaken:"-",totalClicks:0, ip:userIP,ipSource,location:userLocation, deviceModel:deviceDetails.model||'Unknown', deviceDetails, behavioralData, timestamp:new Date().toLocaleString(), ts:Date.now(), answers:{}, clickHistory:{} });
+  }catch(e){ console.error(e); }
+});
+
+window.tc=0; window.tt;
+const titleEl = document.getElementById('main-title');
+if (titleEl) {
+  titleEl.addEventListener('click', () => {
+    window.tc++;
+    if (window.tc === 1) window.tt = setTimeout(() => window.tc = 0, 2000);
+    titleEl.style.transform = 'scale(0.96)';
+    setTimeout(() => { titleEl.style.transform = 'scale(1)'; }, 120);
+    if (window.tc >= 5) { clearTimeout(window.tt); window.tc = 0; window.openAdminPanel(); }
+  });
+}
+
+window.startQuiz=function(){
+  userName=document.getElementById('username').value.trim();
+  if(!userName){ alert("Please enter your name!"); return; }
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  window.renderAllQuestions(); window.updateProgress(); startTime=Date.now(); window.startTimer();
+};
+
+window.renderAllQuestions=function(){
+  const container=document.getElementById('all-questions-container'); let html='';
+  questions.forEach((q,index)=>{
+    let optionsHTML=q.o.map((opt,i)=>`
+      <label class="block relative">
+        <input type="radio" name="q${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS[i]}')">
+        <div class="option-label">
+          <span class="letter-box">${LETTERS[i]}</span>
+          <span class="text-[15px] text-ink leading-relaxed flex-1 min-w-0">${esc(opt)}</span>
+        </div>
+      </label>`).join('');
+    html+=`
+      <div class="question-card p-4 md:p-6 mb-4 pl-5 md:pl-7" data-qindex="${index}">
+        <div class="flex items-start mb-4">
+          <span class="qnum-badge">${index+1}</span>
+          <div class="qtext flex-1 min-w-0">${fmtQuestion(q.q)}</div>
+        </div>
+        <div class="flex flex-col gap-2.5">${optionsHTML}</div>
+      </div>`;
+  });
+  container.innerHTML=html;
+};
+
+window.switchTab=function(tab){
+  ['obj','desc'].forEach(t=>{
+    const el = document.getElementById('tab-'+t);
+    if(el) el.classList.toggle('active', t === tab);
+  });
+  document.getElementById('all-questions-container').classList.toggle('hidden', tab !== 'obj');
+  document.getElementById('subjective-container').classList.toggle('hidden', tab !== 'desc');
+};
+
+window.selectOption=function(qi,letter){
+  if(submitted) return;
+  userAnswers[qi]=letter;
+  if(!clickHistory[qi]) clickHistory[qi]=[];
+  if(!questionFirstSeen[qi]) questionFirstSeen[qi]=Math.floor((Date.now()-startTime)/1000);
+  const timeSpent=Math.floor((Date.now()-startTime)/1000);
+  clickHistory[qi].push({opt:letter,time:timeSpent});
+  window.updateProgress();
+};
+
+window.updateProgress=function(){
+  const done = userAnswers.filter(a => a !== null).length;
+  const el = document.getElementById('progress');
+  if(el) el.innerText = `(${done}/${TOTAL})`;
+  const bar = document.getElementById('progress-bar');
+  if(bar) bar.style.width = ((done/TOTAL)*100).toFixed(1) + '%';
+};
+
+window.startTimer=function(){
+  const display=document.getElementById('timer-display'); clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{
+    if(timeLeft<=0){ clearInterval(timerInterval); alert("Time up! Test submitted."); window.submitQuiz(true); return; }
+    timeLeft--; const h=Math.floor(timeLeft/3600), m=Math.floor((timeLeft%3600)/60), s=timeLeft%60;
+    display.innerText = `${h}:${m<10?'0':''}${m}:${s<10?'0':''}${s}`;
+    if(timeLeft<=300) display.classList.add('timer-warn'); else display.classList.remove('timer-warn');
+  },1000);
+};
+
+window.promptSubmit=function(){
+  if(submitted) return;
+  const left=userAnswers.filter(a=>a===null).length;
+  let msg="Are you sure you want to submit your test?";
+  if(left>0) msg=`You left ${left} questions unattempted. Are you sure you want to submit?`;
+  if(confirm(msg)) window.submitQuiz(true);
+};
+
+window.submitQuiz=function(force){
+  if(submitted) return; clearInterval(timerInterval); submitted=true;
+
+  let score=0,correct=0,wrong=0,skipped=0;
+  questions.forEach((q,i)=>{ const ua=userAnswers[i]; if(ua===null) skipped++; else if(ua===q.a){ score++; correct++; } else wrong++; });
+  const percentage=Math.round((score/TOTAL)*100);
+
+  const scoreDisp=document.getElementById('inline-score-display');
+  if(scoreDisp){
+    scoreDisp.classList.remove('hidden');
+    document.getElementById('inline-score').innerText=score;
+    document.getElementById('inline-percentage').innerText=percentage+'%';
+    document.getElementById('inline-correct').innerText=`✅ ${correct} Correct`;
+    document.getElementById('inline-wrong').innerText=`❌ ${wrong} Wrong`;
+    document.getElementById('inline-left').innerText=`⚪ ${skipped} Skipped`;
+  }
+
+  questions.forEach((q,index)=>{
+    const card=document.querySelector(`.question-card[data-qindex="${index}"]`);
+    if(!card) return;
+    const labels=card.querySelectorAll('.option-label'); const ua=userAnswers[index];
+    labels.forEach((label,optIdx)=>{
+      const letter=LETTERS[optIdx]; label.style.pointerEvents='none';
+      if(letter===q.a){ label.classList.add('option-correct'); if(!label.querySelector('.badge-correct')){ const b=document.createElement('span'); b.className='badge-correct ml-auto'; b.textContent='✓ Correct'; label.appendChild(b); } }
+      else if(ua===letter && letter!==q.a){ label.classList.add('option-wrong'); if(!label.querySelector('.badge-wrong')){ const b=document.createElement('span'); b.className='badge-wrong ml-auto'; b.textContent='✗ Your Answer'; label.appendChild(b); } }
+    });
+  });
+
+  const btn=document.getElementById('submit-btn');
+  if(btn){ btn.innerText="✅ Test Submitted"; btn.disabled=true; }
+  setTimeout(()=>{ if(scoreDisp) scoreDisp.scrollIntoView({behavior:'smooth',block:'center'}); }, 100);
+
+  const secs=Math.floor((Date.now()-startTime)/1000), tTaken=`${Math.floor(secs/60)}m ${secs%60}s`;
+  let totalClicks=0; Object.values(clickHistory).forEach(a=>totalClicks+=a.length);
+
+  const resultsRef=window.firebaseRef(window.firebaseDB,'econ_model_results');
+  window.firebasePush(resultsRef,{
+    name:userName,
+    event:"Test Submitted",
+    score,
+    correct,
+    wrong,
+    unattempted:skipped,
+    timeTaken:tTaken,
+    totalClicks,
+    ip:userIP,
+    ipSource,
+    location:userLocation,
+    deviceModel:deviceDetails.model||'Unknown',
+    deviceDetails,
+    behavioralData,
+    timestamp:new Date().toLocaleString(),
+    ts:Date.now(),
+    answers:userAnswers,
+    clickHistory,
+    questionFirstSeen
+  }).catch(e=>console.error(e));
+};
+
+window.openAdminPanel=function(){ ['start-screen','result-screen','quiz-screen'].forEach(id=>{ const el=document.getElementById(id); if(el) el.classList.add('hidden'); }); document.getElementById('admin-screen').classList.remove('hidden'); window.loadAdminData(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+window.exitAdmin=function(){ document.getElementById('admin-screen').classList.add('hidden'); document.getElementById('start-screen').classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+
+window.loadAdminData=function(){
+  const tb=document.getElementById('admin-table-body'); tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">Loading Data...</td></tr>';
+  const dbRef=window.firebaseRef(window.firebaseDB,'econ_model_results');
+  window.firebaseGet(dbRef).then(snapshot=>{
+    if(!snapshot.exists()){ tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">No data found yet.</td></tr>'; return; }
+    globalAdminData=[]; snapshot.forEach(c=>{ const val=c.val(); if(val&&typeof val==='object'){ val._fbKey=c.key; globalAdminData.push(val); } });
+    globalAdminData.sort((a,b)=>(b.ts||0)-(a.ts||0)); renderAdminTable(globalAdminData);
+  }).catch(e=>{ tb.innerHTML=`<tr><td colspan="9" class="text-center py-4 text-red-500 font-bold">Error: ${esc(e.message)}</td></tr>`; });
+};
+
+function renderAdminTable(data){
+  const tb=document.getElementById('admin-table-body'); if (data.length === 0) { tb.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-gray-500">No matching records.</td></tr>'; return; }
+  let html='';
+  data.forEach(d=>{
+    const originalIndex=globalAdminData.findIndex(x => x._fbKey === d._fbKey);
+    const eventBadge=d.event==='Website Visit'?'<span class="bg-slate-200 text-slate-700 px-2 py-1 rounded text-xs font-bold">Visit</span>':'<span class="bg-emerald-100 text-emerald-800 px-2 py-1 rounded text-xs font-bold">Test</span>';
+    const ts=d.behavioralData?d.behavioralData.tabSwitches:0;
+    const tsColor=ts>3?'text-red-500 font-bold':(ts>0?'text-orange-500 font-bold':'text-gray-500');
+    const modelStr=d.deviceModel||(d.deviceDetails?d.deviceDetails.model:'Unknown');
+    html+=`<tr class="admin-row border-b border-slate-100" data-idx="${originalIndex}" onclick="openUserModalFromRow(this)">
+      <td class="p-3 text-xs text-gray-500">${esc(d.timestamp)}</td><td class="p-3">${eventBadge}</td>
+      <td class="p-3 font-bold text-gray-800">${esc(d.name)}</td><td class="p-3 font-bold text-primary">${esc(d.score)}</td>
+      <td class="p-3 text-correct font-semibold">${esc(d.correct)}</td><td class="p-3 text-wrong font-semibold">${esc(d.wrong)}</td>
+      <td class="p-3 font-bold text-blue-600">${esc(d.totalClicks||0)}</td><td class="p-3 ${tsColor}">${ts}</td>
+      <td class="p-3 text-xs text-gray-500">${esc(modelStr)}</td></tr>`;
+  });
+  tb.innerHTML=html;
+}
+
+window.openUserModalFromRow=function(rowEl){ const idx=parseInt(rowEl.dataset.idx,10); if(isNaN(idx)||idx<0) return; window.openUserModal(idx); };
+window.filterAdminData=function(){ const query=(document.getElementById('admin-search').value||'').toLowerCase().trim(); if(!query){ renderAdminTable(globalAdminData); return; } const filtered=globalAdminData.filter(d=>(d.name&&String(d.name).toLowerCase().includes(query))||(d.ip&&String(d.ip).toLowerCase().includes(query))||(d.deviceModel&&String(d.deviceModel).toLowerCase().includes(query))||(d.deviceDetails&&d.deviceDetails.model&&String(d.deviceDetails.model).toLowerCase().includes(query))); renderAdminTable(filtered); };
+window.openUserModal=function(index){ currentModalUserIndex=index; currentModalFilter='all'; renderUserModal(); };
+
+function detectDoubt(ch) {
+  if (!ch || ch.length === 0) return { level: 'None', changes: 0, timeSpent: 0, sequence: '-' };
+  const changes = ch.length - 1;
+  const firstTime = ch[0].time;
+  const lastTime = ch[ch.length - 1].time;
+  const timeSpent = lastTime - firstTime;
+  let level = 'Low';
+  if (changes >= 3 || timeSpent > 60) level = 'High';
+  else if (changes >= 2 || timeSpent > 30) level = 'Medium';
+  else if (changes === 0 && timeSpent < 10) level = 'Instant';
+  const sequence = ch.map(c => (typeof c === 'object' ? c.opt : c)).join(' → ');
+  return { level, changes, timeSpent, sequence };
+}
+
+window.renderUserModal=function(){
+  const user=globalAdminData[currentModalUserIndex]; if(!user) return;
+  const modal=document.getElementById('userModal'), title=document.getElementById('modal-title'), body=document.getElementById('modal-body');
+  title.innerText=`Forensics: ${user.name}`;
+
+  let answersArr = Array.isArray(user.answers) ? user.answers : (user.answers ? Object.values(user.answers) : []);
+  let clickHist = user.clickHistory || {};
+  let qFirstSeen = user.questionFirstSeen || {};
+
+  let correctList=[],wrongList=[],doubtList=[],highConfusionCount=0;
+  let questionsData=[];
+
+  if(user.event==='Test Submitted' && answersArr.length > 0){
+    answersArr.slice(0, questions.length).forEach((ans, i) => {
+      const q=questions[i]; if(!q) return;
+      const qNum=i+1;
+      const ch = clickHist[i] || clickHist[String(i)] || [];
+      const doubt = detectDoubt(ch);
+      let status='skipped';
+      if(ans===q.a){ correctList.push(qNum); status='correct'; }
+      else if(ans){ wrongList.push(qNum); status='wrong'; }
+      if (doubt.level === 'High') { doubtList.push(qNum); highConfusionCount++; }
+      questionsData.push({q,ans,qNum,status,ch,doubt,firstSeen:qFirstSeen[i]??null});
+    });
+  }
+
+  const bd=user.behavioralData||{tabSwitches:0,rightClicks:0,copyAttempts:0}, dd=user.deviceDetails||{}, finalModel=user.deviceModel||dd.model||"Unknown Device";
+  const accuracy = questionsData.length ? ((correctList.length / questionsData.length) * 100).toFixed(1) : 0;
+
+  let html=`
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+    <div class="bg-blue-50 p-3 rounded-xl border border-blue-200 text-center"><div class="text-xs text-blue-600 font-bold mb-1">Tab Switches</div><div class="text-2xl font-black ${bd.tabSwitches>2?'text-red-500':'text-blue-700'}">${bd.tabSwitches}</div></div>
+    <div class="bg-orange-50 p-3 rounded-xl border border-orange-200 text-center"><div class="text-xs text-orange-600 font-bold mb-1">Right Clicks</div><div class="text-2xl font-black text-orange-700">${bd.rightClicks}</div></div>
+    <div class="bg-red-50 p-3 rounded-xl border border-red-200 text-center"><div class="text-xs text-red-600 font-bold mb-1">Copy Attempts</div><div class="text-2xl font-black text-red-700">${bd.copyAttempts}</div></div>
+    <div class="bg-purple-50 p-3 rounded-xl border border-purple-200 text-center"><div class="text-xs text-purple-600 font-bold mb-1">High Doubt</div><div class="text-2xl font-black text-purple-700">${highConfusionCount}</div></div>
+  </div>
+  <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+    <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">🌐</span> Network & Location</h4>
+    <div class="space-y-2 text-sm"><p><b>IP:</b> <span class="font-mono bg-gray-200 px-1 rounded">${esc(user.ip)}</span> (${esc(user.ipSource||'-')})</p><p><b>Location:</b> ${esc(user.location)}</p><p><b>ISP/Org:</b> ${esc(dd.ipOrg||'-')}</p><p><b>Connection:</b> ${esc(dd.net||'-')}</p></div>
+  </div>
+  <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+    <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">📱</span> Device & Hardware Forensics</h4>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-2 text-sm">
+      <p class="text-lg font-bold text-gray-800 col-span-1 md:col-span-2">Model: <span class="text-primary">${esc(finalModel)}</span></p>
+      <p><b>Platform:</b> ${esc(dd.platform||'-')}</p><p><b>Screen:</b> ${esc(dd.screen||'-')}</p>
+      <p><b>CPU Cores:</b> ${esc(dd.cores||'-')} | <b>RAM:</b> ${esc(dd.memory||'-')}</p><p><b>Battery:</b> ${esc(dd.battery||'-')}</p>
+      <p><b>Language:</b> ${esc(dd.lang||'-')} | <b>Timezone:</b> ${esc(dd.tz||'-')}</p>
+      <p class="col-span-1 md:col-span-2"><b>GPU Renderer:</b> <span class="text-xs">${esc(dd.gpu||'-')}</span></p>
+    </div>
+    <div class="mt-4 pt-3 border-t border-gray-200"><p class="text-xs mb-1 text-gray-500"><b>Canvas Hash (Incognito Detection):</b></p><div class="fingerprint-hash">${esc(dd.canvasHash||'Not Collected')}</div><p class="text-xs mb-1 mt-2 text-gray-500"><b>Audio Hash (Hardware ID):</b></p><div class="fingerprint-hash">${esc(dd.audioHash||'Not Collected')}</div></div>
+  </div>`;
+
+  if(user.event==='Test Submitted'){
+    html+=`
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div class="bg-green-50 p-3 rounded-xl border border-green-200 text-center"><div class="text-xs text-green-600 font-bold mb-1">✅ Sahi</div><div class="text-2xl font-black text-green-700">${correctList.length}</div></div>
+      <div class="bg-red-50 p-3 rounded-xl border border-red-200 text-center"><div class="text-xs text-red-600 font-bold mb-1">❌ Galat</div><div class="text-2xl font-black text-red-700">${wrongList.length}</div></div>
+      <div class="bg-gray-50 p-3 rounded-xl border border-gray-200 text-center"><div class="text-xs text-gray-600 font-bold mb-1">⚪ Left</div><div class="text-2xl font-black text-gray-700">${questionsData.length - correctList.length - wrongList.length}</div></div>
+      <div class="bg-primary/10 p-3 rounded-xl border border-primary/30 text-center"><div class="text-xs text-primary font-bold mb-1">🎯 Accuracy</div><div class="text-2xl font-black text-primary">${accuracy}%</div></div>
+    </div>`;
+    if (doubtList.length > 0) {
+      html += `
+        <div class="bg-yellow-50 p-4 rounded-xl border-2 border-yellow-300">
+          <h4 class="font-bold text-yellow-800 mb-2">⚠️ Doubt Analysis (${doubtList.length} questions)</h4>
+          <p class="text-sm text-yellow-700 mb-2">In questions pe 3+ option changes ya 60s+ laga — weak areas:</p>
+          <div class="flex flex-wrap gap-1">${doubtList.map(n => `<span class="bg-yellow-200 text-yellow-900 px-2 py-1 rounded text-xs font-bold">Q${n}</span>`).join('')}</div>
+        </div>`;
+    }
+    html+=`
+    <div class="bg-white p-4 rounded-xl border-2 border-primary/30">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
+        <h4 class="font-bold text-primary flex items-center gap-2"><span class="text-xl">📝</span> Question-wise Breakdown</h4>
+        <div class="flex gap-2 w-full md:w-auto">
+          <button onclick="setModalFilter('all')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='all'?'bg-primary text-white border-primary':'bg-gray-100 text-gray-700 border-transparent'}">All (${questionsData.length})</button>
+          <button onclick="setModalFilter('correct')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='correct'?'bg-green-500 text-white border-green-500':'bg-green-50 text-green-700 border-transparent'}">Correct (${correctList.length})</button>
+          <button onclick="setModalFilter('wrong')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='wrong'?'bg-red-500 text-white border-red-500':'bg-red-50 text-red-700 border-transparent'}">Wrong (${wrongList.length})</button>
+          <button onclick="setModalFilter('doubt')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='doubt'?'bg-yellow-500 text-white border-yellow-500':'bg-yellow-50 text-yellow-700 border-transparent'}">Doubt (${doubtList.length})</button>
+        </div>
+      </div>
+      <div class="max-h-[500px] overflow-y-auto pr-2 space-y-4" id="modal-questions-container"></div>
+    </div>`;
+  } else {
+    html+=`<div class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 font-semibold text-center">User visited the website but did not start/submit the test.</div>`;
+  }
+  body.innerHTML=html;
+  if(user.event==='Test Submitted') renderModalQuestions(questionsData);
+  modal.classList.remove('hidden'); modal.classList.add('flex');
+};
+
+window.setModalFilter=function(f){ currentModalFilter=f; window.renderUserModal(); };
+
+function renderModalQuestions(allData){
+  const container=document.getElementById('modal-questions-container'); if(!container) return;
+  let filteredData=allData;
+  if(currentModalFilter==='correct') filteredData=allData.filter(d=>d.status==='correct');
+  else if(currentModalFilter==='wrong') filteredData=allData.filter(d=>d.status==='wrong');
+  else if(currentModalFilter==='doubt') filteredData=allData.filter(d=>d.doubt.level==='High');
+  filteredData.sort((a,b)=>a.qNum-b.qNum);
+  if(filteredData.length===0){ container.innerHTML='<p class="text-gray-500 text-center py-4">No questions match this filter.</p>'; return; }
+  let html='';
+  filteredData.forEach(d=>{
+    const {q,ans,qNum,status,ch,doubt,firstSeen}=d;
+    let statusBadge,rowBg,borderCol;
+    if(status==='correct'){ statusBadge=`<span class="px-2 py-0.5 rounded bg-green-200 text-green-800 text-[10px] font-bold uppercase tracking-wider">✅ Correct</span>`; rowBg='bg-green-50/50'; borderCol='border-green-200'; }
+    else if(status==='wrong'){ statusBadge=`<span class="px-2 py-0.5 rounded bg-red-200 text-red-800 text-[10px] font-bold uppercase tracking-wider">❌ Wrong</span>`; rowBg='bg-red-50/50'; borderCol='border-red-200'; }
+    else { statusBadge=`<span class="px-2 py-0.5 rounded bg-gray-200 text-gray-800 text-[10px] font-bold uppercase tracking-wider">Skipped</span>`; rowBg='bg-gray-50'; borderCol='border-gray-200'; }
+
+    const doubtColor = doubt.level === 'High' ? 'bg-red-100 text-red-800' : doubt.level === 'Medium' ? 'bg-orange-100 text-orange-800' : doubt.level === 'Instant' ? 'bg-blue-100 text-blue-800' : 'bg-green-100 text-green-800';
+    let clickTraceStr='—';
+    if(ch.length){ clickTraceStr=ch.map(c=>{ const isObj=typeof c==='object'; const opt=isObj?c.opt:c; const time=isObj?` <span class="text-gray-400 text-[10px]">(${c.time}s)</span>`:''; return `<span class="inline-block bg-white border border-gray-300 px-1.5 py-0.5 rounded shadow-sm mb-1">${opt}${time}</span>`; }).join(' <span class="text-gray-400">➔</span> '); }
+
+    html+=`<div class="p-4 rounded-xl border-l-4 ${borderCol} ${rowBg} border border-gray-100 shadow-sm flex flex-col gap-2">
+      <div class="flex justify-between items-start gap-2"><div class="font-bold text-gray-800 text-sm md:text-base leading-snug">Q${qNum}. ${fmtQuestion(q.q)}</div><div class="flex flex-col items-end gap-1 flex-shrink-0">${statusBadge}</div></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm mt-1">
+        <div class="text-gray-600"><b>Your Answer:</b> ${ans?`<span class="${status==='wrong'?'hl-wrong':'hl-correct'}">${ans}) ${esc(q.o[LETTERS.indexOf(ans)])}</span>`:'<span class="italic text-gray-400">Not Attempted</span>'}</div>
+        <div class="text-gray-600"><b>Correct Answer:</b> <span class="hl-correct">${q.a}) ${esc(q.o[LETTERS.indexOf(q.a)])}</span></div>
+      </div>
+      <div class="mt-2 pt-2 border-t border-gray-200/50 flex flex-col gap-2">
+        <div class="flex flex-wrap items-center gap-2 text-[11px]">
+          <span class="px-2 py-0.5 rounded font-bold ${doubtColor}">🎯 Doubt: ${doubt.level}</span>
+          <span class="px-2 py-0.5 rounded bg-gray-200 text-gray-700">🔄 ${doubt.changes} changes</span>
+          <span class="px-2 py-0.5 rounded bg-gray-200 text-gray-700">⏱️ ${doubt.timeSpent}s on question</span>
+          ${firstSeen!==null?`<span class="px-2 py-0.5 rounded bg-gray-200 text-gray-700">🕐 first seen @ ${firstSeen}s</span>`:''}
+        </div>
+        <div class="text-[11px] text-gray-500"><b>Click Trace:</b> ${clickTraceStr}</div>
+      </div></div>`;
+  });
+  container.innerHTML=html;
+}
+
+window.closeModal=function(){ const m=document.getElementById('userModal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+window.exportToCSV=function(){
+  if(globalAdminData.length===0) return alert("No data to export!");
+  let csvContent="data:text/csv;charset=utf-8,Date,Event,Name,Score,Correct,Wrong,Skipped,Clicks,TabSwitches,RightClicks,CopyAttempts,Time,IP,Location,Device,CanvasHash\n";
+  globalAdminData.forEach(row=>{ const escapedName=`"${row.name}"`; const ts=row.behavioralData?row.behavioralData.tabSwitches:0; const rc=row.behavioralData?row.behavioralData.rightClicks:0; const ca=row.behavioralData?row.behavioralData.copyAttempts:0; const canvas=row.deviceDetails?row.deviceDetails.canvasHash:'-'; const model=row.deviceModel||(row.deviceDetails?row.deviceDetails.model:'Unknown'); csvContent+=`${row.timestamp},${row.event},${escapedName},${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${ts},${rc},${ca},${row.timeTaken},${row.ip},${row.location},${model},${canvas}\n`; });
+  const encodedUri=encodeURI(csvContent); const link=document.createElement("a");
+  link.setAttribute("href",encodedUri); link.setAttribute("download","economics_model_paper_forensics.csv");
+  document.body.appendChild(link); link.click(); document.body.removeChild(link);
+};
+</script>
+</body>
+</html>
