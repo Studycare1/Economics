@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Studycare - Economics Champion 2026 (Forensic)</title>
+<title>Studycare - Economics Champion 2026 (Chapter Wise)</title>
 
 <!-- Tailwind -->
 <script src="https://cdn.tailwindcss.com"></script>
@@ -70,18 +70,18 @@ tailwind.config = {
   .btn-3d:active{ transform: translateY(3px); box-shadow: 0 1px 0 #052a7c, 0 2px 0 #052a7c, inset 0 1px 2px rgba(0,0,0,.18); }
   .btn-3d:disabled{ filter:grayscale(.3) brightness(.9); cursor:not-allowed; transform:none; }
 
-  .btn-3d-light{
-    color:#0b5cff; background:linear-gradient(180deg,#ffffff 0%, #eef3ff 100%);
-    box-shadow: 0 1px 0 #d6e2ff, 0 2px 0 #c3d5ff, 0 3px 0 #b1c7ff, 0 4px 0 #9fb9ff, 0 8px 14px rgba(11,92,255,.18);
-    border:1px solid #dbe6ff; text-shadow:none;
-  }
   .btn-3d-green{
     background: linear-gradient(180deg,#1cd48f 0%, #0aa17a 55%, #088a68 100%);
     box-shadow: 0 1px 0 #0a8f6b, 0 2px 0 #088a68, 0 3px 0 #067656, 0 4px 0 #056146, 0 10px 20px rgba(10,161,122,.35);
   }
 
-  .tab-btn{ position:relative; padding:.7rem 1.1rem; border-radius:14px; font-weight:700; font-size:.86rem; white-space:nowrap; transition: all .18s ease; border:1px solid #e3ebff; color:#334155; background:#f7faff; cursor:pointer; }
-  .tab-btn.active{ color:#fff; background:linear-gradient(180deg,#3b82ff, #0b5cff 60%, #0849c7); border-color:#0b5cff; box-shadow: 0 6px 16px rgba(11,92,255,.3); }
+  .chapter-btn {
+    background: white; border: 2px solid #e3ebff; border-radius: 16px; padding: 20px; text-align: left;
+    transition: all 0.3s ease; cursor: pointer; width: 100%;
+  }
+  .chapter-btn:hover {
+    border-color: var(--blue); box-shadow: 0 10px 25px -5px rgba(11,92,255,0.2); transform: translateY(-2px);
+  }
 
   .question-card{
     background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
@@ -128,11 +128,6 @@ tailwind.config = {
   .option-wrong{ background: linear-gradient(180deg,#fff1f3, #ffe1e5) !important; border-color:#e0344d !important; }
   .option-wrong .letter-box{ background: linear-gradient(180deg,#f0546a, #e0344d 60%, #b71f3b) !important; color:#fff !important; border-color:#e0344d !important; }
 
-  .hl{ background:#fef08a; color:#854d0e; padding:1px 5px; border-radius:5px; font-weight:700; }
-  .hl-correct{ background:#d1fae5; color:#065f46; padding:1px 5px; border-radius:5px; font-weight:700; }
-  .hl-wrong{ background:#fee2e2; color:#991b1b; padding:1px 5px; border-radius:5px; font-weight:700; }
-
-  .badge-mark{ display:inline-flex; align-items:center; font-size:10.5px; font-weight:800; color:#0b5cff; background:#e7efff; padding:3px 9px; border-radius:999px; margin-left:.5em; vertical-align:middle; border:1px solid #d6e2ff; }
   .badge-correct{ background: linear-gradient(180deg,#1cd48f, #0aa17a); color:#fff; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; }
   .badge-wrong{ background: linear-gradient(180deg,#f0546a, #e0344d); color:#fff; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; }
 
@@ -146,24 +141,6 @@ tailwind.config = {
 
   .progress-bar-outer{ height:6px; background:#e7efff; border-radius:999px; overflow:hidden; }
   .progress-bar-inner{ height:100%; background:linear-gradient(90deg,#3b82ff,#0b5cff); border-radius:999px; transition: width .35s ease; }
-
-  .fingerprint-hash{ font-family:ui-monospace,monospace; font-size:10px; background:#eef3ff; padding:3px 6px; border-radius:5px; word-break:break-all; }
-
-  .admin-row{ transition: background .12s ease; }
-  .admin-row:hover{ background:#f3f7ff; cursor:pointer; }
-
-  .modal-scroll::-webkit-scrollbar{ width:8px; }
-  .modal-scroll::-webkit-scrollbar-thumb{ background:#c9d8ff; border-radius:8px; }
-
-  .pill-heading{ display:inline-flex; align-items:center; font-size:.78rem; font-weight:800; color:#0b5cff; background:#e7efff; padding:5px 12px; border-radius:999px; }
-
-  @media (max-width:640px){
-    .btn-3d{ padding:.85rem 1.1rem; font-size:.92rem; }
-    .qnum-badge{ min-width:2.2em; height:2.2em; font-size:.8rem; }
-    .qtext{ font-size:.98rem; }
-    #main-title{ font-size: 2rem; }
-  }
-  @keyframes popIn { 0%{opacity:0;transform:scale(.95)} 100%{opacity:1;transform:scale(1)} }
 </style>
 </head>
 <body class="pb-24">
@@ -176,11 +153,7 @@ tailwind.config = {
       <h1 id="main-title" class="font-extrabold cursor-pointer select-none tracking-tight leading-tight">
         Economics <span style="background:linear-gradient(180deg,#60a5fa,#0b5cff 60%,#0849c7);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">Champion 2026</span>
       </h1>
-      <p class="text-sm md:text-base text-slate-500 font-semibold mt-1">• 75+ Objective Questions • 60 Minutes</p>
-    </div>
-    <div class="hidden md:flex items-center gap-2">
-      <div class="pill-heading">🔒 Forensic Mode</div>
-      <div class="pill-heading">📘 Bihar Board</div>
+      <p class="text-sm md:text-base text-slate-500 font-semibold mt-1">Chapter Wise Test</p>
     </div>
   </div>
 </div>
@@ -192,22 +165,54 @@ tailwind.config = {
       <div class="flex items-start gap-3">
         <div class="text-2xl">📝</div>
         <div>
-          <h4 class="text-primary font-bold mb-1">Instructions for Candidates</h4>
-          <ul class="text-sm space-y-1 text-slate-700 list-disc ml-4">
-            <li>Total Objective Questions: <b>75+</b> | <b>Time: 60 Mins</b></li>
-            <li>No negative marking for wrong answers.</li>
-            <li>All questions are based on Micro Economics.</li>
-          </ul>
+          <h4 class="text-primary font-bold mb-1">Select a Chapter to Start</h4>
+          <p class="text-sm text-slate-700">हर चैप्टर का अपना टाइमर और सबमिट बटन है।</p>
         </div>
       </div>
     </div>
+    
     <label class="block text-sm font-bold text-ink mb-2">Your Full Name</label>
     <input type="text" id="username"
       class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none mb-6 transition-all text-lg bg-white"
       placeholder="Enter your name to begin">
-    <button class="btn-3d w-full text-lg" onclick="startQuiz()">
-      <span class="text-xl">▶</span> Start Test
-    </button>
+
+    <!-- Chapters List -->
+    <div class="space-y-4">
+      
+      <!-- Chapter 1 -->
+      <button class="chapter-btn" onclick="startChapter(1)">
+        <div class="flex justify-between items-center">
+          <div>
+            <h3 class="font-bold text-lg text-ink">Lesson 1: Introduction</h3>
+            <p class="text-sm text-slate-500">36 Questions • 36 Mins</p>
+          </div>
+          <span class="text-primary font-bold text-2xl">→</span>
+        </div>
+      </button>
+
+      <!-- Chapter 2 -->
+      <button class="chapter-btn" onclick="startChapter(2)">
+        <div class="flex justify-between items-center">
+          <div>
+            <h3 class="font-bold text-lg text-ink">Lesson 2: Consumer Behaviour</h3>
+            <p class="text-sm text-slate-500">75 Questions • 75 Mins</p>
+          </div>
+          <span class="text-primary font-bold text-2xl">→</span>
+        </div>
+      </button>
+
+      <!-- Chapter 3 -->
+      <button class="chapter-btn" onclick="startChapter(3)">
+        <div class="flex justify-between items-center">
+          <div>
+            <h3 class="font-bold text-lg text-ink">Lesson 3: Production & Cost</h3>
+            <p class="text-sm text-slate-500">3 Questions • 3 Mins</p>
+          </div>
+          <span class="text-primary font-bold text-2xl">→</span>
+        </div>
+      </button>
+
+    </div>
   </div>
 </div>
 
@@ -218,21 +223,17 @@ tailwind.config = {
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-b from-blue-500 to-blue-700 flex items-center justify-center text-white font-black shadow-md">EC</div>
         <div class="min-w-0">
-          <div class="text-xs text-slate-500 font-semibold">Economics Champion 2026 <span id="progress" class="text-primary font-black"></span></div>
-          <div class="text-sm font-extrabold text-ink truncate">Class 12 • 2026</div>
+          <div class="text-xs text-slate-500 font-semibold" id="current-chapter-title">Chapter 1 <span id="progress" class="text-primary font-black"></span></div>
+          <div class="text-sm font-extrabold text-ink truncate">Economics Champion 2026</div>
         </div>
       </div>
-      <div id="timer-display" class="timer-pill">1:00:00</div>
+      <div id="timer-display" class="timer-pill">00:00</div>
     </div>
     <div class="max-w-5xl mx-auto px-4 pb-2">
       <div class="progress-bar-outer"><div class="progress-bar-inner" id="progress-bar" style="width:0%"></div></div>
     </div>
-    
-    <!-- LESSON TABS -->
-    <div class="max-w-5xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto">
-      <button onclick="switchTab('l1')" id="tab-l1" class="tab-btn active">Lesson 1 • Introduction (Q1-36)</button>
-      <button onclick="switchTab('l2')" id="tab-l2" class="tab-btn">Lesson 2 • Consumer Behaviour (Q1-75)</button>
-      <button onclick="switchTab('l3')" id="tab-l3" class="tab-btn">Lesson 3 • Production & Cost</button>
+    <div class="max-w-5xl mx-auto px-4 pb-3">
+        <button onclick="exitQuiz()" class="text-sm font-bold text-slate-500 hover:text-red-500">← Back to Chapters</button>
     </div>
   </div>
 
@@ -244,11 +245,12 @@ tailwind.config = {
     </button>
   </div>
 
+  <!-- Score Display -->
   <div id="inline-score-display" class="hidden max-w-5xl mx-auto px-3 md:px-4 mb-10">
     <div class="card p-6 text-center animate-[popIn_.35s_ease-out]">
       <div class="pill-heading mb-3">📊 Your Result</div>
       <div class="flex justify-center flex-wrap gap-8 items-center mt-2">
-        <div><div class="text-5xl font-black text-primary" id="inline-score">0</div><div class="text-xs text-slate-500 font-bold mt-1">SCORE / 36</div></div>
+        <div><div class="text-5xl font-black text-primary" id="inline-score">0</div><div class="text-xs text-slate-500 font-bold mt-1" id="inline-total">SCORE</div></div>
         <div class="w-px h-14 bg-slate-200 hidden md:block"></div>
         <div><div class="text-5xl font-black text-emerald-600" id="inline-percentage">0%</div><div class="text-xs text-slate-500 font-bold mt-1">PERCENTAGE</div></div>
       </div>
@@ -261,198 +263,187 @@ tailwind.config = {
   </div>
 </div>
 
-<!-- ========== MAIN SCRIPT ========== -->
 <script>
-// ============ LESSON 1 (36 Questions) ============
-const lesson1 = [
-    {id:1, q:"Who said that economics is the science of wealth?", o:["Robbins", "Marshall", "J.K. Mehta", "Adam Smith"], a:"D"},
-    {id:2, q:"'Micro' is a word from which language, meaning small?", o:["Arabic", "Greek", "German", "English"], a:"B"},
-    {id:3, q:"Who first used the word 'Micro'?", o:["Marshall", "Boulding", "Keynes", "Ragnar Frisch"], a:"D"},
-    {id:4, q:"In which economy do the private sector and public sector co-exist?", o:["Capitalist Economy", "Mixed Economy", "Socialist Economy", "None of these"], a:"B"},
-    {id:5, q:"In which economy does the central problem of private property exist?", o:["Socialist", "Mixed Economy", "Capitalist", "None of these"], a:"C"},
-    {id:6, q:"What is the central problem of an economy?", o:["Allocation of resources", "Full utilization of resources", "Economic development", "All of these"], a:"D"},
-    {id:7, q:"Microeconomics studies which of the following?", o:["Individual unit", "Economic growth", "National Income", "None of these"], a:"A"},
-    {id:8, q:"An individual has how many resources?", o:["Unlimited", "Limited", "Neither unlimited nor limited", "Both limited and unlimited"], a:"B"},
-    {id:9, q:"In a capitalist economy, the central problem is solved by-", o:["Central Government", "Price mechanism", "Central Planning", "European"], a:"B"},
-    {id:10, q:"The list which shows the quantities of a commodity demanded by consumers at different prices is called-", o:["Individual Demand Schedule", "Market Demand Schedule", "Market Supply Schedule", "Producer Supply Schedule"], a:"A"},
-    {id:11, q:"Which of the following economic activities are included in the scope of economics?", o:["Activities related to unlimited wants", "Activities related to limited means", "Both (a) and (b)", "None of these"], a:"C"},
-    {id:12, q:"Which of the following is not a factor of production?", o:["Land", "Labour", "Money", "Capital"], a:"C"},
-    {id:13, q:"What is the central problem of an economy?", o:["What to produce?", "How to produce?", "How to distribute the produced goods?", "All of these"], a:"D"},
-    {id:14, q:"Microeconomics studies-", o:["National Income", "National Output", "A particular firm", "All of these"], a:"C"},
-    {id:15, q:"The list showing different quantities of a commodity purchased by a producer at different prices is called-", o:["Individual Demand Schedule", "Market Demand Schedule", "Market Supply Schedule", "Producer Supply Schedule"], a:"D"},
-    {id:16, q:"In which economy is the central problem solved by the price mechanism?", o:["Mixed Economy", "Socialist Economy", "Capitalist Economy", "None of these"], a:"C"},
-    {id:17, q:"The list showing different quantities of a commodity offered for sale by all sellers in the market at different prices is called-", o:["Individual Supply Schedule", "Individual Supply Curve", "Market Supply Schedule", "Market Demand Schedule"], a:"C"},
-    {id:18, q:"Which of the following is not a central problem of an economy?", o:["What to produce", "How large should foreign trade be", "How to produce", "For whom to produce"], a:"B"},
-    {id:19, q:"The list showing different quantities of a commodity purchased by consumers in the market at different prices is called-", o:["Individual Demand Schedule", "Individual Supply Curve", "Market Supply Curve", "Market Demand Schedule"], a:"D"},
-    {id:20, q:"The economy can be classified as-", o:["Capitalist economy and market economy", "Mixed economy", "Planned economy and socialist economy", "All of these"], a:"A"},
-    {id:21, q:"People are called-", o:["The worst users of their resources", "Good users of their resources", "Best users of their resources", "None of these"], a:"C"},
-    {id:22, q:"While consuming different goods, a consumer is in equilibrium when-", o:["He chooses according to his wants and tastes", "He chooses against his wants and tastes", "He chooses according to his limited wants", "He chooses according to his own wishes"], a:"A"},
-    {id:23, q:"Who said, 'Economics is sometimes a positive science and sometimes a normative science'?", o:["Marshall", "Friedman", "Keynes", "None of these"], a:"C"},
-    {id:24, q:"Which of the following is not a welfare economist?", o:["J.B. Say", "Marshall", "Pigou", "Cannan"], a:"C"},
-    {id:25, q:"Microeconomics includes-", o:["Individual unit", "Small units", "Determination of individual price", "All of the above"], a:"D"},
-    {id:26, q:"Consumer behavior is studied in-", o:["Macro economics", "Micro economics", "Positive economics", "None of these"], a:"A"},
-    {id:27, q:"Which is not a branch of Microeconomics?", o:["Theory of demand", "Consumer theory", "Theory of price", "Producer theory"], a:"C"},
-    {id:28, q:"Which of the following is a branch of Microeconomics?", o:["Price determination of a commodity", "Factor price determination", "Economic welfare", "All of these"], a:"D"},
-    {id:29, q:"Which of the following is not a factor of production?", o:["Land", "Labour", "Capital", "All of these"], a:"D"},
-    {id:30, q:"Who divided economics into micro and macro on the basis of the study of economic activities?", o:["Marshall", "Ricardo", "Ragnar Frisch", "None of these"], a:"C"},
-    {id:31, q:"Who said, 'Economics is the science of choice'?", o:["Hicks", "Keynes", "Robbins", "Marshall"], a:"C"},
-    {id:32, q:"Who is the father of Economics?", o:["J.B. Say", "Malthus", "Adam Smith", "John Robinson"], a:"C"},
-    {id:33, q:"Who defined economics as the science of welfare?", o:["Adam Smith", "Marshall", "Robbins", "Samuelson"], a:"B"},
-    {id:34, q:"According to whom is economics the science of human welfare?", o:["A. Marshall", "Paul Samuelson", "J.M. Mill", "Adam Smith"], a:"A"},
-    {id:35, q:"What is studied in Microeconomics?", o:["Individual family", "Individual firm", "Individual industry", "All of these"], a:"D"},
-    {id:36, q:"The English word 'Micro' is taken from the Greek word, which means-", o:["Small", "Wide", "Individual", "None of these"], a:"A"}
-];
-
-// ============ LESSON 2 (75 Questions) ============
-const lesson2 = [
-    {id:1, q:"Who propounded the percentage or mathematical method to measure the elasticity of demand?", o:["Marshall", "Hicks", "Flux", "Robbins"], a:"A"},
-    {id:2, q:"Who propounded the Indifference Curve theory?", o:["Marshall", "Gossen", "Hicks and Allen", "Samuelson"], a:"C"},
-    {id:3, q:"Who propounded the quantitative (cardinal) theory of utility?", o:["Marshall", "Pigou", "Hicks", "Allen"], a:"A"},
-    {id:4, q:"Which of the following is not a method to measure the elasticity of demand?", o:["Percentage method", "Income method", "Total expenditure method", "Point method"], a:"B"},
-    {id:5, q:"The indifference curve is-", o:["Sloping downwards from left to right", "Sloping upwards from left to right", "Both (a) and (b)", "None of these"], a:"A"},
-    {id:6, q:"When total utility is maximum, then marginal utility is-", o:["Zero", "Negative", "Positive", "None of these"], a:"A"},
-    {id:7, q:"Who developed the indifference curve analysis?", o:["Gossen", "Hicks and Allen", "Hicks", "Samuelson"], a:"B"},
-    {id:8, q:"If the price elasticity of demand for a commodity is ep = 0.5, then the demand for that commodity is-", o:["Elastic", "Perfectly elastic", "Relatively inelastic", "Perfectly inelastic"], a:"A"},
-    {id:9, q:"The ability of a commodity to satisfy human wants is-", o:["Utility", "Usefulness", "Quality", "Desire"], a:"B"},
-    {id:10, q:"Indifference curve analysis is based on which of the following assumptions?", o:["Ordinal measurement", "Cardinal measurement", "Both (a) and (b)", "None of these"], a:"B"},
-    {id:11, q:"Which of the following affects the elasticity of demand?", o:["Nature of the commodity", "Various uses of the commodity", "Time factor", "All of these"], a:"D"},
-    {id:12, q:"The demand curve for a normal good is-", o:["Negative sloping", "Positive sloping", "Zero", "Undefined"], a:"A"},
-    {id:13, q:"When the price of a commodity rises, its demand-", o:["Increases", "Decreases", "Remains constant", "None of these"], a:"A"},
-    {id:14, q:"The propounder of the Law of Equi-Marginal Utility is-", o:["Gossen", "Pigou", "Adam Smith", "Ricardo"], a:"A"},
-    {id:15, q:"Which of the following is a factor of production?", o:["Land", "Labour and capital", "Organization", "All of these"], a:"D"},
-    {id:16, q:"The indifference curve is-", o:["Sloping from left to right", "Sloping from right to left", "Both a and b", "None of these"], a:"B"},
-    {id:17, q:"By which method is the elasticity of demand measured?", o:["Total expenditure method", "Proportional or mathematical method", "Point method", "All of the above"], a:"D"},
-    {id:18, q:"Who presented the law of diminishing utility?", o:["Marshall", "Pigou", "Hicks and Allen", "Ricardo"], a:"C"},
-    {id:19, q:"The law of demand is related to-", o:["Price of the commodity", "Income level", "Price of related goods", "All of these"], a:"D"},
-    {id:20, q:"The propounder of the Law of Diminishing Marginal Utility is-", o:["Gossen", "Adam Smith", "Chapman", "Hicks"], a:"A"},
-    {id:21, q:"The ability of a commodity to satisfy human wants is called-", o:["Production", "Satisfaction", "Utility", "Usefulness"], a:"C"},
-    {id:22, q:"Who propounded the cardinal theory of utility?", o:["Pigou", "Hicks and Allen", "Marshall", "Samuelson"], a:"B"},
-    {id:23, q:"When total utility is maximum, then marginal utility is-", o:["Negative", "Positive", "Zero", "None of these"], a:"C"},
-    {id:24, q:"Who gave the Law of Diminishing Marginal Utility?", o:["Law of Diminishing Utility", "Law of Substitution", "Gossen's First Law", "None of these"], a:"B"},
-    {id:25, q:"The demand curve generally slopes-", o:["Towards right", "Towards left", "Straight", "None of these"], a:"A"},
-    {id:26, q:"Total utility for 'free goods' is-", o:["Increasing", "Decreasing", "Constant", "Zero"], a:"A"},
-    {id:27, q:"The ability to satisfy a want of a commodity is called demand-", o:["Utility", "Usefulness", "Capacity", "Satisfaction"], a:"B"},
-    {id:28, q:"Which of the following does not affect the demand for a commodity?", o:["Income level", "Nature of the commodity", "Price level", "All of these"], a:"D"},
-    {id:29, q:"If the price of a commodity changes by 40% and demand changes by 60%, then the elasticity of demand is-", o:["0.5", "-1.5", "1", "0"], a:"B"},
-    {id:30, q:"Under perfect competition, the demand curve for a firm is-", o:["Elastic", "Perfectly elastic", "Inelastic", "Perfectly inelastic"], a:"B"},
-    {id:31, q:"The law of demand states-", o:["Relation between price and quantity demanded", "Relation between two prices", "Relation between income and demand", "None of these"], a:"A"},
-    {id:32, q:"The producer's supply curve is-", o:["Sloping downwards", "Sloping upwards", "Parallel to x-axis", "Perpendicular to x-axis"], a:"B"},
-    {id:33, q:"When income increases, the demand for which goods decreases?", o:["Necessary goods", "Luxury goods", "Inferior goods", "Both (a) and (b)"], a:"C"},
-    {id:34, q:"Consumer's equilibrium is when-", o:["Total utility = Price", "Marginal utility < Price", "Marginal utility > Price", "None of these"], a:"A"},
-    {id:35, q:"Elasticity of demand is measured as the ratio of-", o:["% change in demand / % change in price", "% change in price / Change in demand", "Both (a) and (b)", "None of these"], a:"A"},
-    {id:36, q:"Equilibrium occurs when-", o:["Price increases and demand decreases", "Price increases and demand also increases", "Price remains constant and demand decreases", "Price decreases but demand remains constant"], a:"A"},
-    {id:37, q:"Who propounded the proportional or mathematical method to measure the elasticity of demand?", o:["Marshall", "Hicks", "Flux", "None of these"], a:"A"},
-    {id:38, q:"Which of the following is not a law of indifference curve?", o:["∆Y/∆C", "∆C/∆Y", "∆Y/∆I", "None of these"], a:"B"},
-    {id:39, q:"A straight-line budget line shows which of the following?", o:["Commodity is a necessary good", "Constant slope", "Equal utility", "None of these"], a:"B"},
-    {id:40, q:"Marginal utility becomes negative when the commodity-", o:["Increases", "Decreases", "Remains constant", "Increases then decreases"], a:"A"},
-    {id:41, q:"What is a good?", o:["A desirable commodity", "A useful commodity", "A comfortable commodity", "A luxury commodity"], a:"B"},
-    {id:42, q:"Which of the following is not an exception to the Law of Diminishing Marginal Utility?", o:["Use of intoxicants", "Collection of historical items", "Jointly used goods", "Goods like bread and milk"], a:"D"},
-    {id:43, q:"Consumer's equilibrium is achieved when-", o:["Marginal utility = Price", "Marginal utility = Total utility", "Average utility = Price", "None of these"], a:"A"},
-    {id:44, q:"The law of equi-marginal utility is also known as-", o:["Gossen's Second Law", "Law of Substitution", "Law of Diminishing Utility", "Both (a) and (b)"], a:"B"},
-    {id:45, q:"The consumer is in equilibrium when-", o:["Marginal utility equals price", "Marginal utility is more than price", "No relation between MU and price", "None of these"], a:"A"},
-    {id:46, q:"Which of the following does not cause a change in demand?", o:["Change in price", "Change in fashion and taste", "Change in income", "None of these"], a:"D"},
-    {id:47, q:"The demand for essential goods is-", o:["Elastic", "Inelastic", "Highly elastic", "Perfectly inelastic"], a:"B"},
-    {id:48, q:"When marginal utility is negative, then total utility is-", o:["Increasing", "Decreasing", "Rising rapidly", "None of these"], a:"B"},
-    {id:49, q:"The demand for luxury goods is-", o:["Inelastic", "Elastic", "Highly elastic", "Perfectly inelastic"], a:"C"},
-    {id:50, q:"The demand for a commodity is inelastic if-", o:["Large change in price causes small change in demand", "Commodity is used for various purposes", "Commodity can be postponed", "Commodity can be used for many purposes"], a:"D"},
-    {id:51, q:"According to Marshall, the utility of a commodity can be measured by-", o:["Money", "Mental satisfaction", "Cardinal form", "All of these"], a:"A"},
-    {id:52, q:"Which of the following statements is true?", o:["Demand for essential goods is elastic", "Demand for luxury goods is less elastic", "Goods with alternative uses are less elastic", "Postponed goods have inelastic demand"], a:"B"},
-    {id:53, q:"A perfectly inelastic demand curve is-", o:["Parallel to x-axis", "Rectangular hyperbola", "Parallel to y-axis", "Parallel"], a:"C"},
-    {id:54, q:"In economics, the word 'demand' means-", o:["Quantity desired to be consumed", "Quantity desired at a particular price", "Quantity available in the market", "Quantity produced by producers"], a:"B"},
-    {id:55, q:"The condition for consumer's equilibrium according to the Law of Equi-Marginal Utility is-", o:["MU_A / P_A = MU_B / P_B", "MU_A / MU_B = P_A / P_B", "Both (a) and (b)", "Undefined"], a:"C"},
-    {id:56, q:"The slope of the budget line is-", o:["Px / Py", "-Py / Px", "+Px / Py", "+Py / Px"], a:"A"},
-    {id:57, q:"Which of the following is the correct formula to measure elasticity of demand?", o:["% change in demand / % change in price", "% change in demand / Change in price", "% change in price / Change in demand", "None of these"], a:"A"},
-    {id:58, q:"Find the elasticity of demand from the following schedule: (Price: 10, 9 | Quantity: 20, 25)", o:["2.00", "2.50", "3.00", "3.50"], a:"B"},
-    {id:59, q:"Who propounded the theory of consumer surplus?", o:["Marshall", "J. Bentham", "Hicks", "Samuelson"], a:"A"},
-    {id:60, q:"Which of the following is an economic good?", o:["Air", "Wind", "Sunlight", "River water"], a:"A"},
-    {id:61, q:"What are the uses of fixed capital called?", o:["Free production", "Value added", "Investment", "All of these"], a:"B"},
-    {id:62, q:"The elasticity of demand at the midpoint of a straight-line demand curve is-", o:["Zero", "One", "Infinite", "None of these"], a:"B"},
-    {id:63, q:"Which of the following statements is true?", o:["Utility is the power to satisfy wants", "Utility is the result of intensity of want", "Utility depends on desire", "All of the above"], a:"D"},
-    {id:64, q:"Which of the following are characteristics of utility?", o:["Psychological concept", "Subjective", "Relative", "All of the above"], a:"D"},
-    {id:65, q:"Whose behaviour is studied in microeconomics?", o:["Consumer", "Producer", "Both (a) and (b)", "None of these"], a:"A"},
-    {id:66, q:"Gossen's First Law is also known as-", o:["Law of Demand", "Law of Diminishing Marginal Utility", "Law of Equi-Marginal Utility", "Consumer's Surplus"], a:"B"},
-    {id:67, q:"Which of the following statements is correct?", o:["When MU is negative, TU increases", "When MU becomes zero, TU increases", "When MU is negative, TU decreases", "All of the above"], a:"D"},
-    {id:68, q:"How is marginal utility calculated?", o:["∆TU / ∆Q", "∆MU / ∆Q", "∆Q / ∆TU", "∆Q / ∆MU"], a:"A"},
-    {id:69, q:"Who is the main propounder of the Law of Equi-Marginal Utility?", o:["Marshall", "Gossen", "Ricardo", "Mill"], a:"B"},
-    {id:70, q:"The indifference curve is-", o:["Sloping downwards towards origin", "Sloping upwards from origin", "Both (a) and (b)", "None of these"], a:"A"},
-    {id:71, q:"The relation of utility is-", o:["To usefulness", "To neutrality", "To satisfaction of human wants", "All of these"], a:"C"},
-    {id:72, q:"Utility can be measured by-", o:["Money", "Exchange of goods", "Weight of goods", "None of these"], a:"A"},
-    {id:73, q:"The Law of Equi-Marginal Utility is also called-", o:["Law of Increasing Utility", "Law of Diminishing Utility", "Law of Substitution", "None of these"], a:"C"},
-    {id:74, q:"The ability of a good to satisfy human wants is called-", o:["Production", "Satisfaction", "Utility", "Usefulness"], a:"C"},
-    {id:75, q:"The utility derived from all units of a commodity is called-", o:["Marginal Utility", "Total Utility", "Maximum Satisfaction", "Surplus Utility"], a:"B"}
-];
-
-// ============ LESSON 3 (3 Questions) ============
-const lesson3 = [
-    {id:1, q:"Opportunity cost is also called-", o:["Explicit cost", "Implicit cost", "Imputed cost", "Money cost"], a:"C"},
-    {id:2, q:"Opportunity cost is related to which of the following?", o:["Physical cost", "Imputed cost", "Sacrifice", "All of the above"], a:"D"},
-    {id:3, q:"Which of the following is not a fixed cost?", o:["Interest on loan", "Wages of a watchman", "Factory rent", "Insurance premium"], a:"B"}
-];
+// ============ DATA ============
+const chapters = {
+    1: {
+        title: "Lesson 1: Introduction",
+        questions: [
+            {id:1, q:"Who said that economics is the science of wealth?", o:["Robbins", "Marshall", "J.K. Mehta", "Adam Smith"], a:"D"},
+            {id:2, q:"'Micro' is a word from which language, meaning small?", o:["Arabic", "Greek", "German", "English"], a:"B"},
+            {id:3, q:"Who first used the word 'Micro'?", o:["Marshall", "Boulding", "Keynes", "Ragnar Frisch"], a:"D"},
+            {id:4, q:"In which economy do the private sector and public sector co-exist?", o:["Capitalist Economy", "Mixed Economy", "Socialist Economy", "None of these"], a:"B"},
+            {id:5, q:"In which economy does the central problem of private property exist?", o:["Socialist", "Mixed Economy", "Capitalist", "None of these"], a:"C"},
+            {id:6, q:"What is the central problem of an economy?", o:["Allocation of resources", "Full utilization of resources", "Economic development", "All of these"], a:"D"},
+            {id:7, q:"Microeconomics studies which of the following?", o:["Individual unit", "Economic growth", "National Income", "None of these"], a:"A"},
+            {id:8, q:"An individual has how many resources?", o:["Unlimited", "Limited", "Neither unlimited nor limited", "Both limited and unlimited"], a:"B"},
+            {id:9, q:"In a capitalist economy, the central problem is solved by-", o:["Central Government", "Price mechanism", "Central Planning", "European"], a:"B"},
+            {id:10, q:"The list which shows the quantities of a commodity demanded by consumers at different prices is called-", o:["Individual Demand Schedule", "Market Demand Schedule", "Market Supply Schedule", "Producer Supply Schedule"], a:"A"},
+            {id:11, q:"Which of the following economic activities are included in the scope of economics?", o:["Activities related to unlimited wants", "Activities related to limited means", "Both (a) and (b)", "None of these"], a:"C"},
+            {id:12, q:"Which of the following is not a factor of production?", o:["Land", "Labour", "Money", "Capital"], a:"C"},
+            {id:13, q:"What is the central problem of an economy?", o:["What to produce?", "How to produce?", "How to distribute the produced goods?", "All of these"], a:"D"},
+            {id:14, q:"Microeconomics studies-", o:["National Income", "National Output", "A particular firm", "All of these"], a:"C"},
+            {id:15, q:"The list showing different quantities of a commodity purchased by a producer at different prices is called-", o:["Individual Demand Schedule", "Market Demand Schedule", "Market Supply Schedule", "Producer Supply Schedule"], a:"D"},
+            {id:16, q:"In which economy is the central problem solved by the price mechanism?", o:["Mixed Economy", "Socialist Economy", "Capitalist Economy", "None of these"], a:"C"},
+            {id:17, q:"The list showing different quantities of a commodity offered for sale by all sellers in the market at different prices is called-", o:["Individual Supply Schedule", "Individual Supply Curve", "Market Supply Schedule", "Market Demand Schedule"], a:"C"},
+            {id:18, q:"Which of the following is not a central problem of an economy?", o:["What to produce", "How large should foreign trade be", "How to produce", "For whom to produce"], a:"B"},
+            {id:19, q:"The list showing different quantities of a commodity purchased by consumers in the market at different prices is called-", o:["Individual Demand Schedule", "Individual Supply Curve", "Market Supply Curve", "Market Demand Schedule"], a:"D"},
+            {id:20, q:"The economy can be classified as-", o:["Capitalist economy and market economy", "Mixed economy", "Planned economy and socialist economy", "All of these"], a:"A"},
+            {id:21, q:"People are called-", o:["The worst users of their resources", "Good users of their resources", "Best users of their resources", "None of these"], a:"C"},
+            {id:22, q:"While consuming different goods, a consumer is in equilibrium when-", o:["He chooses according to his wants and tastes", "He chooses against his wants and tastes", "He chooses according to his limited wants", "He chooses according to his own wishes"], a:"A"},
+            {id:23, q:"Who said, 'Economics is sometimes a positive science and sometimes a normative science'?", o:["Marshall", "Friedman", "Keynes", "None of these"], a:"C"},
+            {id:24, q:"Which of the following is not a welfare economist?", o:["J.B. Say", "Marshall", "Pigou", "Cannan"], a:"C"},
+            {id:25, q:"Microeconomics includes-", o:["Individual unit", "Small units", "Determination of individual price", "All of the above"], a:"D"},
+            {id:26, q:"Consumer behavior is studied in-", o:["Macro economics", "Micro economics", "Positive economics", "None of these"], a:"A"},
+            {id:27, q:"Which is not a branch of Microeconomics?", o:["Theory of demand", "Consumer theory", "Theory of price", "Producer theory"], a:"C"},
+            {id:28, q:"Which of the following is a branch of Microeconomics?", o:["Price determination of a commodity", "Factor price determination", "Economic welfare", "All of these"], a:"D"},
+            {id:29, q:"Which of the following is not a factor of production?", o:["Land", "Labour", "Capital", "All of these"], a:"D"},
+            {id:30, q:"Who divided economics into micro and macro on the basis of the study of economic activities?", o:["Marshall", "Ricardo", "Ragnar Frisch", "None of these"], a:"C"},
+            {id:31, q:"Who said, 'Economics is the science of choice'?", o:["Hicks", "Keynes", "Robbins", "Marshall"], a:"C"},
+            {id:32, q:"Who is the father of Economics?", o:["J.B. Say", "Malthus", "Adam Smith", "John Robinson"], a:"C"},
+            {id:33, q:"Who defined economics as the science of welfare?", o:["Adam Smith", "Marshall", "Robbins", "Samuelson"], a:"B"},
+            {id:34, q:"According to whom is economics the science of human welfare?", o:["A. Marshall", "Paul Samuelson", "J.M. Mill", "Adam Smith"], a:"A"},
+            {id:35, q:"What is studied in Microeconomics?", o:["Individual family", "Individual firm", "Individual industry", "All of these"], a:"D"},
+            {id:36, q:"The English word 'Micro' is taken from the Greek word, which means-", o:["Small", "Wide", "Individual", "None of these"], a:"A"}
+        ]
+    },
+    2: {
+        title: "Lesson 2: Consumer Behaviour",
+        questions: [
+            {id:1, q:"Who propounded the percentage or mathematical method to measure the elasticity of demand?", o:["Marshall", "Hicks", "Flux", "Robbins"], a:"A"},
+            {id:2, q:"Who propounded the Indifference Curve theory?", o:["Marshall", "Gossen", "Hicks and Allen", "Samuelson"], a:"C"},
+            {id:3, q:"Who propounded the quantitative (cardinal) theory of utility?", o:["Marshall", "Pigou", "Hicks", "Allen"], a:"A"},
+            {id:4, q:"Which of the following is not a method to measure the elasticity of demand?", o:["Percentage method", "Income method", "Total expenditure method", "Point method"], a:"B"},
+            {id:5, q:"The indifference curve is-", o:["Sloping downwards from left to right", "Sloping upwards from left to right", "Both (a) and (b)", "None of these"], a:"A"},
+            {id:6, q:"When total utility is maximum, then marginal utility is-", o:["Zero", "Negative", "Positive", "None of these"], a:"A"},
+            {id:7, q:"Who developed the indifference curve analysis?", o:["Gossen", "Hicks and Allen", "Hicks", "Samuelson"], a:"B"},
+            {id:8, q:"If the price elasticity of demand for a commodity is ep = 0.5, then the demand for that commodity is-", o:["Elastic", "Perfectly elastic", "Relatively inelastic", "Perfectly inelastic"], a:"A"},
+            {id:9, q:"The ability of a commodity to satisfy human wants is-", o:["Utility", "Usefulness", "Quality", "Desire"], a:"B"},
+            {id:10, q:"Indifference curve analysis is based on which of the following assumptions?", o:["Ordinal measurement", "Cardinal measurement", "Both (a) and (b)", "None of these"], a:"B"},
+            {id:11, q:"Which of the following affects the elasticity of demand?", o:["Nature of the commodity", "Various uses of the commodity", "Time factor", "All of these"], a:"D"},
+            {id:12, q:"The demand curve for a normal good is-", o:["Negative sloping", "Positive sloping", "Zero", "Undefined"], a:"A"},
+            {id:13, q:"When the price of a commodity rises, its demand-", o:["Increases", "Decreases", "Remains constant", "None of these"], a:"A"},
+            {id:14, q:"The propounder of the Law of Equi-Marginal Utility is-", o:["Gossen", "Pigou", "Adam Smith", "Ricardo"], a:"A"},
+            {id:15, q:"Which of the following is a factor of production?", o:["Land", "Labour and capital", "Organization", "All of these"], a:"D"},
+            {id:16, q:"The indifference curve is-", o:["Sloping from left to right", "Sloping from right to left", "Both a and b", "None of these"], a:"B"},
+            {id:17, q:"By which method is the elasticity of demand measured?", o:["Total expenditure method", "Proportional or mathematical method", "Point method", "All of the above"], a:"D"},
+            {id:18, q:"Who presented the law of diminishing utility?", o:["Marshall", "Pigou", "Hicks and Allen", "Ricardo"], a:"C"},
+            {id:19, q:"The law of demand is related to-", o:["Price of the commodity", "Income level", "Price of related goods", "All of these"], a:"D"},
+            {id:20, q:"The propounder of the Law of Diminishing Marginal Utility is-", o:["Gossen", "Adam Smith", "Chapman", "Hicks"], a:"A"},
+            {id:21, q:"The ability of a commodity to satisfy human wants is called-", o:["Production", "Satisfaction", "Utility", "Usefulness"], a:"C"},
+            {id:22, q:"Who propounded the cardinal theory of utility?", o:["Pigou", "Hicks and Allen", "Marshall", "Samuelson"], a:"B"},
+            {id:23, q:"When total utility is maximum, then marginal utility is-", o:["Negative", "Positive", "Zero", "None of these"], a:"C"},
+            {id:24, q:"Who gave the Law of Diminishing Marginal Utility?", o:["Law of Diminishing Utility", "Law of Substitution", "Gossen's First Law", "None of these"], a:"B"},
+            {id:25, q:"The demand curve generally slopes-", o:["Towards right", "Towards left", "Straight", "None of these"], a:"A"},
+            {id:26, q:"Total utility for 'free goods' is-", o:["Increasing", "Decreasing", "Constant", "Zero"], a:"A"},
+            {id:27, q:"The ability to satisfy a want of a commodity is called demand-", o:["Utility", "Usefulness", "Capacity", "Satisfaction"], a:"B"},
+            {id:28, q:"Which of the following does not affect the demand for a commodity?", o:["Income level", "Nature of the commodity", "Price level", "All of these"], a:"D"},
+            {id:29, q:"If the price of a commodity changes by 40% and demand changes by 60%, then the elasticity of demand is-", o:["0.5", "-1.5", "1", "0"], a:"B"},
+            {id:30, q:"Under perfect competition, the demand curve for a firm is-", o:["Elastic", "Perfectly elastic", "Inelastic", "Perfectly inelastic"], a:"B"},
+            {id:31, q:"The law of demand states-", o:["Relation between price and quantity demanded", "Relation between two prices", "Relation between income and demand", "None of these"], a:"A"},
+            {id:32, q:"The producer's supply curve is-", o:["Sloping downwards", "Sloping upwards", "Parallel to x-axis", "Perpendicular to x-axis"], a:"B"},
+            {id:33, q:"When income increases, the demand for which goods decreases?", o:["Necessary goods", "Luxury goods", "Inferior goods", "Both (a) and (b)"], a:"C"},
+            {id:34, q:"Consumer's equilibrium is when-", o:["Total utility = Price", "Marginal utility < Price", "Marginal utility > Price", "None of these"], a:"A"},
+            {id:35, q:"Elasticity of demand is measured as the ratio of-", o:["% change in demand / % change in price", "% change in price / Change in demand", "Both (a) and (b)", "None of these"], a:"A"},
+            {id:36, q:"Equilibrium occurs when-", o:["Price increases and demand decreases", "Price increases and demand also increases", "Price remains constant and demand decreases", "Price decreases but demand remains constant"], a:"A"},
+            {id:37, q:"Who propounded the proportional or mathematical method to measure the elasticity of demand?", o:["Marshall", "Hicks", "Flux", "None of these"], a:"A"},
+            {id:38, q:"Which of the following is not a law of indifference curve?", o:["∆Y/∆C", "∆C/∆Y", "∆Y/∆I", "None of these"], a:"B"},
+            {id:39, q:"A straight-line budget line shows which of the following?", o:["Commodity is a necessary good", "Constant slope", "Equal utility", "None of these"], a:"B"},
+            {id:40, q:"Marginal utility becomes negative when the commodity-", o:["Increases", "Decreases", "Remains constant", "Increases then decreases"], a:"A"},
+            {id:41, q:"What is a good?", o:["A desirable commodity", "A useful commodity", "A comfortable commodity", "A luxury commodity"], a:"B"},
+            {id:42, q:"Which of the following is not an exception to the Law of Diminishing Marginal Utility?", o:["Use of intoxicants", "Collection of historical items", "Jointly used goods", "Goods like bread and milk"], a:"D"},
+            {id:43, q:"Consumer's equilibrium is achieved when-", o:["Marginal utility = Price", "Marginal utility = Total utility", "Average utility = Price", "None of these"], a:"A"},
+            {id:44, q:"The law of equi-marginal utility is also known as-", o:["Gossen's Second Law", "Law of Substitution", "Law of Diminishing Utility", "Both (a) and (b)"], a:"B"},
+            {id:45, q:"The consumer is in equilibrium when-", o:["Marginal utility equals price", "Marginal utility is more than price", "No relation between MU and price", "None of these"], a:"A"},
+            {id:46, q:"Which of the following does not cause a change in demand?", o:["Change in price", "Change in fashion and taste", "Change in income", "None of these"], a:"D"},
+            {id:47, q:"The demand for essential goods is-", o:["Elastic", "Inelastic", "Highly elastic", "Perfectly inelastic"], a:"B"},
+            {id:48, q:"When marginal utility is negative, then total utility is-", o:["Increasing", "Decreasing", "Rising rapidly", "None of these"], a:"B"},
+            {id:49, q:"The demand for luxury goods is-", o:["Inelastic", "Elastic", "Highly elastic", "Perfectly inelastic"], a:"C"},
+            {id:50, q:"The demand for a commodity is inelastic if-", o:["Large change in price causes small change in demand", "Commodity is used for various purposes", "Commodity can be postponed", "Commodity can be used for many purposes"], a:"D"},
+            {id:51, q:"According to Marshall, the utility of a commodity can be measured by-", o:["Money", "Mental satisfaction", "Cardinal form", "All of these"], a:"A"},
+            {id:52, q:"Which of the following statements is true?", o:["Demand for essential goods is elastic", "Demand for luxury goods is less elastic", "Goods with alternative uses are less elastic", "Postponed goods have inelastic demand"], a:"B"},
+            {id:53, q:"A perfectly inelastic demand curve is-", o:["Parallel to x-axis", "Rectangular hyperbola", "Parallel to y-axis", "Parallel"], a:"C"},
+            {id:54, q:"In economics, the word 'demand' means-", o:["Quantity desired to be consumed", "Quantity desired at a particular price", "Quantity available in the market", "Quantity produced by producers"], a:"B"},
+            {id:55, q:"The condition for consumer's equilibrium according to the Law of Equi-Marginal Utility is-", o:["MU_A / P_A = MU_B / P_B", "MU_A / MU_B = P_A / P_B", "Both (a) and (b)", "Undefined"], a:"C"},
+            {id:56, q:"The slope of the budget line is-", o:["Px / Py", "-Py / Px", "+Px / Py", "+Py / Px"], a:"A"},
+            {id:57, q:"Which of the following is the correct formula to measure elasticity of demand?", o:["% change in demand / % change in price", "% change in demand / Change in price", "% change in price / Change in demand", "None of these"], a:"A"},
+            {id:58, q:"Find the elasticity of demand from the following schedule: (Price: 10, 9 | Quantity: 20, 25)", o:["2.00", "2.50", "3.00", "3.50"], a:"B"},
+            {id:59, q:"Who propounded the theory of consumer surplus?", o:["Marshall", "J. Bentham", "Hicks", "Samuelson"], a:"A"},
+            {id:60, q:"Which of the following is an economic good?", o:["Air", "Wind", "Sunlight", "River water"], a:"A"},
+            {id:61, q:"What are the uses of fixed capital called?", o:["Free production", "Value added", "Investment", "All of these"], a:"B"},
+            {id:62, q:"The elasticity of demand at the midpoint of a straight-line demand curve is-", o:["Zero", "One", "Infinite", "None of these"], a:"B"},
+            {id:63, q:"Which of the following statements is true?", o:["Utility is the power to satisfy wants", "Utility is the result of intensity of want", "Utility depends on desire", "All of the above"], a:"D"},
+            {id:64, q:"Which of the following are characteristics of utility?", o:["Psychological concept", "Subjective", "Relative", "All of the above"], a:"D"},
+            {id:65, q:"Whose behaviour is studied in microeconomics?", o:["Consumer", "Producer", "Both (a) and (b)", "None of these"], a:"A"},
+            {id:66, q:"Gossen's First Law is also known as-", o:["Law of Demand", "Law of Diminishing Marginal Utility", "Law of Equi-Marginal Utility", "Consumer's Surplus"], a:"B"},
+            {id:67, q:"Which of the following statements is correct?", o:["When MU is negative, TU increases", "When MU becomes zero, TU increases", "When MU is negative, TU decreases", "All of the above"], a:"D"},
+            {id:68, q:"How is marginal utility calculated?", o:["∆TU / ∆Q", "∆MU / ∆Q", "∆Q / ∆TU", "∆Q / ∆MU"], a:"A"},
+            {id:69, q:"Who is the main propounder of the Law of Equi-Marginal Utility?", o:["Marshall", "Gossen", "Ricardo", "Mill"], a:"B"},
+            {id:70, q:"The indifference curve is-", o:["Sloping downwards towards origin", "Sloping upwards from origin", "Both (a) and (b)", "None of these"], a:"A"},
+            {id:71, q:"The relation of utility is-", o:["To usefulness", "To neutrality", "To satisfaction of human wants", "All of these"], a:"C"},
+            {id:72, q:"Utility can be measured by-", o:["Money", "Exchange of goods", "Weight of goods", "None of these"], a:"A"},
+            {id:73, q:"The Law of Equi-Marginal Utility is also called-", o:["Law of Increasing Utility", "Law of Diminishing Utility", "Law of Substitution", "None of these"], a:"C"},
+            {id:74, q:"The ability of a good to satisfy human wants is called-", o:["Production", "Satisfaction", "Utility", "Usefulness"], a:"C"},
+            {id:75, q:"The utility derived from all units of a commodity is called-", o:["Marginal Utility", "Total Utility", "Maximum Satisfaction", "Surplus Utility"], a:"B"}
+        ]
+    },
+    3: {
+        title: "Lesson 3: Production & Cost",
+        questions: [
+            {id:1, q:"Opportunity cost is also called-", o:["Explicit cost", "Implicit cost", "Imputed cost", "Money cost"], a:"C"},
+            {id:2, q:"Opportunity cost is related to which of the following?", o:["Physical cost", "Imputed cost", "Sacrifice", "All of the above"], a:"D"},
+            {id:3, q:"Which of the following is not a fixed cost?", o:["Interest on loan", "Wages of a watchman", "Factory rent", "Insurance premium"], a:"B"}
+        ]
+    }
+};
 
 const LETTERS = ['A','B','C','D'];
 let userName = "";
-let userAnswersL1 = new Array(lesson1.length).fill(null);
-let userAnswersL2 = new Array(lesson2.length).fill(null);
-let userAnswersL3 = new Array(lesson3.length).fill(null);
-let timeLeft = 60 * 60;
+let currentChapter = null;
+let userAnswers = [];
+let timeLeft = 0;
 let timerInterval = null;
 let submitted = false;
-let currentTab = 'l1';
 
-function startQuiz() {
+function startChapter(ch) {
     userName = document.getElementById('username').value.trim();
-    if (!userName) { alert("Please enter your name!"); return; }
+    if (!userName) { alert("Please enter your name first!"); return; }
+
+    currentChapter = ch;
+    userAnswers = new Array(chapters[ch].questions.length).fill(null);
+    submitted = false;
+    
+    // Timer Set: 1 min per question
+    timeLeft = chapters[ch].questions.length * 60;
+
     document.getElementById('start-screen').classList.add('hidden');
     document.getElementById('quiz-screen').classList.remove('hidden');
-    renderAllQuestions();
+    document.getElementById('inline-score-display').classList.add('hidden');
+    document.getElementById('submit-btn').style.display = 'inline-flex';
+    document.getElementById('submit-btn').disabled = false;
+    document.getElementById('submit-btn').innerHTML = '<span class="text-xl">✅</span> Submit Test';
+    
+    document.getElementById('current-chapter-title').innerText = chapters[ch].title;
+    
+    renderQuestions();
     startTimer();
 }
 
-function renderAllQuestions() {
+function renderQuestions() {
     const container = document.getElementById('all-questions-container');
     let html = '';
+    const qs = chapters[currentChapter].questions;
 
-    // L1 Questions
-    lesson1.forEach((q, index) => {
+    qs.forEach((q, index) => {
         let optionsHTML = q.o.map((opt, i) => `
           <label class="block relative">
-            <input type="radio" name="q1_${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption('l1', ${index}, '${LETTERS[i]}')">
+            <input type="radio" name="q_${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS[i]}')">
             <div class="option-label">
               <span class="letter-box">${LETTERS[i]}</span>
               <span class="text-[15px] text-ink leading-relaxed flex-1 min-w-0">${opt}</span>
             </div>
           </label>`).join('');
-        html += `<div class="question-card p-4 md:p-6 mb-4 pl-5 md:pl-7 l1-question" data-qindex="${index}">
-            <div class="flex items-start mb-4"><span class="qnum-badge">${index + 1}</span><div class="qtext flex-1 min-w-0">${q.q}</div></div>
-            <div class="flex flex-col gap-2.5">${optionsHTML}</div></div>`;
-    });
-
-    // L2 Questions
-    lesson2.forEach((q, index) => {
-        let optionsHTML = q.o.map((opt, i) => `
-          <label class="block relative">
-            <input type="radio" name="q2_${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption('l2', ${index}, '${LETTERS[i]}')">
-            <div class="option-label">
-              <span class="letter-box">${LETTERS[i]}</span>
-              <span class="text-[15px] text-ink leading-relaxed flex-1 min-w-0">${opt}</span>
-            </div>
-          </label>`).join('');
-        html += `<div class="question-card p-4 md:p-6 mb-4 pl-5 md:pl-7 l2-question hidden" data-qindex="${index}">
-            <div class="flex items-start mb-4"><span class="qnum-badge">${index + 1}</span><div class="qtext flex-1 min-w-0">${q.q}</div></div>
-            <div class="flex flex-col gap-2.5">${optionsHTML}</div></div>`;
-    });
-
-    // L3 Questions
-    lesson3.forEach((q, index) => {
-        let optionsHTML = q.o.map((opt, i) => `
-          <label class="block relative">
-            <input type="radio" name="q3_${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption('l3', ${index}, '${LETTERS[i]}')">
-            <div class="option-label">
-              <span class="letter-box">${LETTERS[i]}</span>
-              <span class="text-[15px] text-ink leading-relaxed flex-1 min-w-0">${opt}</span>
-            </div>
-          </label>`).join('');
-        html += `<div class="question-card p-4 md:p-6 mb-4 pl-5 md:pl-7 l3-question hidden" data-qindex="${index}">
+        html += `<div class="question-card p-4 md:p-6 mb-4 pl-5 md:pl-7" data-qindex="${index}">
             <div class="flex items-start mb-4"><span class="qnum-badge">${index + 1}</span><div class="qtext flex-1 min-w-0">${q.q}</div></div>
             <div class="flex flex-col gap-2.5">${optionsHTML}</div></div>`;
     });
@@ -461,32 +452,15 @@ function renderAllQuestions() {
     updateProgress();
 }
 
-function switchTab(tab) {
-    currentTab = tab;
-    ['l1','l2','l3'].forEach(t => {
-        const el = document.getElementById('tab-'+t);
-        if(el) el.classList.toggle('active', t === tab);
-    });
-    document.querySelectorAll('.l1-question').forEach(el => el.classList.toggle('hidden', tab !== 'l1'));
-    document.querySelectorAll('.l2-question').forEach(el => el.classList.toggle('hidden', tab !== 'l2'));
-    document.querySelectorAll('.l3-question').forEach(el => el.classList.toggle('hidden', tab !== 'l3'));
-    updateProgress();
-}
-
-function selectOption(lesson, index, letter) {
+function selectOption(index, letter) {
     if(submitted) return;
-    if (lesson === 'l1') userAnswersL1[index] = letter;
-    if (lesson === 'l2') userAnswersL2[index] = letter;
-    if (lesson === 'l3') userAnswersL3[index] = letter;
+    userAnswers[index] = letter;
     updateProgress();
 }
 
 function updateProgress() {
-    let done = 0;
-    let total = 0;
-    if (currentTab === 'l1') { done = userAnswersL1.filter(a => a !== null).length; total = lesson1.length; }
-    else if (currentTab === 'l2') { done = userAnswersL2.filter(a => a !== null).length; total = lesson2.length; }
-    else { done = userAnswersL3.filter(a => a !== null).length; total = lesson3.length; }
+    const done = userAnswers.filter(a => a !== null).length;
+    const total = chapters[currentChapter].questions.length;
     
     const el = document.getElementById('progress');
     if(el) el.innerText = `(${done}/${total})`;
@@ -497,23 +471,32 @@ function updateProgress() {
 function startTimer() {
     const display = document.getElementById('timer-display');
     clearInterval(timerInterval);
-    timerInterval = setInterval(() => {
-        if (timeLeft <= 0) { clearInterval(timerInterval); alert("Time up! Test submitted."); submitQuiz(); return; }
+    
+    const updateTimer = () => {
+        if (timeLeft <= 0) { 
+            clearInterval(timerInterval); 
+            alert("Time up! Test submitted."); 
+            submitQuiz(); 
+            return; 
+        }
+        const h = Math.floor(timeLeft / 3600); 
+        const m = Math.floor((timeLeft % 3600) / 60); 
+        const s = timeLeft % 60;
+        display.innerText = `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        if(timeLeft <= 60) display.classList.add('timer-warn'); 
+        else display.classList.remove('timer-warn');
         timeLeft--;
-        const h = Math.floor(timeLeft / 3600); const m = Math.floor((timeLeft % 3600) / 60); const s = timeLeft % 60;
-        display.innerText = `${h}:${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
-    }, 1000);
+    };
+    
+    updateTimer();
+    timerInterval = setInterval(updateTimer, 1000);
 }
 
 function promptSubmit() {
     if(submitted) return;
-    const leftL1 = userAnswersL1.filter(a => a === null).length;
-    const leftL2 = userAnswersL2.filter(a => a === null).length;
-    const leftL3 = userAnswersL3.filter(a => a === null).length;
-    const totalLeft = leftL1 + leftL2 + leftL3;
-    
+    const left = userAnswers.filter(a => a === null).length;
     let msg = "Are you sure you want to submit your test?";
-    if(totalLeft > 0) msg = `You left ${totalLeft} questions unattempted. Are you sure you want to submit?`;
+    if(left > 0) msg = `You left ${left} questions unattempted. Are you sure you want to submit?`;
     if(confirm(msg)) submitQuiz();
 }
 
@@ -523,81 +506,66 @@ function submitQuiz() {
     submitted = true;
 
     let score = 0, correct = 0, wrong = 0, skipped = 0;
-    let totalQuestions = lesson1.length + lesson2.length + lesson3.length;
+    const qs = chapters[currentChapter].questions;
+    const total = qs.length;
 
-    // Evaluate L1
-    lesson1.forEach((q, i) => {
-        const ua = userAnswersL1[i];
+    qs.forEach((q, i) => {
+        const ua = userAnswers[i];
         if (ua === null) skipped++;
         else if (ua === q.a) { score += 1; correct++; }
         else wrong++;
     });
 
-    // Evaluate L2
-    lesson2.forEach((q, i) => {
-        const ua = userAnswersL2[i];
-        if (ua === null) skipped++;
-        else if (ua === q.a) { score += 1; correct++; }
-        else wrong++;
-    });
+    const percentage = Math.round((score / total) * 100);
 
-    // Evaluate L3
-    lesson3.forEach((q, i) => {
-        const ua = userAnswersL3[i];
-        if (ua === null) skipped++;
-        else if (ua === q.a) { score += 1; correct++; }
-        else wrong++;
-    });
-
-    const percentage = Math.round((score / totalQuestions) * 100);
-
-    // Show Result
+    // Show Score
     const scoreDisp = document.getElementById('inline-score-display');
     if(scoreDisp) {
         scoreDisp.classList.remove('hidden');
         document.getElementById('inline-score').innerText = score;
-        document.getElementById('inline-score').nextElementSibling.innerText = `SCORE / ${totalQuestions}`;
+        document.getElementById('inline-total').innerText = `SCORE / ${total}`;
         document.getElementById('inline-percentage').innerText = percentage + '%';
         document.getElementById('inline-correct').innerText = `✅ ${correct} Correct`;
         document.getElementById('inline-wrong').innerText = `❌ ${wrong} Wrong`;
         document.getElementById('inline-left').innerText = `⚪ ${skipped} Skipped`;
     }
 
-    // Highlight Answers
-    const highlight = (lesson, arr) => {
-        arr.forEach((q, index) => {
-            const card = document.querySelector(`.${lesson}-question[data-qindex="${index}"]`);
-            if(!card) return;
-            const labels = card.querySelectorAll('.option-label');
-            const ua = (lesson === 'l1') ? userAnswersL1[index] : (lesson === 'l2') ? userAnswersL2[index] : userAnswersL3[index];
-            labels.forEach((label, optIdx) => {
-                const letter = LETTERS[optIdx];
-                label.style.pointerEvents = 'none';
-                if (letter === q.a) {
-                    label.classList.add('option-correct');
-                    if (!label.querySelector('.badge-correct')) {
-                        const b = document.createElement('span'); b.className = 'badge-correct ml-auto'; b.textContent = '✓ Correct'; label.appendChild(b);
-                    }
-                } else if (ua === letter && letter !== q.a) {
-                    label.classList.add('option-wrong');
-                    if (!label.querySelector('.badge-wrong')) {
-                        const b = document.createElement('span'); b.className = 'badge-wrong ml-auto'; b.textContent = '✗ Your Answer'; label.appendChild(b);
-                    }
+    // Highlight Options
+    qs.forEach((q, index) => {
+        const card = document.querySelector(`.question-card[data-qindex="${index}"]`);
+        if(!card) return;
+        const labels = card.querySelectorAll('.option-label');
+        const ua = userAnswers[index];
+        
+        labels.forEach((label, optIdx) => {
+            const letter = LETTERS[optIdx];
+            label.style.pointerEvents = 'none';
+            if (letter === q.a) {
+                label.classList.add('option-correct');
+                if (!label.querySelector('.badge-correct')) {
+                    const b = document.createElement('span'); b.className = 'badge-correct ml-auto'; b.textContent = '✓ Correct'; label.appendChild(b);
                 }
-            });
+            } else if (ua === letter && letter !== q.a) {
+                label.classList.add('option-wrong');
+                if (!label.querySelector('.badge-wrong')) {
+                    const b = document.createElement('span'); b.className = 'badge-wrong ml-auto'; b.textContent = '✗ Your Answer'; label.appendChild(b);
+                }
+            }
         });
-    };
-
-    highlight('l1', lesson1);
-    highlight('l2', lesson2);
-    highlight('l3', lesson3);
+    });
 
     const btn = document.getElementById('submit-btn');
     if(btn) { btn.innerText = "✅ Test Submitted"; btn.disabled = true; }
     setTimeout(() => { if(scoreDisp) scoreDisp.scrollIntoView({behavior:'smooth',block:'center'}); }, 100);
 }
 
-// Start
+function exitQuiz() {
+    clearInterval(timerInterval);
+    document.getElementById('quiz-screen').classList.add('hidden');
+    document.getElementById('start-screen').classList.remove('hidden');
+    document.getElementById('username').value = userName;
+}
+
 document.getElementById('username').focus();
 </script>
 </body>
