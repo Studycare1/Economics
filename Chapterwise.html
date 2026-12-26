@@ -6456,12 +6456,20 @@ window.autoInitDailyQuiz = function() {
       return;
     }
 
-    for (let i = allPyq.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [allPyq[i], allPyq[j]] = [allPyq[j], allPyq[i]];
-    }
-    const dailyQs = allPyq.slice(0, Math.min(20, allPyq.length));
-    const cache = { date: today, questions: dailyQs, ts: Date.now() };
+                  // Remove duplicates (case-insensitive, ignore punctuation)
+                  const _seen = new Set();
+                  const _unique = allPyq.filter(q => {
+                    const k = q.q.toLowerCase().replace(/[^a-z0-9]/g, "");
+                    if (_seen.has(k)) return false;
+                    _seen.add(k);
+                    return true;
+                  });
+                  for (let i = _unique.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [_unique[i], _unique[j]] = [_unique[j], _unique[i]];
+                  }
+                  const dailyQs = _unique.slice(0, Math.min(20, _unique.length));
+                  const cache = { date: today, questions: dailyQs, ts: Date.now() };
     localStorage.setItem('studycare_daily_cache', JSON.stringify(cache));
     window._dailyData = cache;
     console.log('✅ Daily Quiz generated:', dailyQs.length, 'questions');
@@ -6623,11 +6631,18 @@ window.startDailyQuiz = function() {
             showError('❌ pyqData empty — questions.js load nahi hua');
             return;
           }
-          for (let i = allPyq.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [allPyq[i], allPyq[j]] = [allPyq[j], allPyq[i]];
-          }
-          const dailyQs = allPyq.slice(0, 20);
+                  const _seen2 = new Set();
+                  const _unique2 = allPyq.filter(q => {
+                    const k = q.q.toLowerCase().replace(/[^a-z0-9]/g, "");
+                    if (_seen2.has(k)) return false;
+                    _seen2.add(k);
+                    return true;
+                  });
+                  for (let i = _unique2.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [_unique2[i], _unique2[j]] = [_unique2[j], _unique2[i]];
+                  }
+                  const dailyQs = _unique2.slice(0, 20);
           const cache = { date: today, questions: dailyQs, ts: Date.now() };
           localStorage.setItem('studycare_daily_cache', JSON.stringify(cache));
           window._dailyData = cache;
