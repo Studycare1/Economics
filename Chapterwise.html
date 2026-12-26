@@ -7716,20 +7716,20 @@ window.aiQuickAction = function(type) {
       shuffle(pyqAll);
       shuffle(aiAll);
 
-      var pickedPyq = pyqAll.slice(0, Math.min(49, pyqAll.length));
-      var pickedAI = aiAll.slice(0, Math.min(21, aiAll.length));
+      var pickedPyq = pyqAll.slice(0, Math.min(70, pyqAll.length));
+      var pickedAI = aiAll.slice(0, Math.min(30, aiAll.length));
       var mockQs = pickedPyq.concat(pickedAI);
-      if (mockQs.length < 70) {
-        var rem = pyqAll.slice(pickedPyq.length, pickedPyq.length + (70 - mockQs.length));
+      if (mockQs.length < 100) {
+        var rem = pyqAll.slice(pickedPyq.length, pickedPyq.length + (100 - mockQs.length));
         mockQs = mockQs.concat(rem);
       }
       shuffle(mockQs);
 
       if (typeof startCustomQuiz === 'function') {
-        startCustomQuiz('mock', mockQs, '📝 Mock Test (70 Qs)');
+        startCustomQuiz('mock', mockQs, '📝 Mock Test (100 Qs)');
         window._mockTest = {
-          totalAllowed: 70,
-          maxAttempts: 35,
+          totalAllowed: 100,
+          maxAttempts: 100,
           attempts: 0,
           autoSubmitted: false
         };
