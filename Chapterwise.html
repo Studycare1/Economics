@@ -2784,7 +2784,7 @@ tailwind.config = {
 <div class="max-w-3xl mx-auto px-4" style="margin-top:8px;" id="feature-row">
   <div class="feature-row">
     <button class="feature-btn daily" onclick="startDailyQuiz()" id="daily-btn">🎲 Aaj ka Daily Quiz</button>
-    <button class="feature-btn mock" onclick="startMockTest()" id="mock-btn">📝 Mock Test (70 Qs)</button>
+    <button class="feature-btn mock" onclick="startMockTest()" id="mock-btn">📝 Mock Test (100 Qs)</button>
     <button class="feature-btn mistakes" onclick="openMistakesReview()">⚠️ My Mistakes</button>
   </div>
 </div>
@@ -5435,28 +5435,28 @@ function startMockTest() {
   shuffle(aiAll);
   
   // 70% PYQ = 49, 30% AI = 21
-  const PYQ_COUNT = 49;
-  const AI_COUNT = 21;
+  const PYQ_COUNT = 70;
+  const AI_COUNT = 30;
   
   const pickedPyq = pyqAll.slice(0, Math.min(PYQ_COUNT, pyqAll.length));
   const pickedAI = aiAll.slice(0, Math.min(AI_COUNT, aiAll.length));
   
   // If AI insufficient, fill from PYQ
   let mockQs = [...pickedPyq, ...pickedAI];
-  if (mockQs.length < 70) {
-    const remainingPyq = pyqAll.slice(pickedPyq.length, pickedPyq.length + (70 - mockQs.length));
+  if (mockQs.length < 100) {
+    const remainingPyq = pyqAll.slice(pickedPyq.length, pickedPyq.length + (100 - mockQs.length));
     mockQs = [...mockQs, ...remainingPyq];
   }
   
   shuffle(mockQs);
   
   // Start custom quiz with special params
-  startCustomQuiz('mock', mockQs, '📝 Mock Test (70 Qs)');
+  startCustomQuiz('mock', mockQs, '📝 Mock Test (100 Qs)');
   
   // Set special mode
   window._mockTest = {
-    totalAllowed: 70,
-    maxAttempts: 35,
+    totalAllowed: 100,
+    maxAttempts: 100,
     attempts: 0,
     autoSubmitted: false
   };
