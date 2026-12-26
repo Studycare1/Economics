@@ -4197,6 +4197,19 @@ window.submitCurrentSection = function() {
     total: total,
     date: new Date().toLocaleString()
   });
+  // Direct mock save (hook par depend nahi) — mock / reattempt ke liye
+  try {
+    if (window._customQuiz && (window._customQuiz.type === 'mock' || window._customQuiz.type === 'mock_reattempt')) {
+      var _mq = (window._customQuiz.questions || qs || []);
+      window.saveMockHistory(score, _mq.length || total, _mq);
+    }
+  } catch(e) { console.error('mock direct save:', e); }
+  // Direct daily save — daily quiz ke liye
+  try {
+    if (window._customQuiz && window._customQuiz.type === 'daily' && typeof window.markDailyComplete === 'function') {
+      window.markDailyComplete(score, total);
+    }
+  } catch(e) { console.error('daily direct save:', e); }
   // Update chapter list progress badges
   setTimeout(renderChaptersListWithProgress, 100);
   // Firebase log
@@ -7255,6 +7268,10 @@ window.aiQuickAction = function(type) {
         ts: Date.now(),
         questions: questions
       };
+      localStorage.setItem('studycare_daily_history', JSON.stringify(dailyHist));
+      if (typeof window.renderDailyHistory === 'function') {
+        try { window.renderDailyHistory(); } catch(e) {}
+      }
       var keys = Object.keys(dailyHist);
       if (keys.length > 14) {
         keys.sort(function(a,b){ return (dailyHist[a].ts || 0) - (dailyHist[b].ts || 0); });
@@ -7456,8 +7473,13 @@ window.aiQuickAction = function(type) {
     } catch(e) { console.error('saveMockHistory:', e); }
   };
 
-  // Hook result renderer once
-  if (!window.__mockHistHooked && typeof window.renderDetailedCustomResult === 'function') {
+  // Hook result renderer — retry till defined
+  function hookResultRenderer() {
+    if (window.__mockHistHooked) return;
+    if (typeof window.renderDetailedCustomResult !== 'function') {
+      setTimeout(hookResultRenderer, 200);
+      return;
+    }
     window.__mockHistHooked = true;
     var _origRDCR = window.renderDetailedCustomResult;
     window.renderDetailedCustomResult = function(qs, details, score, correct, wrong, skipped, percentage, title) {
@@ -7468,6 +7490,11 @@ window.aiQuickAction = function(type) {
       } catch(e) {}
       return _origRDCR.apply(this, arguments);
     };
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function(){ setTimeout(hookResultRenderer, 500); });
+  } else {
+    setTimeout(hookResultRenderer, 500);
   }
 
   function renderAllHist() {
