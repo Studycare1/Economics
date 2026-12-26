@@ -6820,59 +6820,59 @@ window.addEventListener('load', function() {
   };
   selectOption = window.selectOption;
 
-  window.submitCurrentSection = function() {
-    if (window._customQuiz && currentChapter && currentChapter.indexOf('_custom_') === 0) {
-      clearInterval(timerInterval);
-      var qs = window._customQuiz.questions;
-      var answers = userAnswers[currentTab] || [];
-      var score = 0, correct = 0, wrong = 0, skipped = 0;
-      var details = [];
-
-      qs.forEach(function(q, i){
-        var ua = answers[i];
-        var corrIdx = ['A','B','C','D'].indexOf(q.a);
-        var corrText = q.o && q.o[corrIdx] ? q.o[corrIdx] : '';
-        var selText = ua && q.o ? (q.o[['A','B','C','D'].indexOf(ua)] || '') : '';
-        if (ua == null) {
-          skipped++;
-          details.push({ i:i, q:q.q, sel:null, corr:q.a, corrText:corrText, st:'skip', explanation:q.e||'', fromAI:q._fromAI });
-        } else if (ua === q.a) {
-          score++; correct++;
-          details.push({ i:i, q:q.q, sel:ua, corr:q.a, corrText:corrText, st:'ok', explanation:q.e||'', fromAI:q._fromAI });
-        } else {
-          wrong++;
-          details.push({ i:i, q:q.q, sel:ua, selText:selText, corr:q.a, corrText:corrText, st:'wrong', explanation:q.e||'', fromAI:q._fromAI });
-        }
-      });
-
-      var percentage = Math.round((score / qs.length) * 100);
-      sectionScores[currentTab] = { score:score, correct:correct, wrong:wrong, skipped:skipped, total:qs.length, percentage:percentage, details:details };
-      sectionSubmitted[currentTab] = true;
-
-      if (window._customQuiz.type === 'daily' && typeof markDailyComplete === 'function') {
-        markDailyComplete(score, qs.length);
-      }
-      if (typeof saveHistory === 'function') {
-        saveHistory({
-          chapter: window._customQuiz.title,
-          chapterKey: currentChapter,
-          section: 'Mock/Custom',
-          tab: 'sectionA',
-          pct: percentage,
-          score: score, total: qs.length,
-          date: new Date().toLocaleString()
-        });
-      }
-      if (typeof renderDetailedCustomResult === 'function') {
-        renderDetailedCustomResult(qs, details, score, correct, wrong, skipped, percentage, window._customQuiz.title);
-      } else {
-        renderQuestions();
-      }
-      return;
-    }
-    return _prevSubmit.apply(this, arguments);
-  };
-  submitCurrentSection = window.submitCurrentSection;
+//   window.submitCurrentSection = function() {
+//     if (window._customQuiz && currentChapter && currentChapter.indexOf('_custom_') === 0) {
+//       clearInterval(timerInterval);
+//       var qs = window._customQuiz.questions;
+//       var answers = userAnswers[currentTab] || [];
+//       var score = 0, correct = 0, wrong = 0, skipped = 0;
+//       var details = [];
+// 
+//       qs.forEach(function(q, i){
+//         var ua = answers[i];
+//         var corrIdx = ['A','B','C','D'].indexOf(q.a);
+//         var corrText = q.o && q.o[corrIdx] ? q.o[corrIdx] : '';
+//         var selText = ua && q.o ? (q.o[['A','B','C','D'].indexOf(ua)] || '') : '';
+//         if (ua == null) {
+//           skipped++;
+//           details.push({ i:i, q:q.q, sel:null, corr:q.a, corrText:corrText, st:'skip', explanation:q.e||'', fromAI:q._fromAI });
+//         } else if (ua === q.a) {
+//           score++; correct++;
+//           details.push({ i:i, q:q.q, sel:ua, corr:q.a, corrText:corrText, st:'ok', explanation:q.e||'', fromAI:q._fromAI });
+//         } else {
+//           wrong++;
+//           details.push({ i:i, q:q.q, sel:ua, selText:selText, corr:q.a, corrText:corrText, st:'wrong', explanation:q.e||'', fromAI:q._fromAI });
+//         }
+//       });
+// 
+//       var percentage = Math.round((score / qs.length) * 100);
+//       sectionScores[currentTab] = { score:score, correct:correct, wrong:wrong, skipped:skipped, total:qs.length, percentage:percentage, details:details };
+//       sectionSubmitted[currentTab] = true;
+// 
+//       if (window._customQuiz.type === 'daily' && typeof markDailyComplete === 'function') {
+//         markDailyComplete(score, qs.length);
+//       }
+//       if (typeof saveHistory === 'function') {
+//         saveHistory({
+//           chapter: window._customQuiz.title,
+//           chapterKey: currentChapter,
+//           section: 'Mock/Custom',
+//           tab: 'sectionA',
+//           pct: percentage,
+//           score: score, total: qs.length,
+//           date: new Date().toLocaleString()
+//         });
+//       }
+//       if (typeof renderDetailedCustomResult === 'function') {
+//         renderDetailedCustomResult(qs, details, score, correct, wrong, skipped, percentage, window._customQuiz.title);
+//       } else {
+//         renderQuestions();
+//       }
+//       return;
+//     }
+//     return _prevSubmit.apply(this, arguments);
+//   };
+//   submitCurrentSection = window.submitCurrentSection;
 
   window.resumeHistory = function(idx) {
     var hist = JSON.parse(localStorage.getItem('studycare_history') || '[]');
