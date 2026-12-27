@@ -9104,11 +9104,17 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.onclick = function(){
           log('SUBMIT: button clicked', '#0ff');
           btn.remove();
-          if (typeof window.submitCurrentSection === 'function') {
-            window.submitCurrentSection();
-            log('SUBMIT: submitCurrentSection called', '#0f0');
-          } else {
-            log('SUBMIT: submitCurrentSection NOT FOUND!', '#f00');
+          try {
+            // Custom quiz ke liye seedha submit
+            if (window._customQuiz && typeof window.submitCurrentSection === 'function') {
+              log('SUBMIT: calling submitCurrentSection directly', '#0ff');
+              window.submitCurrentSection();
+              log('SUBMIT: DONE', '#0f0');
+            } else {
+              log('SUBMIT: _customQuiz=' + (window._customQuiz ? 'yes' : 'no') + ' submitFn=' + typeof window.submitCurrentSection, '#f00');
+            }
+          } catch(e) {
+            log('SUBMIT ERROR: ' + e.message, '#f00');
           }
         };
         document.body.appendChild(btn);
@@ -9119,6 +9125,21 @@ document.addEventListener('DOMContentLoaded', () => {
       if (b) b.remove();
     }
   }, 500);
+
+  // Debug box ko hamesha visible rakho — render ke baad bhi
+  setInterval(function(){
+    var box = document.getElementById('self-fix-box');
+    if (!box) {
+      // Box gayab ho gaya — wapas banao
+      box = document.createElement('div');
+      box.id = 'self-fix-box';
+      box.style.cssText = 'position:fixed;bottom:0;left:0;right:0;max-height:35vh;overflow:auto;background:rgba(0,0,0,0.92);color:#0f0;font-family:monospace;font-size:11px;padding:8px;z-index:99999;border-top:2px solid #0f0;';
+      box.innerHTML = '<div style="color:#fff;font-weight:bold;margin-bottom:4px;">SELF-FIX <span onclick="this.parentElement.parentElement.style.display=\'none\'" style="float:right;cursor:pointer;color:#f00;">[X]</span></div><div id="self-fix-lines"></div>';
+      document.body.appendChild(box);
+      lines = document.getElementById('self-fix-lines');
+      log('Debug box re-attached', '#0ff');
+    }
+  }, 1000);
 
   // 4. Startup check
   setTimeout(function(){
