@@ -4207,10 +4207,22 @@ window.submitCurrentSection = function() {
       window.saveMockHistory(score, _mq.length || total, _mq);
     }
   } catch(e) { console.error('mock direct save:', e); }
-  // Direct daily save — daily quiz ke liye
+  // Direct daily save — daily quiz ke liye (markDailyComplete par depend nahi)
   try {
-    if (window._customQuiz && window._customQuiz.type === 'daily' && typeof window.markDailyComplete === 'function') {
-      window.markDailyComplete(score, total);
+    if (window._customQuiz && window._customQuiz.type === 'daily') {
+      var _today = new Date().toDateString();
+      var _dh = JSON.parse(localStorage.getItem('studycare_daily_history') || '{}');
+      if (typeof _dh !== 'object' || Array.isArray(_dh)) _dh = {};
+      _dh[_today] = {
+        score: score,
+        total: total,
+        ts: Date.now(),
+        questions: (window._customQuiz.questions || qs || []).slice(0, 25)
+      };
+      localStorage.setItem('studycare_daily_history', JSON.stringify(_dh));
+      if (typeof window.renderDailyHistory === 'function') {
+        try { window.renderDailyHistory(); } catch(e2) {}
+      }
     }
   } catch(e) { console.error('daily direct save:', e); }
   // Update chapter list progress badges
@@ -8953,69 +8965,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 
 
-<!-- ===== ON-SCREEN DEBUG OVERLAY ===== -->
-<div id="dbg-overlay" style="position:fixed;bottom:0;left:0;right:0;max-height:45vh;overflow:auto;background:rgba(0,0,0,0.92);color:#ff4444;font-family:monospace;font-size:11px;padding:8px;z-index:99999;display:none;border-top:2px solid #ff4444;">
-  <div style="color:#fff;font-weight:bold;margin-bottom:4px;">🐞 DEBUG LOG <span onclick="document.getElementById('dbg-overlay').style.display='none'" style="float:right;cursor:pointer;color:#0f0;">[X]</span></div>
-  <div id="dbg-lines"></div>
-</div>
-<script>
-(function(){
-  var box = document.getElementById('dbg-overlay');
-  var lines = document.getElementById('dbg-lines');
-  function show(msg, color){
-    if (!box) return;
-    box.style.display = 'block';
-    var d = document.createElement('div');
-    d.style.color = color || '#ff4444';
-    d.style.marginBottom = '2px';
-    d.style.wordBreak = 'break-all';
-    d.textContent = msg;
-    lines.appendChild(d);
-    box.scrollTop = box.scrollHeight;
-  }
-  window.__dbg = show;
-  // Har error pakdo
-  window.addEventListener('error', function(e){
-    show('❌ ERROR: ' + (e.message || e.error) + ' @ ' + (e.filename||'').split('/').pop() + ':' + e.lineno, '#ff4444');
-  });
-  window.addEventListener('unhandledrejection', function(e){
-    show('❌ PROMISE: ' + (e.reason && (e.reason.message || e.reason)), '#ff4444');
-  });
-  // console.error ko bhi pakdo
-  var _ce = console.error;
-  console.error = function(){
-    try { show('❌ console.error: ' + Array.from(arguments).join(' '), '#ff8888'); } catch(_){}
-    return _ce.apply(console, arguments);
-  };
-  // console.log ko bhi overlay mein dikhao (optional)
-  var _cl = console.log;
-  console.log = function(){
-    try {
-      var m = Array.from(arguments).join(' ');
-      if (m.indexOf('mock') > -1 || m.indexOf('daily') > -1 || m.indexOf('save') > -1 || m.indexOf('submit') > -1) {
-        show('ℹ️ ' + m, '#88ccff');
-      }
-    } catch(_){}
-    return _cl.apply(console, arguments);
-  };
-  // Page load hone par test
-  function dumpState(tag){
-    show('--- ' + tag + ' ---', '#44ff44');
-    show('__mockHistHooked = ' + window.__mockHistHooked, '#ffff44');
-    show('_customQuiz = ' + (window._customQuiz ? window._customQuiz.type : 'null'), '#ffff44');
-    show('_customQuiz.questions = ' + (window._customQuiz && window._customQuiz.questions ? window._customQuiz.questions.length : 'none'), '#ffff44');
-    show('mock_history = ' + (localStorage.getItem('studycare_mock_history') || 'null').substring(0, 80), '#ffff44');
-    show('daily_history = ' + (localStorage.getItem('studycare_daily_history') || 'null').substring(0, 80), '#ffff44');
-  }
-  window.__dumpState = dumpState;
-  setTimeout(function(){ dumpState('PAGE LOAD'); }, 2000);
-  // Har 5 second mein auto dump (jab customQuiz active ho)
-  setInterval(function(){
-    if (window._customQuiz) dumpState('AUTO @ ' + new Date().toLocaleTimeString());
-  }, 5000);
-})();
-</script>
-<!-- ===== END DEBUG OVERLAY ===== -->
+
 </body>
 </html>
 <script>
