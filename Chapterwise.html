@@ -3650,7 +3650,7 @@ function submitCurrentSection() {
       });
       window._logResult({
         userId: window._userId, name: userName || 'Anonymous',
-        chapter: pyqData[currentChapter].title, chapterKey: currentChapter,
+        chapter: (pyqData[currentChapter] && pyqData[currentChapter].title) ? pyqData[currentChapter].title : ((window._customQuiz && window._customQuiz.title) ? window._customQuiz.title : 'Custom Quiz'), chapterKey: currentChapter,
         section: tab, sectionTitle: getTabLabel(tab),
         score, total, correct, wrong, skipped, percentage,
         ts: Date.now(), dateStr: new Date().toLocaleString(),
@@ -4238,7 +4238,7 @@ window.submitCurrentSection = function() {
       });
       window._logResult({
         userId: window._userId, name: userName || 'Anonymous',
-        chapter: pyqData[currentChapter].title, chapterKey: currentChapter,
+        chapter: (pyqData[currentChapter] && pyqData[currentChapter].title) ? pyqData[currentChapter].title : ((window._customQuiz && window._customQuiz.title) ? window._customQuiz.title : 'Custom Quiz'), chapterKey: currentChapter,
         section: tab, sectionTitle: getTabLabel(tab),
         score, total, correct, wrong, skipped, percentage,
         ts: Date.now(), dateStr: new Date().toLocaleString(),
