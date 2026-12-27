@@ -8982,6 +8982,15 @@ document.addEventListener('DOMContentLoaded', () => {
     lines.appendChild(d);
   }
   window.__fix = log;
+  // Script ke end mein — startCustomQuiz ko window par set karo
+  try {
+    if (typeof startCustomQuiz === 'function' && !window.startCustomQuiz) {
+      window.startCustomQuiz = startCustomQuiz;
+      log('EXPOSE AT END: startCustomQuiz → window', '#0f0');
+    }
+  } catch(e) {
+    log('EXPOSE AT END err: ' + e.message, '#f00');
+  }
   // Force expose startCustomQuiz to window
   try {
     if (typeof startCustomQuiz === 'function' && !window.startCustomQuiz) {
