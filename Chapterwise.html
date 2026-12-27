@@ -9119,6 +9119,50 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }, 1000);
 
+  // 5. startCustomQuiz ko override karo — floating button ke saath
+  setTimeout(function(){
+    try {
+      var _origSCQ = window.startCustomQuiz;
+      if (typeof _origSCQ === 'function') {
+        window.startCustomQuiz = function(type, questions, title) {
+          log('SCQ called: type=' + type + ' qs=' + (questions ? questions.length : 0), '#0ff');
+          // Pehle original call karo
+          _origSCQ.call(this, type, questions, title);
+          // Phir floating button add karo
+          setTimeout(function(){
+            var _oldB = document.getElementById('custom-quiz-submit-btn');
+            if (_oldB) _oldB.remove();
+            var _fb = document.createElement('button');
+            _fb.id = 'custom-quiz-submit-btn';
+            _fb.textContent = '✅ Submit Quiz';
+            _fb.style.cssText = 'position:fixed;bottom:70px;right:16px;z-index:9998;padding:14px 22px;border-radius:50px;border:none;background:linear-gradient(180deg,#34d399,#059669);color:#fff;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 6px 20px rgba(5,150,105,.45);';
+            _fb.onclick = function() {
+              log('FLOATING SUBMIT CLICKED', '#0ff');
+              try {
+                if (typeof window.submitCurrentSection === 'function') {
+                  window.submitCurrentSection();
+                  _fb.remove();
+                  log('SUBMIT CALLED', '#0f0');
+                } else {
+                  log('submitCurrentSection NOT FOUND', '#f00');
+                }
+              } catch(e) {
+                log('SUBMIT ERR: ' + e.message, '#f00');
+              }
+            };
+            document.body.appendChild(_fb);
+            log('Floating button added via override', '#0f0');
+          }, 100);
+        };
+        log('FIX 5: startCustomQuiz override ho gaya', '#0f0');
+      } else {
+        log('FIX 5: window.startCustomQuiz undefined hai!', '#f00');
+      }
+    } catch(e) {
+      log('FIX 5 err: ' + e.message, '#f00');
+    }
+  }, 2500);
+
   // 4. Startup check
   setTimeout(function(){
     log('=== STARTUP CHECK ===', '#fff');
