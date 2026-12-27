@@ -5550,6 +5550,12 @@ function startCustomQuiz(type, questions, title) {
       timeLeft: questions.length * 30
     };
 
+    // CRITICAL: currentChapter set karo — warna submitCurrentSection condition fail hoti hai
+    currentChapter = '_custom_' + type;
+    window.currentChapter = currentChapter;
+    currentTab = 'sectionA';
+    window.currentTab = currentTab;
+
     // Floating submit button — seedha submitCurrentSection call kare
     var _oldBtn = document.getElementById('custom-quiz-submit-btn');
     if (_oldBtn) _oldBtn.remove();
