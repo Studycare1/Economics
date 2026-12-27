@@ -8912,6 +8912,15 @@ document.addEventListener('DOMContentLoaded', () => {
     lines.appendChild(d);
   }
   window.__fix = log;
+  // Expose startCustomQuiz to window if not already
+  setTimeout(function(){
+    try {
+      if (typeof startCustomQuiz === 'function' && !window.startCustomQuiz) {
+        window.startCustomQuiz = startCustomQuiz;
+        log('FIX 4: startCustomQuiz exposed to window', '#0f0');
+      }
+    } catch(e) {}
+  }, 500);
 
   // 1. aiData ko window par expose karo
   setTimeout(function(){
@@ -9020,6 +9029,16 @@ document.addEventListener('DOMContentLoaded', () => {
       if (b) b.remove();
     }
   }, 500);
+
+  // _customQuiz status har second check karo
+  setInterval(function(){
+    if (window._customQuiz && window._customQuiz.questions) {
+      if (!window.__lastCqLog || Date.now() - window.__lastCqLog > 3000) {
+        window.__lastCqLog = Date.now();
+        log('CQ: type=' + window._customQuiz.type + ' qs=' + window._customQuiz.questions.length, '#0ff');
+      }
+    }
+  }, 1000);
 
   // Debug box ko hamesha visible rakho — render ke baad bhi
   setInterval(function(){
