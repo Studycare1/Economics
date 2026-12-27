@@ -5861,8 +5861,31 @@ window.submitCurrentSection = function() {
     sectionSubmitted[currentTab] = true;
     clearInterval(timerInterval);
     
-    // Save to history
-    if (window._customQuiz && window._customQuiz.type === 'daily') markDailyComplete(score, qs.length);
+    // Save to history — direct localStorage (markDailyComplete par depend nahi)
+    try {
+      if (window._customQuiz && window._customQuiz.type === 'daily') {
+        var _today = new Date().toDateString();
+        var _dh = JSON.parse(localStorage.getItem('studycare_daily_history') || '{}');
+        if (typeof _dh !== 'object' || Array.isArray(_dh)) _dh = {};
+        _dh[_today] = {
+          score: score,
+          total: qs.length,
+          ts: Date.now(),
+          questions: (window._customQuiz.questions || []).slice(0, 25)
+        };
+        localStorage.setItem('studycare_daily_history', JSON.stringify(_dh));
+        if (window.__fix) window.__fix('DAILY SAVED: ' + JSON.stringify(_dh[_today]).substring(0, 80), '#0f0');
+      }
+      if (window._customQuiz && (window._customQuiz.type === 'mock' || window._customQuiz.type === 'mock_reattempt')) {
+        var _mh = JSON.parse(localStorage.getItem('studycare_mock_history') || '[]');
+        if (!Array.isArray(_mh)) _mh = [];
+        _mh.push({ ts: Date.now(), score: score, total: qs.length, questions: (qs || []).slice(0, 80) });
+        if (_mh.length > 10) _mh = _mh.slice(-10);
+        localStorage.setItem('studycare_mock_history', JSON.stringify(_mh));
+        if (window.__fix) window.__fix('MOCK SAVED: score=' + score + '/' + qs.length, '#0f0');
+      }
+    } catch(e) { if (window.__fix) window.__fix('SAVE ERR: ' + e.message, '#f00'); }
+
     saveHistory({
       chapter: window._customQuiz.title,
       chapterKey: currentChapter,
