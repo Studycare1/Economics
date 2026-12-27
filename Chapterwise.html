@@ -9000,6 +9000,138 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
+
+<!-- ===== SELF-FIX SCRIPT ===== -->
+<div id="self-fix-box" style="position:fixed;bottom:0;left:0;right:0;max-height:35vh;overflow:auto;background:rgba(0,0,0,0.92);color:#0f0;font-family:monospace;font-size:11px;padding:8px;z-index:99999;border-top:2px solid #0f0;">
+  <div style="color:#fff;font-weight:bold;margin-bottom:4px;">SELF-FIX <span onclick="this.parentElement.parentElement.style.display='none'" style="float:right;cursor:pointer;color:#f00;">[X]</span></div>
+  <div id="self-fix-lines"></div>
+</div>
+<script>
+(function(){
+  var lines = document.getElementById('self-fix-lines');
+  function log(msg, color){
+    var d = document.createElement('div');
+    d.style.color = color || '#0f0';
+    d.style.marginBottom = '2px';
+    d.textContent = '> ' + msg;
+    lines.appendChild(d);
+  }
+  window.__fix = log;
+
+  // 1. aiData ko window par expose karo
+  setTimeout(function(){
+    try {
+      if (typeof aiData !== 'undefined' && !window.aiData) {
+        window.aiData = aiData;
+        log('FIX 1: aiData exposed to window', '#0f0');
+      } else if (window.aiData) {
+        log('FIX 1: aiData already on window', '#ff0');
+      } else {
+        log('FIX 1: aiData NOT FOUND — ai_questions.js load nahi hua!', '#f00');
+      }
+    } catch(e) { log('FIX 1 err: ' + e.message, '#f00'); }
+  }, 1000);
+
+  // 2. Mock Test function ko override karo — 100 questions force
+  setTimeout(function(){
+    try {
+      var origMock = window.startMockTest;
+      window.startMockTest = function() {
+        log('MOCK: startMockTest called', '#0ff');
+        var pyqAll = [];
+        for (var chKey in pyqData) {
+          var ch = pyqData[chKey];
+          if (Array.isArray(ch.questions)) {
+            ch.questions.forEach(function(q, idx){
+              pyqAll.push(Object.assign({}, q, {_chKey: chKey, _chTitle: ch.title, _sec: 'sectionA', _idx: idx, _fromAI: false}));
+            });
+          }
+          ['sectionA','sectionB','sectionC'].forEach(function(sec){
+            if (ch[sec] && ch[sec].questions) {
+              ch[sec].questions.forEach(function(q, idx){
+                pyqAll.push(Object.assign({}, q, {_chKey: chKey, _chTitle: ch.title, _sec: sec, _idx: idx, _fromAI: false}));
+              });
+            }
+          });
+        }
+        var aiAll = [];
+        var aiSrc = window.aiData || (typeof aiData !== 'undefined' ? aiData : null);
+        if (aiSrc) {
+          for (var chKey2 in aiSrc) {
+            if (aiSrc[chKey2] && aiSrc[chKey2].questions) {
+              aiSrc[chKey2].questions.forEach(function(q, idx){
+                var title = pyqData[chKey2] ? pyqData[chKey2].title : chKey2;
+                aiAll.push(Object.assign({}, q, {_chKey: chKey2, _chTitle: title, _sec: 'ai', _idx: idx, _fromAI: true}));
+              });
+            }
+          }
+        }
+        log('MOCK: pyqAll=' + pyqAll.length + ' aiAll=' + aiAll.length, '#0ff');
+        function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+        shuffle(pyqAll); shuffle(aiAll);
+        var mockQs = pyqAll.slice(0, 70).concat(aiAll.slice(0, 30));
+        if (mockQs.length < 100) {
+          var need = 100 - mockQs.length;
+          var used = new Set(mockQs.map(function(q){ return (q.q||'').substring(0,30); }));
+          var extra = pyqAll.filter(function(q){ return !used.has((q.q||'').substring(0,30)); });
+          mockQs = mockQs.concat(extra.slice(0, need));
+        }
+        shuffle(mockQs);
+        log('MOCK: final total=' + mockQs.length, '#0f0');
+        if (mockQs.length === 0) {
+          alert('Questions load nahi hue! ai_questions.js aur questions.js check karo.');
+          return;
+        }
+        window._mockTest = { totalAllowed: 100, maxAttempts: 100, attempts: 0, autoSubmitted: false };
+        if (typeof startCustomQuiz === 'function') {
+          startCustomQuiz('mock', mockQs, '📝 Mock Test (100 Qs)');
+        } else {
+          alert('startCustomQuiz function nahi mila!');
+        }
+      };
+      log('FIX 2: startMockTest override ho gaya (100 Qs force)', '#0f0');
+    } catch(e) { log('FIX 2 err: ' + e.message, '#f00'); }
+  }, 1500);
+
+  // 3. Floating submit button — har custom quiz ke liye
+  setInterval(function(){
+    if (window._customQuiz && !window._customQuiz.submitted) {
+      if (!document.getElementById('self-fix-submit')) {
+        var btn = document.createElement('button');
+        btn.id = 'self-fix-submit';
+        btn.textContent = '✅ SUBMIT QUIZ';
+        btn.style.cssText = 'position:fixed;bottom:80px;right:16px;z-index:99998;padding:16px 24px;border-radius:50px;border:none;background:linear-gradient(180deg,#34d399,#059669);color:#fff;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 6px 20px rgba(5,150,105,.5);';
+        btn.onclick = function(){
+          log('SUBMIT: button clicked', '#0ff');
+          btn.remove();
+          if (typeof window.submitCurrentSection === 'function') {
+            window.submitCurrentSection();
+            log('SUBMIT: submitCurrentSection called', '#0f0');
+          } else {
+            log('SUBMIT: submitCurrentSection NOT FOUND!', '#f00');
+          }
+        };
+        document.body.appendChild(btn);
+        log('FIX 3: floating submit button added', '#0f0');
+      }
+    } else {
+      var b = document.getElementById('self-fix-submit');
+      if (b) b.remove();
+    }
+  }, 500);
+
+  // 4. Startup check
+  setTimeout(function(){
+    log('=== STARTUP CHECK ===', '#fff');
+    log('aiData: ' + (typeof aiData !== 'undefined' ? 'loaded' : 'MISSING'), typeof aiData !== 'undefined' ? '#0f0' : '#f00');
+    log('window.aiData: ' + (window.aiData ? 'loaded' : 'MISSING'), window.aiData ? '#0f0' : '#f00');
+    log('startCustomQuiz: ' + typeof startCustomQuiz, typeof startCustomQuiz === 'function' ? '#0f0' : '#f00');
+    log('submitCurrentSection: ' + typeof submitCurrentSection, typeof submitCurrentSection === 'function' ? '#0f0' : '#f00');
+    log('pyqData: ' + typeof pyqData, typeof pyqData !== 'undefined' ? '#0f0' : '#f00');
+  }, 2000);
+})();
+</script>
+<!-- ===== END SELF-FIX ===== -->
 </body>
 </html>
 <script>
