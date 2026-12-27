@@ -6952,7 +6952,7 @@ window.addEventListener('load', function() {
       alert('Quiz error: ' + e.message);
     }
   };
-  startCustomQuiz = window.startCustomQuiz;
+  // startCustomQuiz = window.startCustomQuiz; // REMOVED — yeh undefined set kar raha tha
 
   window.selectOption = function(index, letter) {
     if (sectionSubmitted[currentTab]) return;
