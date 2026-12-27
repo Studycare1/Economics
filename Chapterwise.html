@@ -8982,6 +8982,8 @@ document.addEventListener('DOMContentLoaded', () => {
     lines.appendChild(d);
   }
   window.__fix = log;
+  // Ek line ka fix: startCustomQuiz ko window par set karo
+  window.startCustomQuiz = (typeof startCustomQuiz === 'function') ? startCustomQuiz : window.startCustomQuiz;
   // Script ke end mein — startCustomQuiz ko window par set karo
   try {
     if (typeof startCustomQuiz === 'function' && !window.startCustomQuiz) {
