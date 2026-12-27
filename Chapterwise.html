@@ -5411,6 +5411,23 @@ function markDailyComplete(score, total) {
 // ══════════════════════════════════════════════════════════
 function startMockTest() {
   console.log('🚀 startMockTest called');
+  // Debug: pyqAll aur aiAll count karo
+  try {
+    var _pyqCount = 0, _aiCount = 0;
+    for (var _k in pyqData) {
+      var _c = pyqData[_k];
+      if (Array.isArray(_c.questions)) _pyqCount += _c.questions.length;
+      ['sectionA','sectionB','sectionC'].forEach(function(_s){
+        if (_c[_s] && _c[_s].questions) _pyqCount += _c[_s].questions.length;
+      });
+    }
+    if (typeof aiData !== 'undefined') {
+      for (var _k2 in aiData) {
+        if (aiData[_k2] && aiData[_k2].questions) _aiCount += aiData[_k2].questions.length;
+      }
+    }
+    if (window.__dbg) window.__dbg('MOCK DEBUG: pyqAll=' + _pyqCount + ' aiAll=' + _aiCount + ' aiData=' + (typeof aiData), '#ffaa00');
+  } catch(_e) { if (window.__dbg) window.__dbg('MOCK DEBUG err: ' + _e.message, '#ff4444'); }
   // Native confirm hata diya — direct start (agar custom modal chahiye toh alag se lagao)
   
   // Gather all PYQ questions from all chapters
@@ -5438,12 +5455,13 @@ function startMockTest() {
     }
   }
 
-  // Gather all AI questions
+  // Gather all AI questions — window.aiData ya global aiData dono check karo
   const aiAll = [];
-  if (typeof aiData !== 'undefined') {
-    for (const chKey in aiData) {
-      if (aiData[chKey] && aiData[chKey].questions) {
-        aiData[chKey].questions.forEach((q, idx) => {
+  const _aiSrc = (typeof window.aiData !== 'undefined') ? window.aiData : (typeof aiData !== 'undefined' ? aiData : null);
+  if (_aiSrc) {
+    for (const chKey in _aiSrc) {
+      if (_aiSrc[chKey] && _aiSrc[chKey].questions) {
+        _aiSrc[chKey].questions.forEach((q, idx) => {
           const chTitle = (pyqData[chKey] ? pyqData[chKey].title : chKey);
           aiAll.push({ ...q, _chKey: chKey, _chTitle: chTitle, _sec: 'ai', _idx: idx, _fromAI: true });
         });
@@ -5471,10 +5489,14 @@ function startMockTest() {
   
   // If AI insufficient, fill from PYQ
   let mockQs = [...pickedPyq, ...pickedAI];
+  // Agar AI kam hai toh PYQ se fill karo — total 100 pakka karo
   if (mockQs.length < 100) {
-    const remainingPyq = pyqAll.slice(pickedPyq.length, pickedPyq.length + (100 - mockQs.length));
-    mockQs = [...mockQs, ...remainingPyq];
+    const need = 100 - mockQs.length;
+    const usedKeys = new Set(mockQs.map(q => (q._chKey||'') + '_' + (q._idx||0) + '_' + (q.q||'').substring(0,20)));
+    const extraPyq = pyqAll.filter(q => !usedKeys.has((q._chKey||'') + '_' + (q._idx||0) + '_' + (q.q||'').substring(0,20)));
+    mockQs = [...mockQs, ...extraPyq.slice(0, need)];
   }
+  if (window.__dbg) window.__dbg('MOCK FINAL: total=' + mockQs.length + ' pyq=' + pickedPyq.length + ' ai=' + pickedAI.length, '#44ff44');
   
   shuffle(mockQs);
   
@@ -5797,8 +5819,8 @@ exitQuiz = function() {
 // ══════════════════════════════════════════════════════════
 var _origSubmitCurrentSection = window.submitCurrentSection;
 window.submitCurrentSection = function() {
-  if (window._customQuiz && currentChapter.startsWith('_custom_')) {
-    // Custom quiz result
+  if (window._customQuiz && window._customQuiz.questions && window._customQuiz.questions.length > 0) {
+    // Custom quiz result — _customQuiz active hai (daily/mock/custom)
     const qs = window._customQuiz.questions;
     const answers = userAnswers[currentTab] || [];
     let score = 0, correct = 0, wrong = 0, skipped = 0;
@@ -5843,7 +5865,7 @@ window.submitCurrentSection = function() {
     renderDetailedCustomResult(qs, details, score, correct, wrong, skipped, percentage, window._customQuiz.title);
     return;
   }
-  _origSubmitCurrentSection();_origSubmitCurrentSection();
+  _origSubmitCurrentSection();
 };
 
 // ══════════════════════════════════════════════════════════
@@ -7961,7 +7983,9 @@ window.aiQuickAction = function(type) {
       }
     }
 
-    var qs = getSectionQuestions(currentTab);
+    var qs = (window._customQuiz && window._customQuiz.questions && window._customQuiz.questions.length > 0)
+      ? window._customQuiz.questions
+      : getSectionQuestions(currentTab);
     var answers = userAnswers[currentTab] || [];
     var total = qs.length;
     var attempted = answers.filter(function(a){ return a !== null && a !== undefined; }).length;

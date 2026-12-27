@@ -11138,3 +11138,6 @@ const aiData = {
     ]
   }
 };
+
+// Expose to window for cross-script access
+try { window.aiData = aiData; } catch(e) {}
