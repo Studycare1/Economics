@@ -9171,6 +9171,13 @@ document.addEventListener('DOMContentLoaded', () => {
     log('startCustomQuiz: ' + typeof startCustomQuiz, typeof startCustomQuiz === 'function' ? '#0f0' : '#f00');
     log('submitCurrentSection: ' + typeof submitCurrentSection, typeof submitCurrentSection === 'function' ? '#0f0' : '#f00');
     log('pyqData: ' + typeof pyqData, typeof pyqData !== 'undefined' ? '#0f0' : '#f00');
+    // startCustomQuiz ko manually expose karo
+    try {
+      if (typeof startCustomQuiz === 'function' && !window.startCustomQuiz) {
+        window.startCustomQuiz = startCustomQuiz;
+        log('MANUAL EXPOSE: startCustomQuiz → window', '#0f0');
+      }
+    } catch(e) { log('expose err: ' + e.message, '#f00'); }
   }, 2000);
 })();
 </script>
