@@ -8982,6 +8982,15 @@ document.addEventListener('DOMContentLoaded', () => {
     lines.appendChild(d);
   }
   window.__fix = log;
+  // Force expose startCustomQuiz to window
+  try {
+    if (typeof startCustomQuiz === 'function' && !window.startCustomQuiz) {
+      window.startCustomQuiz = startCustomQuiz;
+      log('FORCE EXPOSE: startCustomQuiz → window', '#0f0');
+    }
+  } catch(e) {
+    log('FORCE EXPOSE err: ' + e.message, '#f00');
+  }
   // Expose startCustomQuiz to window if not already
   setTimeout(function(){
     try {
